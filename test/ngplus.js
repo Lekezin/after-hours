@@ -13,7 +13,7 @@ const URL='http://127.0.0.1:'+(process.env.AH_PORT||'8000')+'/after-hours.html';
   G.state().settings.speed=3;
   if(!$('#modal').hidden) $('#modalClose').click();
   const drv=makeDriver(w,d,G);
-  check('ciclo 1 completo', await drv.playUntilEnding(90000));
+  check('ciclo 1 completo', await drv.playUntilEnding(260000));
   const s1=G.state();
   const keep={recipes:Object.keys(s1.recipes).length, notes:Object.keys(s1.notes).length, secrets:Object.keys(s1.secrets).length};
 
@@ -55,7 +55,7 @@ const URL='http://127.0.0.1:'+(process.env.AH_PORT||'8000')+'/after-hours.html';
 
   // joga o resto com a estratégia que busca as opções de NG+
   drv.setStrategy('ng');
-  check('ciclo NG+ completo até o final', await drv.playUntilEnding(120000));
+  check('ciclo NG+ completo até o final', await drv.playUntilEnding(320000));
   const s3=G.state();
   check('cena exclusiva da noite 2 apareceu', drv.seen.some(t=>t.includes('açucareiro')&&t.includes('Desta vez')));
   check('falas exclusivas no amanhecer', drv.seen.some(t=>t.includes('Você já viveu esta semana')||t.includes('já terminou antes')));

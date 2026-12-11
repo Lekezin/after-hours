@@ -20,7 +20,7 @@ export function closeModal(){ $('modal').hidden=true; $('modal').classList.remov
 
 export function clientsHTML(){
   var h='<div class="clients">';
-  ['lina','theo','nina','rafa','cida','icaro'].forEach(function(k){
+  D.CHARACTERS.forEach(function(k){
     var ch=ART.CHARS[k], v=store.S.rel[k]||0;
     var known=[];
     if(store.S.secrets[k]) known.push(D.SECRET_FLAGS[k].label);

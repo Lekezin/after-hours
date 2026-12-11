@@ -5,7 +5,9 @@
     "nina",
     "rafa",
     "cida",
-    "icaro"
+    "icaro",
+    "cinthya",
+    "mochi"
   ],
   "chars": {
     "lina": {
@@ -42,6 +44,16 @@
       "name": "Sr. Aldo",
       "role": "o dono",
       "color": "#ffb347"
+    },
+    "cinthya": {
+      "name": "Cinthya Ravel",
+      "role": "poeta gótica",
+      "color": "#b48ae0"
+    },
+    "mochi": {
+      "name": "Mochi",
+      "role": "entregadora de madrugada",
+      "color": "#7fd8c4"
     }
   },
   "secretFlags": {
@@ -81,6 +93,18 @@
         "icaro_digno"
       ],
       "label": "contou da rodoviária"
+    },
+    "cinthya": {
+      "flags": [
+        "cinthya_versos"
+      ],
+      "label": "revelou que os poemas eram dela"
+    },
+    "mochi": {
+      "flags": [
+        "mochi_carta"
+      ],
+      "label": "entregou a própria carta"
     }
   }
 }

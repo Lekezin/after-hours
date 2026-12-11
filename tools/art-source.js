@@ -402,6 +402,7 @@ function RO(ctx,x,y,w,h,edge,fill){ RR(ctx,x,y,w,h,edge); RR(ctx,x+1,y+1,w-2,h-2
 function faceV2(ctx,hx,hy,expr,opt){
   var ink=opt.ink||'#2a1a2e', white=opt.white||'#fff6ec', iris=opt.iris||'#3b2b22';
   var lid=opt.lid||'#d9a884', tear=opt.tear||'#9cc4e8';
+  var lip=opt.lip||'#c96a6a';
   var blush=opt.blush||'#e6a0a0', blushD=opt.blushDark||'#d98888';
   var ex=hx+4, ey=hy+10, ex2=hx+12;
 
@@ -455,10 +456,10 @@ function faceV2(ctx,hx,hy,expr,opt){
   if(expr==='sorriso'){ R(ctx,hx+8,my,4,1,ink); P(ctx,hx+7,my-1,ink); P(ctx,hx+12,my-1,ink); }
   else if(expr==='feliz'){
     R(ctx,hx+7,my-1,6,3,ink); R(ctx,hx+8,my-1,4,1,white);
-    P(ctx,hx+9,my+1,'#c96a6a'); P(ctx,hx+10,my+1,'#c96a6a');
+    P(ctx,hx+9,my+1,lip); P(ctx,hx+10,my+1,lip);
   }
   else if(expr==='triste'){ R(ctx,hx+8,my+1,4,1,ink); P(ctx,hx+7,my+2,ink); P(ctx,hx+12,my+2,ink); }
-  else if(expr==='surpreso'){ RR(ctx,hx+8,my-1,4,4,ink); P(ctx,hx+9,my+1,'#c96a6a'); }
+  else if(expr==='surpreso'){ RR(ctx,hx+8,my-1,4,4,ink); P(ctx,hx+9,my+1,lip); }
   else if(expr==='bravo'){ R(ctx,hx+7,my,6,2,ink); R(ctx,hx+8,my,4,1,white); }
   else if(expr==='encabulado'){ R(ctx,hx+9,my,2,1,ink); P(ctx,hx+8,my-1,ink); }
   else if(expr==='vergonha'){ P(ctx,hx+7,my+1,ink); P(ctx,hx+8,my,ink); P(ctx,hx+9,my+1,ink); P(ctx,hx+10,my,ink); P(ctx,hx+11,my+1,ink); P(ctx,hx+12,my,ink); }
@@ -906,6 +907,228 @@ function drawAldo(ctx,x,y,t,expr){
   R(ctx,hx+6,hy+15,8,2,'#d8d4cc');
 }
 
+/* ---- CINTHYA v2: poeta gótica, renda preta, batom escuro, coração mole ---- */
+function drawCinthya(ctx,x,y,t,expr){
+  var b=Math.sin(t*1.7)*0.8;
+  var hy=y-80+b+(expr==='cansado'?1:expr==='surpreso'?-1:0);
+  var hx=x+6;
+  var out='#181222', hair='#1c1430', hairHi='#6a4a9a', hairSh='#120c20';
+  var skin='#ead9e6', skinSh='#c9a8be';
+  var dress='#3a2b52', dressHi='#52407a', dressSh='#241a38';
+  var lace='#8a74a8', boot='#171223', bootHi='#2e2440';
+  var gem='#b48ae0';
+
+  /* cabelo de trás: liso, longo até a cintura */
+  RO(ctx,hx-5,hy+2,30,42,out,hair);
+  R(ctx,hx-4,hy+6,3,32,hairSh); R(ctx,hx+21,hy+6,3,32,hairSh);
+  R(ctx,hx-3,hy+8,1,26,hairHi); R(ctx,hx+22,hy+8,1,26,hairHi);
+
+  /* botas grossas */
+  RO(ctx,x+8,y-16,8,16,out,boot); RO(ctx,x+16,y-16,8,16,out,boot);
+  R(ctx,x+9,y-13,6,1,bootHi); R(ctx,x+17,y-13,6,1,bootHi);
+  R(ctx,x+8,y-3,8,3,boot); R(ctx,x+16,y-3,8,3,boot);
+  R(ctx,x+7,y-1,10,1,out); R(ctx,x+15,y-1,10,1,out);
+
+  /* vestido longo com renda */
+  R(ctx,x+4,y-56,24,44,out);            /* saia */
+  R(ctx,x+6,y-55,20,42,dress);
+  R(ctx,x+6,y-55,20,3,dressHi);
+  R(ctx,x+7,y-30,18,2,dressSh); R(ctx,x+8,y-20,16,1,dressSh);  /* dobras */
+  R(ctx,x+6,y-14,20,2,dressSh);
+  /* barra de renda */
+  for(var lx=5;lx<29;lx+=3){ P(ctx,x+lx,y-12,lace); P(ctx,x+lx+1,y-11,lace); P(ctx,x+lx+2,y-12,lace); }
+  /* corpete */
+  R(ctx,x+8,y-59,16,14,out); R(ctx,x+9,y-58,14,12,dressHi);
+  R(ctx,x+11,y-57,1,10,dressSh); R(ctx,x+16,y-57,1,10,dressSh); R(ctx,x+21,y-57,1,10,dressSh);
+  R(ctx,x+13,y-54,2,2,gem); P(ctx,x+19,y-50,gem);
+  /* cinto fino com pedra */
+  R(ctx,x+6,y-43,20,2,dressSh); R(ctx,x+15,y-44,3,4,out); P(ctx,x+16,y-43,gem);
+
+  /* mangas longas + mãos */
+  RO(ctx,x+2,y-56,7,26,out,dress); RO(ctx,x+23,y-56,7,26,out,dress);
+  R(ctx,x+3,y-33,5,2,lace); R(ctx,x+24,y-33,5,2,lace);        /* punhos de renda */
+  RO(ctx,x+3,y-31,6,6,out,skin); RO(ctx,x+23,y-31,6,6,out,skin);
+
+  /* pescoço + colar */
+  R(ctx,hx+7,hy+19,7,4,skinSh); R(ctx,hx+8,hy+20,5,3,skin);
+  R(ctx,hx+5,hy+22,11,2,out); P(ctx,hx+10,hy+23,gem);
+
+  /* cabeça */
+  RO(ctx,hx,hy+1,20,21,out,skin);
+  R(ctx,hx,hy+16,2,5,skinSh); R(ctx,hx+18,hy+16,2,5,skinSh);
+
+  /* franja longa repartida + mechas da frente */
+  RO(ctx,hx-2,hy-1,24,10,out,hair);
+  R(ctx,hx+2,hy+1,7,2,hairHi); R(ctx,hx+12,hy+1,6,2,hairHi);
+  R(ctx,hx+8,hy,4,5,hair);                    /* repartição */
+  R(ctx,hx+3,hy+8,5,3,hair); R(ctx,hx+12,hy+8,6,3,hair);
+  RO(ctx,hx-4,hy+5,6,16,out,hair); RO(ctx,hx+18,hy+5,6,16,out,hair);
+  R(ctx,hx-3,hy+8,1,11,hairHi); R(ctx,hx+21,hy+8,1,11,hairHi);
+
+  faceV2(ctx,hx,hy,expr,{skin:skin,ink:'#241a38',iris:'#4a3566',lid:skinSh,blush:'#c98ab0',blushDark:'#b06a94',lip:'#7a3a5e'});
+
+  /* delineado marcante (entre a franja e os olhos) + pinta de beleza */
+  R(ctx,hx+3,hy+9,5,1,'#7a4a9e'); R(ctx,hx+12,hy+9,5,1,'#7a4a9e');
+  P(ctx,hx+16,hy+13,'#7a3a5e');
+
+  /* mecha brilhante do vinil fumê (assinatura dela) */
+  P(ctx,hx-2,hy+2,hairHi); P(ctx,hx+22,hy+2,hairHi);
+}
+
+/* ---- MOCHI v2: gatinha antropomórfica kawaii 100% original ----
+   design próprio: pelagem creme/rosada com manchinhas, laço verde-menta
+   no colo, boquinha visível com presinha, presilha de estrela, roupinha
+   pastel e satchel de entregadora. Sem rosto liso, sem laço de orelha. */
+function faceMochi(ctx,hx,hy,expr,opt){
+  var ink=opt.ink||'#4a2a28', white=opt.white||'#fffaf2', iris=opt.iris||'#8a4a3c';
+  var nose=opt.nose||'#e88a9a', mouth=opt.mouth||'#c96a6a', fang=opt.fang||'#fffaf2';
+  var blush=opt.blush||'#f2b8c6', blushD=opt.blushDark||'#e890a4';
+  var ey=hy+10, ex=hx+4, ex2=hx+15;
+
+  function olhoBase(ox){
+    R(ctx,ox,ey,4,1,ink);            /* linha de cima */
+    R(ctx,ox,ey+1,4,3,white);        /* branco grande */
+    R(ctx,ox+1,ey+1,3,3,iris);       /* íris grande */
+    P(ctx,ox+1,ey+1,white);          /* brilho */
+    P(ctx,ox+3,ey+3,'#e8b4a0');      /* brilho quente */
+    R(ctx,ox,ey+4,4,1,ink);          /* linha de baixo */
+  }
+  function olhoFechado(ox,sobe){
+    if(sobe){ P(ctx,ox,ey+2,ink); R(ctx,ox+1,ey+1,2,1,ink); P(ctx,ox+3,ey+2,ink); }
+    else { P(ctx,ox,ey+1,ink); R(ctx,ox+1,ey+2,2,1,ink); P(ctx,ox+3,ey+1,ink); }
+  }
+
+  if(expr==='feliz'){ olhoFechado(ex,true); olhoFechado(ex2,true); }
+  else if(expr==='vergonha'){ olhoFechado(ex,false); olhoFechado(ex2,false); }
+  else if(expr==='cansado'){
+    R(ctx,ex,ey,4,1,ink); R(ctx,ex,ey+1,4,2,white); R(ctx,ex+1,ey+2,2,2,iris); P(ctx,ex+1,ey+2,white);
+    R(ctx,ex2,ey,4,1,ink); R(ctx,ex2,ey+1,4,2,white); R(ctx,ex2+1,ey+2,2,2,iris); P(ctx,ex2+1,ey+2,white);
+    R(ctx,ex,ey-1,4,1,ink); R(ctx,ex2,ey-1,4,1,ink);
+  }
+  else if(expr==='surpreso'){
+    R(ctx,ex-1,ey-1,6,1,ink); R(ctx,ex-1,ey,6,5,white); R(ctx,ex,ey+1,4,4,iris); P(ctx,ex+1,ey+1,white);
+    R(ctx,ex2-1,ey-1,6,1,ink); R(ctx,ex2-1,ey,6,5,white); R(ctx,ex2,ey+1,4,4,iris); P(ctx,ex2+1,ey+1,white);
+  }
+  else if(expr==='bravo'){
+    R(ctx,ex,ey-2,5,1,ink); R(ctx,ex2+1,ey-2,5,1,ink);
+    R(ctx,ex,ey,4,1,ink); R(ctx,ex,ey+1,4,3,white); R(ctx,ex+1,ey+2,3,2,iris);
+    R(ctx,ex2,ey,4,1,ink); R(ctx,ex2,ey+1,4,3,white); R(ctx,ex2+1,ey+2,3,2,iris);
+    R(ctx,ex,ey+4,4,1,ink); R(ctx,ex2,ey+4,4,1,ink);
+  }
+  else if(expr==='encabulado'){
+    R(ctx,ex+1,ey,4,1,ink); R(ctx,ex,ey+1,4,3,white); R(ctx,ex,ey+2,3,2,iris); P(ctx,ex,ey+2,white);
+    R(ctx,ex2+1,ey,4,1,ink); R(ctx,ex2,ey+1,4,3,white); R(ctx,ex2,ey+2,3,2,iris); P(ctx,ex2,ey+2,white);
+  }
+  else if(expr==='triste'){
+    R(ctx,ex,ey-1,5,1,ink); R(ctx,ex,ey,4,4,white); R(ctx,ex+1,ey+1,3,3,iris); P(ctx,ex+1,ey+1,white);
+    R(ctx,ex2+1,ey-1,5,1,ink); R(ctx,ex2,ey,4,4,white); R(ctx,ex2+1,ey+1,3,3,iris); P(ctx,ex2+1,ey+1,white);
+    P(ctx,ex+2,ey+5,white); R(ctx,ex+2,ey+6,1,2,'#9cc4e8');
+  }
+  else { olhoBase(ex); olhoBase(ex2); }
+
+  /* nariz pequeno */
+  P(ctx,hx+11,hy+15,nose); P(ctx,hx+12,hy+15,nose); P(ctx,hx+11,hy+16,nose); P(ctx,hx+12,hy+16,nose);
+
+  /* boquinha :3 com presinha */
+  var my=hy+18;
+  if(expr==='sorriso'||expr==='feliz'||expr==='encabulado'){
+    P(ctx,hx+8,my,ink); P(ctx,hx+9,my+1,ink); P(ctx,hx+10,my,ink);
+    P(ctx,hx+12,my,ink); P(ctx,hx+13,my+1,ink); P(ctx,hx+14,my,ink);
+    P(ctx,hx+11,my-1,fang);                    /* a presinha */
+  }
+  else if(expr==='surpreso'){ RR(ctx,hx+10,my-1,3,3,ink); P(ctx,hx+11,my,mouth); }
+  else if(expr==='bravo'){ R(ctx,hx+9,my,5,1,ink); P(ctx,hx+8,my+1,ink); P(ctx,hx+14,my+1,ink); P(ctx,hx+11,my-1,fang); }
+  else if(expr==='triste'){ P(ctx,hx+9,my+1,ink); P(ctx,hx+10,my,ink); P(ctx,hx+11,my+1,ink); P(ctx,hx+12,my,ink); P(ctx,hx+13,my+1,ink); }
+  else if(expr==='vergonha'){ P(ctx,hx+9,my,ink); P(ctx,hx+11,my,ink); P(ctx,hx+13,my,ink); }
+  else if(expr==='cansado'){ R(ctx,hx+9,my+1,4,1,ink); P(ctx,hx+11,my-1,fang); }
+  else { P(ctx,hx+9,my,ink); P(ctx,hx+10,my+1,ink); P(ctx,hx+11,my,ink); P(ctx,hx+12,my+1,ink); P(ctx,hx+13,my,ink); P(ctx,hx+11,my-1,fang); }
+
+  /* bigodes */
+  R(ctx,hx-3,hy+14,3,1,ink); R(ctx,hx-3,hy+17,3,1,ink);
+  R(ctx,hx+20,hy+14,3,1,ink); R(ctx,hx+20,hy+17,3,1,ink);
+
+  /* bochechas rosadas */
+  if(expr==='vergonha'){ R(ctx,hx+1,hy+13,5,3,blushD); R(ctx,hx+18,hy+13,5,3,blushD); }
+  else if(expr==='surpreso'){ /* assustada, sem bochecha */ }
+  else { R(ctx,hx+1,hy+13,4,3,blush); R(ctx,hx+19,hy+13,4,3,blush); }
+}
+
+function drawMochi(ctx,x,y,t,expr){
+  var b=Math.sin(t*2.6)*1.2;
+  var hy=y-72+b+(expr==='surpreso'?-2:0);
+  var hx=x+4;
+  var out='#4a2a28', fur='#f6e7d8', furHi='#fff6ea', furSh='#e8c9b8', pink='#f2b8c6';
+  var earIn='#e890a4', mint='#7fd8c4', mintHi='#a8f0dc', mintSh='#4cb89e';
+  var dress='#bfeee2', dressHi='#dff8f0', dressSh='#8ad4c2';
+  var strap='#a8724a', bag='#c98a5c', star='#ffd76a', starSh='#e0a83c';
+
+  /* rabo enrolado (cor de creme com ponta rosa) */
+  RO(ctx,x+27,y-30,5,22,out,fur);
+  RO(ctx,x+28,y-38,6,10,out,fur);
+  R(ctx,x+30,y-36,3,3,pink); R(ctx,x+28,y-24,4,3,pink);
+  R(ctx,x+28,y-28,1,16,furSh);
+
+  /* pernas curtas + sapatinhos */
+  RO(ctx,x+10,y-16,6,12,out,fur); RO(ctx,x+18,y-16,6,12,out,fur);
+  RO(ctx,x+9,y-5,8,5,out,mint); RO(ctx,x+17,y-5,8,5,out,mint);
+  R(ctx,x+10,y-2,6,1,mintSh); R(ctx,x+18,y-2,6,1,mintSh);
+
+  /* roupinha pastel: vestido com saia rodada */
+  R(ctx,x+6,y-46,22,26,out);
+  R(ctx,x+7,y-45,20,24,dress);
+  R(ctx,x+7,y-45,20,3,dressHi);
+  R(ctx,x+5,y-30,24,12,out); R(ctx,x+6,y-29,22,10,dress);   /* saia */
+  R(ctx,x+6,y-21,22,2,dressSh);
+  for(var dx=7;dx<28;dx+=4){ P(ctx,x+dx,y-25,dressSh); P(ctx,x+dx+1,y-27,dressHi); } /* bolinhas */
+  /* alça do satchel */
+  R(ctx,x+8,y-46,3,22,strap); R(ctx,x+9,y-42,1,14,'#8a5c3c');
+  RO(ctx,x+22,y-27,9,9,out,bag); R(ctx,x+24,y-24,5,1,'#8a5c3c');
+
+  /* mangas puff + patinhas */
+  RO(ctx,x+3,y-45,7,10,out,dress); RO(ctx,x+24,y-45,7,10,out,dress);
+  R(ctx,x+4,y-43,5,2,dressHi); R(ctx,x+25,y-43,5,2,dressHi);
+  RO(ctx,x+4,y-35,6,6,out,fur); RO(ctx,x+24,y-35,6,6,out,fur);
+  P(ctx,x+6,y-33,furSh); P(ctx,x+26,y-33,furSh);
+
+  /* laço verde-menta no colo/peito (NÃO na orelha) */
+  R(ctx,x+13,y-41,8,2,out);
+  R(ctx,x+8,y-42,6,6,out); R(ctx,x+9,y-41,4,4,mint); R(ctx,x+20,y-42,6,6,out); R(ctx,x+21,y-41,4,4,mint);
+  R(ctx,x+15,y-42,4,4,out); R(ctx,x+16,y-41,2,2,mintHi);
+  P(ctx,x+10,y-40,mintHi); P(ctx,x+23,y-40,mintHi);
+
+  /* pescoço */
+  R(ctx,hx+9,hy+21,6,3,furSh); R(ctx,hx+10,hy+22,4,2,fur);
+
+  /* orelhas de gato triangulares afiadas (presas no topo da cabeça) */
+  R(ctx,hx+5,hy-9,2,2,out); R(ctx,hx+4,hy-8,4,2,out); R(ctx,hx+3,hy-7,6,2,out);
+  R(ctx,hx+2,hy-6,8,2,out); R(ctx,hx+1,hy-4,10,6,out);
+  R(ctx,hx+5,hy-8,1,2,fur); R(ctx,hx+4,hy-7,3,2,fur); R(ctx,hx+3,hy-6,5,2,fur); R(ctx,hx+2,hy-4,8,6,fur);
+  R(ctx,hx+5,hy-7,2,2,earIn); R(ctx,hx+4,hy-5,3,3,earIn); R(ctx,hx+5,hy-3,2,2,earIn);
+  R(ctx,hx+17,hy-9,2,2,out); R(ctx,hx+16,hy-8,4,2,out); R(ctx,hx+15,hy-7,6,2,out);
+  R(ctx,hx+14,hy-6,8,2,out); R(ctx,hx+13,hy-4,10,6,out);
+  R(ctx,hx+18,hy-8,1,2,fur); R(ctx,hx+17,hy-7,3,2,fur); R(ctx,hx+16,hy-6,5,2,fur); R(ctx,hx+14,hy-4,8,6,fur);
+  R(ctx,hx+17,hy-7,2,2,earIn); R(ctx,hx+17,hy-5,3,3,earIn); R(ctx,hx+17,hy-3,2,2,earIn);
+
+  /* cabeça grande e redonda (pelagem creme) */
+  RO(ctx,hx,hy+1,24,22,out,fur);
+  R(ctx,hx+2,hy+3,20,3,furHi);
+  R(ctx,hx+1,hy+17,22,4,furSh);
+  /* manchinhas rosadas */
+  R(ctx,hx+1,hy+8,4,4,pink); R(ctx,hx+2,hy+7,2,2,pink);     /* manchinha sobre o olho esquerdo */
+  R(ctx,hx+17,hy+14,4,3,pink); P(ctx,hx+16,hy+16,pink);     /* manchinha da bochecha */
+  R(ctx,hx+8,hy+2,3,2,pink); P(ctx,hx+9,hy+1,pink);         /* manchinha da franja */
+
+  /* franja */
+  R(ctx,hx+3,hy+2,18,3,fur); R(ctx,hx+4,hy+5,4,3,fur); R(ctx,hx+11,hy+5,5,2,fur); R(ctx,hx+17,hy+5,3,3,fur);
+
+  faceMochi(ctx,hx,hy,expr,{ink:'#4a2a28',iris:'#8a4a3c',nose:'#e88a9a',mouth:'#c96a6a',blush:'#f2b8c6',blushDark:'#e890a4'});
+
+  /* presilha de estrela (brilhante, no lado da franja) */
+  P(ctx,hx+19,hy+1,star); P(ctx,hx+18,hy+2,star); P(ctx,hx+19,hy+2,star); P(ctx,hx+20,hy+2,star); P(ctx,hx+19,hy+3,star);
+  P(ctx,hx+18,hy+1,starSh); P(ctx,hx+20,hy+1,starSh); P(ctx,hx+18,hy+3,starSh); P(ctx,hx+20,hy+3,starSh);
+  P(ctx,hx+19,hy+2,furHi);
+}
+
 var CHARS = {
   lina:  {draw:drawLina,  name:'Lina Vasques',  role:'quadrinista',        color:'#ffcf7a'},
   theo:  {draw:drawTheo,  name:'Theo Amaral',   role:'enfermeiro noturno', color:'#8fb8ff'},
@@ -913,10 +1136,12 @@ var CHARS = {
   rafa:  {draw:drawRafa,  name:'Rafa Duarte',   role:'motorista',          color:'#e0a060'},
   cida:  {draw:drawCida,  name:'Dona Cida',     role:'florista',           color:'#c9a0e8'},
   icaro: {draw:drawIcaro, name:'Ícaro Menezes', role:'professor (ex-)',    color:'#b8a48a'},
+  cinthya:{draw:drawCinthya,name:'Cinthya Ravel',role:'poeta gótica',      color:'#b48ae0'},
+  mochi: {draw:drawMochi, name:'Mochi',         role:'entregadora de madrugada', color:'#7fd8c4'},
   aldo:  {draw:drawAldo,  name:'Sr. Aldo',      role:'o dono',             color:'#ffb347'}
 };
 A.art.CHARS = CHARS;
-A.art.PORTRAIT_CAM = { lina: { tx: 0, ty: 0, fx: 4, fy: 85 }, theo: { tx: 0, ty: 0, fx: 4, fy: 85 }, nina: { tx: 0, ty: 0, fx: 4, fy: 88 }, rafa: { tx: 0, ty: 0, fx: 4, fy: 86 }, cida: { tx: 0, ty: 0, fx: 4, fy: 83 }, icaro: { tx: 0, ty: 0, fx: 4, fy: 86 } };
+A.art.PORTRAIT_CAM = { lina: { tx: 0, ty: 0, fx: 4, fy: 85 }, theo: { tx: 0, ty: 0, fx: 4, fy: 85 }, nina: { tx: 0, ty: 0, fx: 4, fy: 88 }, rafa: { tx: 0, ty: 0, fx: 4, fy: 86 }, cida: { tx: 0, ty: 0, fx: 4, fy: 83 }, icaro: { tx: 0, ty: 0, fx: 4, fy: 86 }, cinthya: { tx: 0, ty: 0, fx: 4, fy: 85 }, mochi: { tx: 2, ty: 0, fx: 2, fy: 80 } };
 
 function drawChar(ctx,id,x,footY,t,expr){
   var c=CHARS[id];
@@ -929,7 +1154,8 @@ function drawChar(ctx,id,x,footY,t,expr){
 }
 
 var POS = {left:130, center:240, right:350, farleft:70, farright:410,
-           p1:66, p2:132, p3:198, p4:264, p5:330, p6:396};
+           p1:66, p2:132, p3:198, p4:264, p5:330, p6:396,
+           g1:26, g2:84, g3:142, g4:200, g5:258, g6:316, g7:374, g8:432};
 
 /* =========================================================
    CENA COMPLETA
@@ -1005,6 +1231,11 @@ A.art.bakeLayer = function(ctx,t,o,layer){
     drawLamps(ctx,0.4,o);
   } else {
     drawCounter(ctx,t,{blackout:o.blackout});
+  }
+  if(o.tint){
+    ctx.globalAlpha=0.18;
+    R(ctx,0,0,W,H,o.tint);
+    ctx.globalAlpha=1;
   }
 };
 A.art.drawCharOnly = function(ctx,id,x,footY,t,expr){ var c=CHARS[id]; if(c) c.draw(ctx,x,footY,t,expr||'neutro'); };

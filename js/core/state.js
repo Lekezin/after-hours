@@ -30,7 +30,7 @@ export function freshState(diff) {
     v: 3, started: true,
     night: 1, scene: 0, step: 0, line: 0, ctx: 'intro',
     choiceStep: null, choiceOpt: null, prepRating: null,
-    rel: { lina: 0, theo: 0, nina: 0, rafa: 0, cida: 0, icaro: 0 },
+    rel: { lina: 0, theo: 0, nina: 0, rafa: 0, cida: 0, icaro: 0, cinthya: 0, mochi: 0 },
     flags: {}, secrets: {}, recipes: {}, notes: {},
     inv: D.makeInventory(diff),
     drinks: 0, served: [],

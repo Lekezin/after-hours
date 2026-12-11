@@ -35,7 +35,7 @@ export function updateHUD(){
   var nightEl=$('pillNight'), timeEl=$('pillTime'), wEl=$('pillWeather');
   if(nightEl){
     if(isBonus()) nightEl.innerHTML='<b>Noite bônus</b> ★';
-    else nightEl.innerHTML='<b>Noite '+Math.min(store.S.night,7)+'</b>/7'+(store.S.ngplus?' <span class="ngtag">NG+</span>':'');
+    else nightEl.innerHTML='<b>Noite '+Math.min(store.S.night,D.NIGHTS.length)+'</b>/'+D.NIGHTS.length+(store.S.ngplus?' <span class="ngtag">NG+</span>':'');
   }
   if(timeEl) timeEl.textContent=store.S.time;
   if(wEl){

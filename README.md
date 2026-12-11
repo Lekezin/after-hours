@@ -2,7 +2,7 @@
 
 **Visual novel de cafeteria noturna + simulador de bebidas**, agora numa base de código de jogo de verdade: shell HTML fino, CSS modular, **ES modules por sistema**, **todo o conteúdo em JSON** e **arte/áudio como arquivos** — com um passo de build que gera o arquivo único distribuível.
 
-Sete noites (+ **noite bônus**), seis clientes com arco próprio, **quatorze receitas**, **sete finais + o final exclusivo do Novo Jogo+ + o desfecho da noite bônus**, **quinze eventos de madrugada** e sistema de save. Tudo em português, tudo original, **sem dependências externas em tempo de execução**.
+Nove noites (+ **noite bônus**), oito clientes com arco próprio, **vinte receitas**, **dez finais de história + o final exclusivo do Novo Jogo+ + o desfecho da noite bônus**, **quarenta e um eventos de madrugada** e sistema de save. Tudo em português, tudo original, **sem dependências externas em tempo de execução**.
 
 ![Cena do jogo](preview-scene.png)
 
@@ -76,12 +76,12 @@ after-hours/
 ├── data/                      TODO o conteúdo — nada de história no código
 │   ├── characters.json        elenco (nomes, papéis, cores) e segredos
 │   ├── ingredients.json       bases, ingredientes, estoque inicial e tetos
-│   ├── recipes.json           14 receitas (8 normais + 6 secretas)
+│   ├── recipes.json           20 receitas (12 normais + 8 secretas)
 │   ├── notes.json             notas do Sr. Aldo
-│   ├── nights.json            as 7 noites (cenas, falas, escolhas, preparos)
+│   ├── nights.json            as 9 noites (cenas, falas, escolhas, preparos)
 │   ├── bonus-night.json       a noite bônus + desfecho próprio
 │   ├── events.json            15 eventos de madrugada condicionais
-│   ├── endings.json           8 finais (prioridade + condição + corpo)
+│   ├── endings.json           11 finais (prioridade + condição + corpo)
 │   └── ui.json                textos de interface (título, tutorial, menus)
 │
 ├── assets/                    arte e áudio como arquivos
@@ -153,7 +153,7 @@ Isso mantém o motor **livre de história**: trocar diálogo, adicionar uma noit
 
 | | falas | opções de escolha | preparos |
 |---|---|---|---|
-| 7 noites (20 cenas, 5 condicionais) | 150 | 69 | 14 |
+| 9 noites (26 cenas, 5 condicionais) | 150 | 69 | 20 |
 | noite bônus (4 cenas) | 27 | 12 | 4 |
 | 15 eventos de madrugada | 42 | 40 | — |
 | **total** | **219** | **121** | **18** |
@@ -199,7 +199,7 @@ O build converte cada asset em data URI (`window.__AH_ASSETS__`), então o arqui
 | Noite bônus | botão ★ na tela inicial ou na tela de final |
 | Novo Jogo+ | botão ↻ na tela de final |
 
-### Os seis clientes
+### Os oito clientes
 
 | Cliente | Quem é | O segredo |
 |---|---|---|
@@ -264,14 +264,14 @@ node test/endings.js            # dados + condições compiladas + 9 finais/desf
 node test/modules.js            # grafo de imports/exports, regras de jogo, serving da versão modular
 node test/dev-modules.js        # roda a versão multi-arquivo (ES modules) num DOM do jsdom
 node test/assets.js             # integridade dos 127 assets (PNG/WAV, âncoras, orçamento)
-node test/playthrough.js care 3 # joga as 7 noites no build único (good/random/bad/care/collect/perfect)
+node test/playthrough.js care 3 # joga as 9 noites no build único (good/random/bad/care/collect/perfect)
 node test/session.js            # save/continue, modais, preparo, resumo
 node test/bonus.js              # noite bônus inteira
 node test/ngplus.js             # Novo Jogo+, herança, afinidade 0,6, final exclusivo
 node test/compat.js             # save antigo, save corrompido, retomada no bônus
 ```
 
-Estado atual: **7/7 finais de história + final de NG+ + desfecho bônus** verificados, 6 estratégias jogando as 7 noites com **0 erros de JS**, noite bônus e Novo Jogo+ de ponta a ponta, events disparando (até 11 eventos numa partida completa), saves antigos compatíveis e o grafo de módulos validado.
+Estado atual: **10/10 finais de história + final de NG+ + desfecho bônus** verificados, 6 estratégias jogando as 9 noites com **0 erros de JS**, noite bônus e Novo Jogo+ de ponta a ponta, eventos disparando (até 30 eventos numa partida completa), saves antigos compatíveis e o grafo de módulos validado.
 
 ---
 

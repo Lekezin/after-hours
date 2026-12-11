@@ -18,10 +18,21 @@ var PROG = {
   warm:   [[261.63,329.63,392.00,493.88],[220.00,261.63,329.63,440.00],[174.61,220.00,261.63,349.23],[196.00,246.94,293.66,392.00]],
   sad:    [[220.00,261.63,329.63,392.00],[196.00,233.08,293.66,349.23],[174.61,220.00,261.63,329.63],[164.81,207.65,246.94,311.13]],
   tense:  [[220.00,233.08,311.13,329.63],[207.65,246.94,311.13,369.99],[196.00,233.08,293.66,349.23],[185.00,220.00,277.18,329.63]],
-  party:  [[261.63,329.63,392.00,523.25],[220.00,277.18,329.63,440.00],[233.08,293.66,349.23,466.16],[196.00,246.94,293.66,392.00]]
+  party:  [[261.63,329.63,392.00,523.25],[220.00,277.18,329.63,440.00],[233.08,293.66,349.23,466.16],[196.00,246.94,293.66,392.00]],
+  neon:   [[220.00,246.94,261.63,329.63],[207.65,233.08,261.63,311.13],[174.61,196.00,233.08,261.63],[164.81,185.00,207.65,246.94]],
+  doce:   [[261.63,329.63,392.00,523.25],[246.94,293.66,349.23,493.88],[220.00,261.63,329.63,440.00],[233.08,293.66,349.23,466.16]],
+  final:  [[261.63,329.63,392.00,493.88],[220.00,277.18,329.63,440.00],[196.00,246.94,293.66,392.00],[261.63,329.63,392.00,523.25]]
 };
-var BASS = { calm:[55,43.65,49,41.2], warm:[65.41,55,43.65,49], sad:[55,49,43.65,41.2], tense:[55,51.91,49,46.25], party:[65.41,55,58.27,49] };
+var BASS = { calm:[55,43.65,49,41.2], warm:[65.41,55,43.65,49], sad:[55,49,43.65,41.2], tense:[55,51.91,49,46.25], party:[65.41,55,58.27,49],
+  neon:[55,51.91,46.25,43.65], doce:[65.41,58.27,49,55], final:[65.41,55,49,58.27] };
 var PENTA=[523.25,587.33,659.25,783.99,880.00,1046.5];
+/* escalas por clima: mesma técnica, cores diferentes */
+var SC = {
+  def:   PENTA,
+  neon:  [493.88,523.25,587.33,622.25,698.46,783.99,880.00],          /* menor, vidro fumê */
+  doce:  [523.25,587.33,659.25,698.46,783.99,880.00,1046.50,1174.66], /* doce, brilhante */
+  final: [523.25,659.25,698.46,783.99,880.00,1046.50,1174.66,1318.51] /* ampla, de amanhecer */
+};
 
 function ensure(){
   if(AC) return true;
@@ -40,7 +51,7 @@ function now(){ return AC? AC.currentTime : 0; }
 
 /* ---------- amostras (assets/audio) ---------- */
 var samples = {};                 /* nome -> AudioBuffer */
-var SAMPLES = ['click','cup','liquid','steam','bell','thunder','good','bad','page','heart','rain-loop','room-loop'];
+var SAMPLES = ['click','cup','liquid','steam','bell','thunder','good','bad','page','heart','rain-loop','room-loop','storm-loop','birds-loop','sparkle'];
 var SAMPLE_ALIAS = { pour:'liquid', success:'good', fail:'bad', rain_in:'rain-loop' };
 var AMB = {};                     /* fontes em loop */
 
@@ -117,6 +128,13 @@ function buildRain(){
 }
 function setRain(v,smooth){
   if(!AC) return;
+  /* tempestade forte: chuva pesada + vento (storm-loop); senão, chuva fina */
+  if(samples['storm-loop']){
+    if(v>=0.72){
+      if(!AMB['storm-loop']) loopSample('storm-loop', Math.max(0.0001,v));
+      setLoop('storm-loop', v*0.9, smooth);
+    } else if(AMB['storm-loop']) setLoop('storm-loop', 0, smooth);
+  }
   /* preferência: chuva em arquivo (assets/audio/rain-loop.wav) */
   if(samples['rain-loop']){
     if(!AMB['rain-loop']) loopSample('rain-loop', Math.max(0.0001,v));
@@ -202,7 +220,8 @@ function tick(){
   if(step===2){
     /* melodia esparsa pentatônica, com silêncio frequente */
     if(Math.random()<0.55){
-      var n=PENTA[Math.floor(Math.random()*PENTA.length)];
+      var scale=SC[state.mood]||SC.def;
+      var n=scale[Math.floor(Math.random()*scale.length)];
       pluck(n*(state.blackout?0.5:1), state.blackout?0.05:0.085);
     }
     if(state.mood==='party'||state.mood==='warm') noiseBurst(0.10,3200,0.05,'highpass');
@@ -232,6 +251,13 @@ export const AUD = {
   unlock:function(){ if(!ensure()) return; if(AC.state==='suspended') AC.resume(); },
   setVolume:function(v){ state.volume=v; if(master) master.gain.value=v; },
   setRain:function(v){ state.rain=v; setRain(v,true); },
+  setDawn:function(on){
+    if(!AC) return;
+    if(on){
+      if(!AMB['birds-loop']) loopSample('birds-loop', 0.32);
+      setLoop('birds-loop', 0.32, true);
+    } else if(AMB['birds-loop']) setLoop('birds-loop', 0, true);
+  },
   setMood:function(m){ if(state.mood===m) return; state.mood=m; step=0; },
   setBlackout:function(b){ state.blackout=!!b; },
   musicOn:function(){ return state.music; },

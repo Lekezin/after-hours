@@ -27,18 +27,22 @@ const check = (label, ok, extra) => {
 
   const base = over => Object.assign({
     flags: {}, recipes: {}, notes: {}, secrets: {},
-    rel: { lina: 0, theo: 0, nina: 0, rafa: 0, cida: 0, icaro: 0 },
+    rel: { lina: 0, theo: 0, nina: 0, rafa: 0, cida: 0, icaro: 0, cinthya: 0, mochi: 0 },
     ngplus: false, mode: 'story',
   }, over);
   const allRec = {}; D.RECIPES.forEach(r => allRec[r.id] = true);
   const allNotes = {}; D.NOTES.forEach(n => allNotes[n.id] = true);
   const hi = { lina: 13, theo: 13, nina: 13, rafa: 13, cida: 13, icaro: 13 };   /* 78 no total */
+  const hi8 = Object.assign({}, hi, { cinthya: 12, mochi: 12 });               /* +24 */
 
   const cases = [
     ['bilhete', 'segredo', base({ rel: hi, flags: { lina_mostrou: 1, theo_abriu: 1, nina_janela: 1, rafa_ice: 1, cida_paz: 1, icaro_aberto: 1, final_bilhete: 1 }, recipes: allRec, notes: allNotes })],
+    ['oito_luzes', 'as oito cadeiras', base({ rel: hi8, flags: { lina_mostrou: 1, theo_abriu: 1, nina_janela: 1, rafa_ice: 1, cida_paz: 1, icaro_aberto: 1, cinthya_versos: 1, mochi_carta: 1 }, recipes: allRec, notes: allNotes })],
     ['antes_do_sol', 'completo', base({ rel: hi, flags: { lina_mostrou: 1, theo_abriu: 1, nina_janela: 1, rafa_ice: 1, cida_paz: 1, icaro_aberto: 1 }, recipes: allRec, notes: allNotes })],
     ['tinta', 'lina', base({ rel: { lina: 15, theo: 2, nina: 2, rafa: 2, cida: 2, icaro: 2 }, flags: { lina_mostrou: 1 }, recipes: allRec, notes: allNotes })],
+    ['vidro', 'cinthya', base({ rel: { lina: 2, theo: 2, nina: 2, rafa: 2, cida: 2, icaro: 2, cinthya: 15, mochi: 2 }, flags: { cinthya_versos: 1 }, recipes: allRec, notes: allNotes })],
     ['plantao', 'theo', base({ rel: { lina: 2, theo: 15, nina: 2, rafa: 2, cida: 2, icaro: 2 }, flags: { theo_abriu: 1 }, recipes: allRec, notes: allNotes })],
+    ['estrela', 'mochi', base({ rel: { lina: 2, theo: 2, nina: 2, rafa: 2, cida: 2, icaro: 2, mochi: 15 }, flags: { mochi_carta: 1 }, recipes: allRec, notes: allNotes })],
     ['mesa', 'grupo', base({ rel: { lina: 9, theo: 9, nina: 9, rafa: 9, cida: 9, icaro: 9 }, flags: {}, recipes: {}, notes: {} })],
     ['cinza', 'neutro', base({ rel: { lina: 5, theo: 5, nina: 5, rafa: 5, cida: 5, icaro: 5 }, flags: {} })],
     ['ultima', 'melancólico', base({ rel: { lina: 2, theo: 2, nina: 2, rafa: 1, cida: 1, icaro: 1 }, flags: {} })],
@@ -104,11 +108,14 @@ const check = (label, ok, extra) => {
   check('condição nega abaixo do limite', expr(base({ rel: { lina: 8, theo: 8, nina: 8, rafa: 8, cida: 8, icaro: 7 } })) === false, 'total 47');
   check('H se expõe à UI', typeof H.total === 'function' && H.total(base({ rel: { lina: 3 } })) === 3);
 
-  /* receita bônus e 14 receitas */
-  check('14 receitas', D.RECIPES.length === 14, D.RECIPES.length);
+  /* receita bônus e 20 receitas */
+  check('20 receitas', D.RECIPES.length === 20, D.RECIPES.length);
   check('receita exclusiva da noite bônus', D.RECIPES.filter(r => r.bonus).length === 1, D.RECIPES.find(r => r.bonus).name);
   check('noite bônus com 4 cenas', D.BONUS.scenes.length === 4);
-  check('eventos de madrugada', D.EVENTS.length >= 8, D.EVENTS.length + ' eventos');
+  check('eventos de madrugada', D.EVENTS.length >= 40, D.EVENTS.length + ' eventos');
+  check('9 noites de campanha', D.NIGHTS.length === 9, D.NIGHTS.length);
+  check('11 finais', D.ENDINGS.length === 11, D.ENDINGS.length);
+  check('segredos dos clientes novos', !!D.SECRET_FLAGS.cinthya && !!D.SECRET_FLAGS.mochi);
 
   /* todas as cenas dos eventos são válidas (linhas com texto e escolhas com opções) */
   let sceneProblems = 0;

@@ -97,7 +97,7 @@ export function openMenu(){
     '<button class="btn ghost" id="mnSettings">⚙ Ajustes</button>'+
     '<button class="btn ghost" id="mnTitle">☰ Tela inicial</button>'+
     '</div>'+
-    '<p class="modal-note">'+(sv?('Save: noite '+sv.night+'/7 · '+(sv.drinks||0)+' bebidas servidas'):'Nenhum save ainda')+'</p>';
+    '<p class="modal-note">'+(sv?('Save: noite '+sv.night+'/'+D.NIGHTS.length+' · '+(sv.drinks||0)+' bebidas servidas'):'Nenhum save ainda')+'</p>';
   openModal('Menu',html);
   $('mnResume').onclick=closeModal;
   $('mnTut').onclick=function(){ openModal('Como jogar',tutorialHTML()); };

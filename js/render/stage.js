@@ -17,6 +17,7 @@ export function sceneOpts(){
   return {
     title:!!(store.S && store.S.phase==='title'),
     weather:(store.S?store.S.weather:'fina'), blackout:!!(store.S&&store.S.blackout), party:!!(store.S&&store.S.party),
+    bg:(store.S&&store.S.bg)||null,
     dawn:(store.S&&store.S.dawn)?1:0, decor:(store.S&&store.S.decor)||{}, time:(store.S&&store.S.time)||'23:00', chars:chars
   };
 }

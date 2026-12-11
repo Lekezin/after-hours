@@ -164,6 +164,77 @@
       "secret": true,
       "bonus": true,
       "desc": "A bebida que os seis inventaram numa mesa. Só existe quando todo mundo está junto."
+    },
+    {
+      "id": "rosanegra",
+      "name": "Rosa Negra",
+      "base": "chocolate",
+      "ings": [
+        "cacau",
+        "chantilly"
+      ],
+      "secret": false,
+      "desc": "Escura por fora, doce por baixo — igual certas pessoas que chegam de madrugada."
+    },
+    {
+      "id": "quentinho",
+      "name": "Quentinho de Madrugada",
+      "base": "leite",
+      "ings": [
+        "baunilha",
+        "marshmallow",
+        "mel"
+      ],
+      "secret": false,
+      "desc": "Leite quente para mãos frias. O marshmallow não é opcional."
+    },
+    {
+      "id": "vidrofume",
+      "name": "Vidro Fumê",
+      "base": "cafe",
+      "ings": [
+        "creme",
+        "cacau"
+      ],
+      "secret": false,
+      "desc": "Café com um véu de creme: dá para ver o mundo sem o mundo ver você."
+    },
+    {
+      "id": "sereno",
+      "name": "Sereno",
+      "base": "cha",
+      "ings": [
+        "gengibre",
+        "laranja"
+      ],
+      "secret": false,
+      "desc": "Para quem respirou fundo, decidiu ficar e pediu o chá mais simples da casa."
+    },
+    {
+      "id": "versonoturno",
+      "name": "Verso Noturno",
+      "base": "chocolate",
+      "ings": [
+        "cacau",
+        "hortela",
+        "chantilly"
+      ],
+      "secret": true,
+      "note": "nota6",
+      "desc": "Escrita no verso de um poema. Quatro linhas: cacau, hortelã, chantilly e silêncio."
+    },
+    {
+      "id": "estreladomadrugada",
+      "name": "Estrela da Madrugada",
+      "base": "leite",
+      "ings": [
+        "mel",
+        "marshmallow",
+        "canela"
+      ],
+      "secret": true,
+      "note": "nota7",
+      "desc": "Doce, quente e brilhante o suficiente para achar o caminho de volta para casa."
     }
   ]
 }

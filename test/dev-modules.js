@@ -88,8 +88,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     console.log('   erros capturados:', errors.slice(0, 5));
   }
   check('main.js importado sem erro', !!(w.AH && w.AH.game), w.AH ? 'v' + w.AH.version : 'AH ausente');
-  check('dados carregados pelo fetch', w.AH && w.AH.data.RECIPES.length === 14, w.AH && w.AH.data.NIGHTS.length + ' noites');
-  check('assets do disco listados', w.AH && w.AH.art.CHARS && Object.keys(w.AH.art.CHARS).length === 7);
+  check('dados carregados pelo fetch', w.AH && w.AH.data.RECIPES.length === 20, w.AH && w.AH.data.NIGHTS.length + ' noites');
+  check('assets do disco listados', w.AH && w.AH.art.CHARS && Object.keys(w.AH.art.CHARS).length === 9);
   check('tela de carregamento saiu', !$('#boot') || $('#boot').hidden || $('#boot').classList.contains('done'));
   check('título com textos de data/ui.json', ($('#titleDesc').textContent || '').includes('cafeteria'), ($('#titleDesc').textContent || '').slice(0, 40) + '…');
   check('tela inicial visível', !$('#titleScreen').hidden);

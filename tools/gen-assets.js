@@ -53,12 +53,19 @@ const BACKGROUNDS = [
   ['blackout', { weather: 'tempestade', time: '02:10', blackout: true }],
   ['party',    { weather: 'fina', time: '01:20', party: true, decor: { banner: true } }],
   ['title',    { weather: 'fina', time: '22:50', dawn: 0 }],
+  ['storm',    { weather: 'tempestade', time: '03:20', tint: '#2a2450' }],
+  ['late',     { weather: 'fina', time: '04:10', tint: '#3a2c55', decor: { poster: true } }],
 ];
+/* filtro opcional: node tools/gen-assets.js --only=art --bgs=storm,late
+   (só assa os cenários listados — não re-gera os existentes) */
+const BGS_ONLY = (process.argv.find(a => a.startsWith('--bgs=')) || '').split('=')[1];
 
 function genBackgrounds() {
   mkdir('art/backgrounds');
   let total = 0;
-  for (const [name, opts] of BACKGROUNDS) {
+  const wanted = BGS_ONLY ? BGS_ONLY.split(',') : null;
+  const list = wanted ? BACKGROUNDS.filter(([n]) => wanted.includes(n)) : BACKGROUNDS;
+  for (const [name, opts] of list) {
     for (const layer of ['back', 'front']) {
       const cv = createCanvas(480, 270), ctx = cv.getContext('2d');
       ctx.imageSmoothingEnabled = false;
@@ -67,12 +74,14 @@ function genBackgrounds() {
     }
   }
   /* sobreposições de decoração (flores da Cida / pôster da Lina) */
-  for (const key of ['flores', 'poster']) {
-    const cv = createCanvas(480, 270), ctx = cv.getContext('2d');
-    ART.decorOverlay(ctx, key);
-    total += save(cv, 'art/backgrounds/decor-' + key + '.png');
+  if (!wanted) {
+    for (const key of ['flores', 'poster']) {
+      const cv = createCanvas(480, 270), ctx = cv.getContext('2d');
+      ART.decorOverlay(ctx, key);
+      total += save(cv, 'art/backgrounds/decor-' + key + '.png');
+    }
   }
-  console.log('  cenários:', BACKGROUNDS.length * 2 + 2, '(' + (total / 1024).toFixed(0) + ' KB)');
+  console.log('  cenários:', list.length * 2 + (wanted ? 0 : 2), '(' + (total / 1024).toFixed(0) + ' KB)');
 }
 
 /* =========================================================
@@ -277,6 +286,55 @@ const SFX = {
       const hum = Math.sin(2 * Math.PI * 58 * t) * 0.05 + Math.sin(2 * Math.PI * 87 * t) * 0.02;
       const crackle = (rnd() > 0.997 ? rnd() * 0.5 : 0);
       out[i] = hum + crackle * Math.pow(1 - (i % RATE) / RATE, 3);
+    }
+    return out;
+  },
+  'storm-loop'() {
+    const n = RATE * 5, out = new Array(n);
+    let p1 = 0, p2 = 0, rumble = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / RATE;
+      p1 = p1 * 0.55 + rnd() * 0.45;
+      p2 = p2 * 0.97 + rnd() * 0.03;
+      if (rnd() > 0.9995) rumble = 1;
+      rumble *= 0.9992;
+      const wind = Math.sin(t * 0.5) * 0.5 + Math.sin(t * 1.7) * 0.25;
+      const rain = (p1 * 0.42 + p2 * 0.62) * (0.85 + 0.15 * wind);
+      const low = (rumble * Math.sin(2 * Math.PI * 42 * t) * 0.5 + rumble * Math.sin(2 * Math.PI * 61 * t) * 0.3);
+      out[i] = rain * 0.55 + low * 0.35;
+    }
+    return out;
+  },
+  'birds-loop'() {
+    const n = RATE * 5, out = new Array(n);
+    let next = RATE * 0.4;
+    for (let i = 0; i < n; i++) {
+      out[i] = rnd() * 0.008;
+    }
+    for (let c = 0; c < 14; c++) {
+      const start = Math.floor(next);
+      const f0 = 2400 + (rnd() + 1) * 700;
+      const f1 = f0 * (1.25 + (rnd() + 1) * 0.3);
+      const len = Math.floor(RATE * (0.10 + (rnd() + 1) * 0.06));
+      for (let i = 0; i < len && start + i < n; i++) {
+        const tt = i / len;
+        const f = f0 + (f1 - f0) * tt;
+        out[start + i] += Math.sin(2 * Math.PI * f * i / RATE) * 0.16 * Math.sin(Math.PI * tt) * (1 - tt * 0.3);
+      }
+      next += RATE * (0.28 + (rnd() + 1) * 0.22);
+    }
+    return out;
+  },
+  sparkle() {
+    const n = Math.floor(RATE * 0.9), out = new Array(n);
+    const freqs = [1046.5, 1318.5, 1568, 2093];
+    for (let k = 0; k < freqs.length; k++) {
+      const off = Math.floor(RATE * 0.06 * k);
+      const len = Math.floor(RATE * (0.5 - k * 0.07));
+      for (let i = 0; i < len && off + i < n; i++) {
+        const tt = i / len;
+        out[off + i] += (Math.sin(2 * Math.PI * freqs[k] * i / RATE) * 0.20 + Math.sin(2 * Math.PI * freqs[k] * 2 * i / RATE) * 0.05) * Math.pow(1 - tt, 2.2);
+      }
     }
     return out;
   },

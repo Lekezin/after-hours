@@ -23,8 +23,8 @@ const ing = rd('ingredients.json');
 const EXPRS = ['neutro', 'sorriso', 'feliz', 'triste', 'cansado', 'surpreso', 'bravo', 'encabulado', 'vergonha'];
 
 /* cenários */
-const bgs = ['night', 'dawn', 'blackout', 'party', 'title',
-  'night-frente', 'dawn-frente', 'blackout-frente', 'party-frente', 'title-frente',
+const bgs = ['night', 'dawn', 'blackout', 'party', 'title', 'storm', 'late',
+  'night-frente', 'dawn-frente', 'blackout-frente', 'party-frente', 'title-frente', 'storm-frente', 'late-frente',
   'decor-flores', 'decor-poster'];
 const bgsOk = bgs.filter(n => exists('art/backgrounds/' + n + '.png') && png('art/backgrounds/' + n + '.png'));
 check('cenários em PNG', bgsOk.length === bgs.length, bgsOk.length + '/' + bgs.length);
@@ -59,11 +59,11 @@ const iconsOk = iconIds.filter(id => exists('art/items/' + id + '.png') && png('
 check('ícones 16×16', iconsOk.length === iconIds.length, iconsOk.length + '/' + iconIds.length);
 
 /* áudio */
-const sfx = ['click', 'cup', 'liquid', 'steam', 'bell', 'thunder', 'good', 'bad', 'page', 'heart', 'rain-loop', 'room-loop'];
+const sfx = ['click', 'cup', 'liquid', 'steam', 'bell', 'thunder', 'good', 'bad', 'page', 'heart', 'rain-loop', 'room-loop', 'storm-loop', 'birds-loop', 'sparkle'];
 const sfxOk = sfx.filter(n => exists('audio/' + n + '.wav') && wav('audio/' + n + '.wav'));
 check('efeitos e ambiências em WAV', sfxOk.length === sfx.length, sfxOk.length + '/' + sfx.length);
 const audioBytes = sfx.reduce((a, n) => a + fs.statSync(path.join(ROOT, 'assets/audio', n + '.wav')).size, 0);
-check('áudio dentro do orçamento', audioBytes < 900 * 1024, (audioBytes / 1024).toFixed(0) + ' KB');
+check('áudio dentro do orçamento', audioBytes < 1200 * 1024, (audioBytes / 1024).toFixed(0) + ' KB');
 
 /* peso total e prévias */
 function walk(d, out = []) {

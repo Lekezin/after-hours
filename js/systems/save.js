@@ -28,7 +28,10 @@ export function loadSave(){
     var d=JSON.parse(raw);
     if(!d || !d.night) return null;
     if(!d.inv) d.inv=D.makeInventory();
-    if(!d.rel) d.rel={lina:0,theo:0,nina:0,rafa:0,cida:0,icaro:0};
+    if(!d.rel) d.rel={};
+    ['lina','theo','nina','rafa','cida','icaro','cinthya','mochi'].forEach(function(k){
+      if(typeof d.rel[k]!=='number') d.rel[k]=0;   /* saves antigos ganham os clientes novos */
+    });
     if(!d.settings) d.settings={music:false,sfx:true,speed:1,volume:0.7};
     if(d.secrets){ Object.keys(d.secrets).forEach(function(k){ if(k.indexOf('receita_')===0){ d.secretRecipes=d.secretRecipes||{}; d.secretRecipes[k.slice(8)]=true; delete d.secrets[k]; } }); }
     d.mode = (d.mode==='bonus')?'bonus':'story';

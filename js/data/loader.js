@@ -17,6 +17,11 @@ export const H = {
     return H.rel(S, 'lina') + H.rel(S, 'theo') + H.rel(S, 'nina') +
       H.rel(S, 'rafa') + H.rel(S, 'cida') + H.rel(S, 'icaro');
   },
+  totalAll(S) {
+    let n = 0;
+    Object.keys(S.rel || {}).forEach(k => { n += (S.rel[k] || 0); });
+    return n;
+  },
   secretCount(S) {
     let n = 0;
     Object.keys(S.secrets || {}).forEach(k => { if (S.secrets[k]) n++; });

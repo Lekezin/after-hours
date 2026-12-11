@@ -3252,6 +3252,1098 @@
         }
       ],
       "outro": []
+    },
+    {
+      "n": 8,
+      "title": "Vidro Fumê",
+      "subtitle": "03:20 · a noite que se recusou a acabar",
+      "weather": "tempestade",
+      "mood": "neon",
+      "bg": "storm",
+      "note": "nota6",
+      "intro": [
+        {
+          "w": "narrador",
+          "t": "O sol devia ter vindo. Não veio. A chuva voltou como se alguém tivesse desligado o amanhecer no meio do caminho."
+        },
+        {
+          "w": "narrador",
+          "t": "Você deveria estar fechando o café. Em vez disso, está arrumando as cadeiras da mesa 3 — porque tem um poema dobrado em quatro sobre o mármore, e poema dobrado em quatro é convite."
+        },
+        {
+          "w": "aldo",
+          "t": "Aviso do dono: a casa fica aberta enquanto tiver gente precisando ficar aberta. — A."
+        },
+        {
+          "w": "narrador",
+          "t": "O bilhete tem a letra miúda de sempre. Abaixo dele, outra letra — grande, gótica, tremida — escreveu: \"amanhã eu conto\"."
+        }
+      ],
+      "scenes": [
+        {
+          "id": "n8a",
+          "time": "03:20",
+          "cast": [
+            {
+              "id": "cinthya",
+              "expr": "cansado",
+              "pos": "center"
+            }
+          ],
+          "flow": [
+            {
+              "type": "bg",
+              "bg": "storm",
+              "mood": "neon",
+              "weather": "tempestade"
+            },
+            {
+              "type": "lines",
+              "lines": [
+                {
+                  "w": "narrador",
+                  "t": "A porta se abre devagar, como se a chuva empurrasse alguém. A mulher que entra é feita de renda preta, bota grossa e maquiagem que sobreviveu à tempestade inteira."
+                },
+                {
+                  "w": "narrador",
+                  "t": "Ela olha para a mesa 3. O poema não está mais lá — está no seu bolso, onde você guardou."
+                },
+                {
+                  "w": "cinthya",
+                  "t": "Você leu.",
+                  "e": "bravo"
+                },
+                {
+                  "w": "cinthya",
+                  "t": "Não vou fingir que isso é normal. Eu deixo poemas em cafés faz oito meses para NUNCA ser lida.",
+                  "e": "triste"
+                }
+              ]
+            },
+            {
+              "type": "choice",
+              "options": [
+                {
+                  "t": "\"Li. E reli. O terceiro verso é o melhor poema que já li nessa mesa.\"",
+                  "fx": {
+                    "cinthya": 3
+                  },
+                  "flag": "cinthya_leu",
+                  "say": [
+                    {
+                      "w": "cinthya",
+                      "t": "...",
+                      "e": "surpreso"
+                    },
+                    {
+                      "w": "cinthya",
+                      "t": "O terceiro? Todo mundo gosta do segundo. O terceiro é o que eu quero apagar.",
+                      "e": "encabulado"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "Ela senta como quem desiste de fugir. A chuva bate na janela e ninguém se assusta."
+                    }
+                  ]
+                },
+                {
+                  "t": "\"Não li. Só guardei. Poema de mesa 3 é da mesa 3.\"",
+                  "fx": {
+                    "cinthya": 2
+                  },
+                  "flag": "cinthya_guardou",
+                  "say": [
+                    {
+                      "w": "cinthya",
+                      "t": "Guardou.",
+                      "e": "neutro"
+                    },
+                    {
+                      "w": "cinthya",
+                      "t": "Isso é a coisa mais educada que já fizeram com a minha poesia. E também a mais cruel.",
+                      "e": "sorriso"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "Ela pede para ver o bolso do seu avental, como se conferisse se o poema estava bem."
+                    }
+                  ]
+                },
+                {
+                  "t": "\"Quem escreve assim precisa de chocolate quente antes de discutir poesia.\"",
+                  "fx": {
+                    "cinthya": 3
+                  },
+                  "flag": "cinthya_chocolate",
+                  "say": [
+                    {
+                      "w": "cinthya",
+                      "t": "Chocolate.",
+                      "e": "feliz"
+                    },
+                    {
+                      "w": "cinthya",
+                      "t": "Está me subornando com chocolate. Está funcionando.",
+                      "e": "encabulado"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "A renda preta se acomoda na cadeira. O café inteiro parece respirar junto."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "lines",
+              "lines": [
+                {
+                  "w": "cinthya",
+                  "t": "Chocolate quente. Com cacau de verdade e canela. Sem mel — o mel deixa tudo bonitinho demais.",
+                  "e": "neutro"
+                },
+                {
+                  "w": "narrador",
+                  "t": "Ela empurra moedas pretas na mesa. Uma delas tem um coração riscado a caneta."
+                }
+              ]
+            },
+            {
+              "type": "prep",
+              "client": "cinthya",
+              "title": "Chocolate para a Cinthya",
+              "order": {
+                "base": "chocolate",
+                "wants": [
+                  "cacau",
+                  "canela"
+                ],
+                "avoid": [
+                  "mel"
+                ],
+                "hint": "chocolate quente com cacau e canela, sem mel"
+              },
+              "results": {
+                "good": [
+                  {
+                    "w": "cinthya",
+                    "t": "Ah. Isso aqui é sério.",
+                    "e": "feliz"
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "Ela bebe olhando pela janela, onde a tempestade desenha versos na água."
+                  }
+                ],
+                "ok": [
+                  {
+                    "w": "cinthya",
+                    "t": "Bom. Não é o poema inteiro, mas é uma boa estrofe.",
+                    "e": "neutro"
+                  }
+                ],
+                "bad": [
+                  {
+                    "w": "cinthya",
+                    "t": "...você colocou mel.",
+                    "e": "bravo"
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "Ela bebe mesmo assim. A maquiagem não trai nada, mas a mão dela sim."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "n8b",
+          "time": "04:05",
+          "cast": [
+            {
+              "id": "mochi",
+              "expr": "surpreso",
+              "pos": "center"
+            }
+          ],
+          "flow": [
+            {
+              "type": "bg",
+              "mood": "doce",
+              "time": "04:05"
+            },
+            {
+              "type": "lines",
+              "lines": [
+                {
+                  "w": "narrador",
+                  "t": "Uma encomenda bate na porta antes de ser empurrada. A encomenda está encharcada. A encomenda tem orelhas."
+                },
+                {
+                  "w": "mochi",
+                  "t": "Carta urgente! Entrega especial de madrugada! ...a minha orelha está pingando dentro do envelope.",
+                  "e": "surpreso"
+                },
+                {
+                  "w": "narrador",
+                  "t": "Ela é pequena, creme cor de marshmallow com manchinhas rosadas, uma presilha de estrela segurando a franja e um laço verde-menta amarrado no colo da roupinha pastel."
+                },
+                {
+                  "w": "narrador",
+                  "t": "A boquinha dela tem uma presinha que aparece quando ela sorri — e ela sorri para tudo."
+                }
+              ]
+            },
+            {
+              "type": "choice",
+              "options": [
+                {
+                  "t": "\"Entra. Toalha quente primeiro, carta depois.\"",
+                  "fx": {
+                    "mochi": 3
+                  },
+                  "flag": "mochi_toalha",
+                  "say": [
+                    {
+                      "w": "mochi",
+                      "t": "Toalha QUENTE? Você é o melhor café do mundo e eu já entreguei carta em 214 cafés.",
+                      "e": "feliz"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "A gatinha se enrola na toalha e vira um marshmallow peludo perto do radiador."
+                    }
+                  ]
+                },
+                {
+                  "t": "\"Entregadora de madrugada? Isso é perigoso com essa tempestade.\"",
+                  "fx": {
+                    "mochi": 2
+                  },
+                  "flag": "mochi_cuidado",
+                  "say": [
+                    {
+                      "w": "mochi",
+                      "t": "É perigoso sim! Mas tem gente que só dorme depois de saber que alguém pensou nela.",
+                      "e": "neutro"
+                    },
+                    {
+                      "w": "mochi",
+                      "t": "Então eu vou. Com a chuva e tudo.",
+                      "e": "sorriso"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "O rabo dela desenha um coração no ar molhado."
+                    }
+                  ]
+                },
+                {
+                  "t": "\"A presilha de estrela brilhou no relâmpago. Amei.\"",
+                  "fx": {
+                    "mochi": 3
+                  },
+                  "flag": "mochi_estrela",
+                  "say": [
+                    {
+                      "w": "mochi",
+                      "t": "Ela brilha quando estou feliz! Olha, olha!",
+                      "e": "feliz"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "A estrela pisca de verdade. Você decide não perguntar como. O café já viu coisa mais estranha."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "lines",
+              "lines": [
+                {
+                  "w": "mochi",
+                  "t": "Leite quente com baunilha e mel, por favor! E... se tiver marshmallow, é para viagem. Mentira. É para mim.",
+                  "e": "sorriso"
+                },
+                {
+                  "w": "narrador",
+                  "t": "Ela conta os envelopes molhados: sete cartas. O oitavo envelope está seco, no fundo do satchel, e ela não conta ele."
+                }
+              ]
+            },
+            {
+              "type": "prep",
+              "client": "mochi",
+              "title": "Leite quente para a Mochi",
+              "order": {
+                "base": "leite",
+                "wants": [
+                  "baunilha",
+                  "mel"
+                ],
+                "avoid": [],
+                "hint": "leite quente com baunilha e mel"
+              },
+              "results": {
+                "good": [
+                  {
+                    "w": "mochi",
+                    "t": "Miau. MIAU. Isso é o oposto da chuva!",
+                    "e": "feliz"
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "A gatinha toma o leite em goles pequenos e orgulhosos, com a presinha aparecendo a cada gole."
+                  }
+                ],
+                "ok": [
+                  {
+                    "w": "mochi",
+                    "t": "Bom! Eu ia dizer ótimo, mas eu sou educada só até o segundo gole.",
+                    "e": "sorriso"
+                  }
+                ],
+                "bad": [
+                  {
+                    "w": "mochi",
+                    "t": "...isso aqui é sopinha de chuva.",
+                    "e": "triste"
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "Ela bebe tudo mesmo assim. Entregadora de madrugada não desperdiça nada."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "n8c",
+          "time": "05:10",
+          "cast": [
+            {
+              "id": "cinthya",
+              "expr": "neutro",
+              "pos": "left"
+            },
+            {
+              "id": "mochi",
+              "expr": "feliz",
+              "pos": "right"
+            }
+          ],
+          "flow": [
+            {
+              "type": "bg",
+              "mood": "neon",
+              "time": "05:10"
+            },
+            {
+              "type": "lines",
+              "lines": [
+                {
+                  "w": "narrador",
+                  "t": "O café tem duas silhuetas agora: a renda preta e o marshmallow pastel. Elas dividem o radiador sem se conhecer."
+                },
+                {
+                  "w": "cinthya",
+                  "t": "Você é a gatinha das cartas.",
+                  "e": "neutro"
+                },
+                {
+                  "w": "mochi",
+                  "t": "Você é a moça dos poemas! Eu ENTREGUEI os seus poemas. Três deles. Para ninguém. Porque não tinham endereço.",
+                  "e": "surpreso"
+                },
+                {
+                  "w": "narrador",
+                  "t": "Silêncio de tempestade. Cinthya olha para você. A maquiagem marcante não disfarça o medo."
+                }
+              ]
+            },
+            {
+              "type": "choice",
+              "options": [
+                {
+                  "t": "\"Então os poemas têm endereço agora: essa mesa.\"",
+                  "fx": {
+                    "cinthya": 3,
+                    "mochi": 1
+                  },
+                  "flag": "cinthya_versos",
+                  "say": [
+                    {
+                      "w": "cinthya",
+                      "t": "São meus.",
+                      "e": "triste"
+                    },
+                    {
+                      "w": "cinthya",
+                      "t": "Os poemas da mesa 3, os da janela, o do guarda-chuva. São todos meus. Eu assino com um vidro fumê desenhado, porque... porque vidro fumê deixa a luz entrar sem ninguém ver quem está dentro.",
+                      "e": "encabulado"
+                    },
+                    {
+                      "w": "mochi",
+                      "t": "Eu achei que era assinatura de estrela cadente!",
+                      "e": "feliz"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "A poeta ri. É a primeira vez que alguém no café ouve ela rir."
+                    }
+                  ]
+                },
+                {
+                  "t": "\"Você não precisa contar nada hoje.\"",
+                  "fx": {
+                    "cinthya": 2
+                  },
+                  "say": [
+                    {
+                      "w": "cinthya",
+                      "t": "Preciso. Hoje.",
+                      "e": "neutro"
+                    },
+                    {
+                      "w": "cinthya",
+                      "t": "Amanhã eu teria medo de novo. O medo sempre acorda antes de mim.",
+                      "e": "triste"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "Ela conta do mesmo jeito. O vidro fumê é a assinatura. O coração mole está todo nos versos."
+                    }
+                  ]
+                },
+                {
+                  "t": "Ficar em silêncio e servir mais uma xícara para cada uma.",
+                  "fx": {
+                    "cinthya": 3,
+                    "mochi": 2
+                  },
+                  "say": [
+                    {
+                      "w": "narrador",
+                      "t": "Ninguém pressiona ninguém. É a linguagem oficial do café."
+                    },
+                    {
+                      "w": "cinthya",
+                      "t": "Está bem. São meus.",
+                      "e": "encabulado"
+                    },
+                    {
+                      "w": "mochi",
+                      "t": "Eu sabia! A caligrafia do poema é igual a da etiqueta do seu casaco!",
+                      "e": "feliz"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "A renda relaxa. A chuva enfraquece. O vidro fumê virou só vidro."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "lines",
+              "lines": [
+                {
+                  "w": "narrador",
+                  "t": "O céu, lá fora, faz uma tentativa patética de clarear. Falta pouco para a manhã — se a manhã quiser."
+                },
+                {
+                  "w": "cinthya",
+                  "t": "Amanhã eu leio. Em voz alta. Se a casa estiver cheia.",
+                  "e": "neutro"
+                },
+                {
+                  "w": "mochi",
+                  "t": "Eu trago o público! Eu sei onde todo mundo mora!",
+                  "e": "feliz"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "w": "narrador",
+          "t": "Você tranca o caixa, apaga a última luminária e guarda o poema de volta no bolso — agora assinado."
+        },
+        {
+          "w": "narrador",
+          "t": "No vidro embaçado, alguém desenhou um coração com a ponta do dedo. Do lado de fora, a chuva aprende a parar."
+        },
+        {
+          "w": "narrador",
+          "t": "Amanhã — se é que madrugada pode ter amanhã — o café vai estar mais cheio do que nunca."
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "title": "A Noite das Oito Luzes",
+      "subtitle": "04:00 · a manhã que só chegou para quem ficou",
+      "weather": "fina",
+      "mood": "final",
+      "bg": "late",
+      "dawn": true,
+      "note": "nota7",
+      "intro": [
+        {
+          "w": "narrador",
+          "t": "A manhã chegou e não foi embora: parou na janela, de manhã cedo, esperando ver se alguém saía. Ninguém saiu."
+        },
+        {
+          "w": "narrador",
+          "t": "Você contou as cadeiras duas vezes. Oito. Arrumou as oito como se fossem lugar marcado, e é claro que eram."
+        },
+        {
+          "w": "narrador",
+          "t": "Na mesa 3 tem outro poema. Na porta tem uma gatinha batendo com o cotovelo, porque as mãos dela estão cheias de satchel e coragem."
+        }
+      ],
+      "scenes": [
+        {
+          "id": "n9a",
+          "time": "04:00",
+          "cast": [
+            {
+              "id": "mochi",
+              "expr": "neutro",
+              "pos": "center"
+            }
+          ],
+          "flow": [
+            {
+              "type": "bg",
+              "bg": "late",
+              "mood": "doce",
+              "time": "04:00"
+            },
+            {
+              "type": "lines",
+              "lines": [
+                {
+                  "w": "narrador",
+                  "t": "Mochi entra sem chuva desta vez. A pelagem creme está arrumada, o laço verde-menta amarrado de novo, e a presilha de estrela pisca fraco — cansado."
+                },
+                {
+                  "w": "mochi",
+                  "t": "Hoje eu não tenho entrega.",
+                  "e": "triste"
+                },
+                {
+                  "w": "mochi",
+                  "t": "Eu tenho uma carta. Só uma. Ela... ela é minha.",
+                  "e": "neutro"
+                },
+                {
+                  "w": "narrador",
+                  "t": "O envelope seco do fundo do satchel. Oito meses viajando com ele. Endereço: \"para quem me ensinou o caminho de volta\"."
+                }
+              ]
+            },
+            {
+              "type": "choice",
+              "options": [
+                {
+                  "t": "\"Entregue. Eu estou aqui para receber.\"",
+                  "fx": {
+                    "mochi": 3
+                  },
+                  "flag": "mochi_carta",
+                  "say": [
+                    {
+                      "w": "mochi",
+                      "t": "...",
+                      "e": "surpreso"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "Ela estica os braços com os dois envelopes. O seco e o coração. A entrega mais importante da rota dela."
+                    },
+                    {
+                      "w": "mochi",
+                      "t": "\"Obrigada por ter me ensinado o caminho. Agora eu sei voltar.\" Eu escrevi isso para a minha primeira amiga. Mas ela se mudou. Então eu ficava escrevendo para o café.",
+                      "e": "triste"
+                    },
+                    {
+                      "w": "mochi",
+                      "t": "O café é sempre a minha primeira amiga.",
+                      "e": "feliz"
+                    }
+                  ]
+                },
+                {
+                  "t": "\"Carta sem endereço a gente guarda junto até achar o certo.\"",
+                  "fx": {
+                    "mochi": 2
+                  },
+                  "say": [
+                    {
+                      "w": "mochi",
+                      "t": "Mas eu achei! O endereço é daqui. Sempre foi.",
+                      "e": "neutro"
+                    },
+                    {
+                      "w": "mochi",
+                      "t": "Eu só fiquei com medo de chegar.",
+                      "e": "encabulado"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "Você abre a mão. Ela coloca a carta. A entrega acontece do mesmo jeito — só mais devagar."
+                    }
+                  ]
+                },
+                {
+                  "t": "Sentar na cadeira da janela e esperar ela estar pronta.",
+                  "fx": {
+                    "mochi": 3
+                  },
+                  "flag": "mochi_carta",
+                  "say": [
+                    {
+                      "w": "narrador",
+                      "t": "A cadeira perto da janela tem a almofada que a Cida deixou. Mochi olha para ela como quem encontra um país."
+                    },
+                    {
+                      "w": "mochi",
+                      "t": "Essa cadeira...",
+                      "e": "surpreso"
+                    },
+                    {
+                      "w": "mochi",
+                      "t": "Essa cadeira é minha?",
+                      "e": "feliz"
+                    },
+                    {
+                      "w": "mochi",
+                      "t": "Então eu vou entregar a carta sentada. Porque quem recebe carta de casa deve estar em casa.",
+                      "e": "sorriso"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "lines",
+              "lines": [
+                {
+                  "w": "mochi",
+                  "t": "Leite com mel e marshmallow. E canela hoje. Porque hoje é dia de estrela.",
+                  "e": "feliz"
+                },
+                {
+                  "w": "narrador",
+                  "t": "O satchel, vazio pela primeira vez, fica aberto no chão como quem sorri também."
+                }
+              ]
+            },
+            {
+              "type": "prep",
+              "client": "mochi",
+              "title": "Estrela para a Mochi",
+              "order": {
+                "base": "leite",
+                "wants": [
+                  "mel",
+                  "marshmallow",
+                  "canela"
+                ],
+                "avoid": [],
+                "hint": "leite com mel, marshmallow e canela — a Estrela da Madrugada"
+              },
+              "results": {
+                "good": [
+                  {
+                    "w": "mochi",
+                    "t": "É ela! A Estrela da Madrugada!",
+                    "e": "feliz"
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "O brilho da presilha volta em força. A gatinha bebe segurando a xícara com as duas patas."
+                  }
+                ],
+                "ok": [
+                  {
+                    "w": "mochi",
+                    "t": "Quase uma estrela. Uma estrela com preguiça.",
+                    "e": "sorriso"
+                  }
+                ],
+                "bad": [
+                  {
+                    "w": "mochi",
+                    "t": "Isso é uma estrela cadente. Que caiu. Em algum lugar errado.",
+                    "e": "triste"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "n9b",
+          "time": "04:45",
+          "cast": [
+            {
+              "id": "cinthya",
+              "expr": "encabulado",
+              "pos": "left"
+            },
+            {
+              "id": "lina",
+              "expr": "feliz",
+              "pos": "right"
+            }
+          ],
+          "flow": [
+            {
+              "type": "bg",
+              "mood": "neon",
+              "time": "04:45"
+            },
+            {
+              "type": "lines",
+              "lines": [
+                {
+                  "w": "narrador",
+                  "t": "Cinthya chega com um envelope igual ao da Mochi. O dela tem um poema dentro, e o poema tem uma dedicatória: \"para o café, que ficou acordado comigo\"."
+                },
+                {
+                  "w": "lina",
+                  "t": "É hoje? Você prometeu.",
+                  "e": "feliz"
+                },
+                {
+                  "w": "narrador",
+                  "t": "Lina trouxe a HQ inteira para trocar: uma página de Madrugada por um verso de Cinthya. É o acordo comercial mais bonito do bairro."
+                },
+                {
+                  "w": "cinthya",
+                  "t": "Se eu tremer demais, vocês aplaudem antes do fim.",
+                  "e": "encabulado"
+                }
+              ]
+            },
+            {
+              "type": "choice",
+              "options": [
+                {
+                  "t": "\"A casa inteira é sua plateia. E a plateia é sua.\"",
+                  "fx": {
+                    "cinthya": 3,
+                    "lina": 1
+                  },
+                  "flag": "cinthya_leu",
+                  "say": [
+                    {
+                      "w": "cinthya",
+                      "t": "...tudo bem.",
+                      "e": "neutro"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "Ela sobe na ponta do pé perto da janela, onde a luz da manhã entra filtrada — como vidro fumê, você pensa, e ela também pensa."
+                    }
+                  ]
+                },
+                {
+                  "t": "\"Se tremer, a gente treme junto.\"",
+                  "fx": {
+                    "cinthya": 2,
+                    "lina": 1
+                  },
+                  "say": [
+                    {
+                      "w": "cinthya",
+                      "t": "Isso é estatisticamente provável.",
+                      "e": "sorriso"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "A plateia toda se mexe para mais perto. As oito cadeiras range no assoalho, felizes."
+                    }
+                  ]
+                },
+                {
+                  "t": "Ajudar a pendurar os poemas nas janelas, um por vidro.",
+                  "fx": {
+                    "cinthya": 3,
+                    "mochi": 1
+                  },
+                  "say": [
+                    {
+                      "w": "mochi",
+                      "t": "EU AJUDO! Eu tenho presilhas! Eu tenho trezentas presilhas!",
+                      "e": "feliz"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "Em dez minutos o café é uma galeria. Os poemas tremem no ar da manhã como se estivessem lendo uns aos outros."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "lines",
+              "lines": [
+                {
+                  "w": "cinthya",
+                  "t": "O último poema é recente. Eu escrevi hoje, na chuva, esperando essa hora.",
+                  "e": "neutro"
+                },
+                {
+                  "w": "cinthya",
+                  "t": "Chocolate com cacau, hortelã e chantilly. Sem mel. É o poema inteiro em forma de bebida.",
+                  "e": "encabulado"
+                }
+              ]
+            },
+            {
+              "type": "prep",
+              "client": "cinthya",
+              "title": "O Verso de hoje",
+              "order": {
+                "base": "chocolate",
+                "wants": [
+                  "cacau",
+                  "hortela",
+                  "chantilly"
+                ],
+                "avoid": [
+                  "mel"
+                ],
+                "hint": "chocolate com cacau, hortelã e chantilly — sem mel"
+              },
+              "results": {
+                "good": [
+                  {
+                    "w": "cinthya",
+                    "t": "Você fez o Verso Noturno. Você fez o meu poema.",
+                    "e": "surpreso"
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "Ela bebe em pé, olhando os poemas nas janelas. A maquiagem marca o rosto de uma pessoa que decidiu ser vista."
+                  }
+                ],
+                "ok": [
+                  {
+                    "w": "cinthya",
+                    "t": "Bom. O poema tem licença para sair da rima às vezes.",
+                    "e": "neutro"
+                  }
+                ],
+                "bad": [
+                  {
+                    "w": "cinthya",
+                    "t": "Mel.",
+                    "e": "bravo"
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "O dia amanhece do mesmo jeito. Só o verso ficou fora de métrica."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "n9c",
+          "time": "05:30",
+          "cast": [
+            {
+              "id": "lina",
+              "expr": "feliz",
+              "pos": "g1"
+            },
+            {
+              "id": "theo",
+              "expr": "sorriso",
+              "pos": "g2"
+            },
+            {
+              "id": "nina",
+              "expr": "neutro",
+              "pos": "g3"
+            },
+            {
+              "id": "rafa",
+              "expr": "neutro",
+              "pos": "g4"
+            },
+            {
+              "id": "cida",
+              "expr": "feliz",
+              "pos": "g5"
+            },
+            {
+              "id": "icaro",
+              "expr": "neutro",
+              "pos": "g6"
+            },
+            {
+              "id": "cinthya",
+              "expr": "encabulado",
+              "pos": "g7"
+            },
+            {
+              "id": "mochi",
+              "expr": "feliz",
+              "pos": "g8"
+            }
+          ],
+          "flow": [
+            {
+              "type": "bg",
+              "mood": "final",
+              "time": "05:30"
+            },
+            {
+              "type": "lines",
+              "lines": [
+                {
+                  "w": "narrador",
+                  "t": "Cinco e meia da manhã. Oito pessoas. Oito cadeiras. O relógio atrasado marca uma hora errada e, mesmo assim, certa."
+                },
+                {
+                  "w": "narrador",
+                  "t": "O enfermeiro conta piada ruim para a florista. O motorista perde o xadrez sem tabuleiro para o professor. A violoncelista dorme encostada na poeta. A quadrinista e a gatinha brigam pelo último marshmallow."
+                },
+                {
+                  "w": "narrador",
+                  "t": "Ninguém olha para a porta. É a primeira madrugada em que ninguém se prepara para sair."
+                }
+              ]
+            },
+            {
+              "type": "choice",
+              "options": [
+                {
+                  "t": "Servir a última rodada de xícaras — uma para cada cadeira.",
+                  "fx": {
+                    "lina": 2,
+                    "theo": 2,
+                    "nina": 2,
+                    "rafa": 2,
+                    "cida": 2,
+                    "icaro": 2,
+                    "cinthya": 2,
+                    "mochi": 2
+                  },
+                  "flag": "oito_xicaras",
+                  "say": [
+                    {
+                      "w": "narrador",
+                      "t": "Oito xícaras. Oito tipos de quentura. Você não lembra de ter feito tanto café em tão pouco tempo, e é claro que lembra de cada xícara."
+                    },
+                    {
+                      "w": "mochi",
+                      "t": "A minha tem estrela no leite!",
+                      "e": "feliz"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "Todas têm."
+                    }
+                  ]
+                },
+                {
+                  "t": "\"Fica. Todas vocês. Até o sol decidir alguma coisa.\"",
+                  "fx": {
+                    "lina": 3,
+                    "theo": 3,
+                    "nina": 3,
+                    "rafa": 3,
+                    "cida": 3,
+                    "icaro": 3,
+                    "cinthya": 3,
+                    "mochi": 3
+                  },
+                  "flag": "oito_ficaram",
+                  "say": [
+                    {
+                      "w": "cida",
+                      "t": "Eu trouxe manjericão para a janela. Para ficar. De verdade.",
+                      "e": "feliz"
+                    },
+                    {
+                      "w": "theo",
+                      "t": "Eu trouxe cobertor. São oito. Eu contei.",
+                      "e": "sorriso"
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "O café cresce um centímetro por dentro. Só isso, e é o maior prédio da cidade."
+                    }
+                  ]
+                },
+                {
+                  "t": "Abrir a porta para o sol e deixar a manhã entrar.",
+                  "fx": {
+                    "lina": 2,
+                    "theo": 2,
+                    "nina": 2,
+                    "rafa": 2,
+                    "cida": 2,
+                    "icaro": 2,
+                    "cinthya": 2,
+                    "mochi": 2
+                  },
+                  "flag": "oito_sol",
+                  "say": [
+                    {
+                      "w": "narrador",
+                      "t": "A luz entra de mansinho, pedindo licença. Ela acerta a mesa 3, os poemas nas janelas, a pelagem creme, a renda preta, as oito xícaras vazias."
+                    },
+                    {
+                      "w": "narrador",
+                      "t": "Ninguém levanta para ir embora. O sol entende — e fica também."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "lines",
+              "lines": [
+                {
+                  "w": "aldo",
+                  "t": "Aviso do dono: o café não vende madrugada. Ele guarda companhia. Obrigado por guardar as minhas. — A."
+                },
+                {
+                  "w": "narrador",
+                  "t": "O bilhete fica no meio da mesa, entre as xícaras, como a nona cadeira."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "w": "narrador",
+          "t": "O relógio atrasado do café marca 23:47. Você não corrige. Algumas horas merecem ficar como estão."
+        },
+        {
+          "w": "narrador",
+          "t": "Na porta, a placa de FECHADO continua virada para a rua. Para dentro, ela nunca esteve certa."
+        },
+        {
+          "w": "narrador",
+          "t": "Dezessete xícaras esfriam devagar. Oito pessoas se preparam para a manhã — que agora é só uma parte da noite."
+        }
+      ]
     }
   ]
 }

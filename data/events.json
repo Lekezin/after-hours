@@ -2003,6 +2003,672 @@
           }
         ]
       }
+    },
+    {
+      "id": "ev_cinthya_manto",
+      "title": "O manto na chuva",
+      "night": 1,
+      "scene": {
+        "time": "00:00",
+        "cast": [
+          {
+            "id": "cinthya",
+            "expr": "cansado",
+            "pos": "center",
+            "dim": true
+          }
+        ],
+        "flow": [
+          {
+            "type": "bg",
+            "time": "00:40"
+          },
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Sob o toldo, uma silhueta de renda preta fuma a chuva. Ela não entra. Ela nunca entra antes de ser convidada."
+              },
+              {
+                "w": "narrador",
+                "t": "No peitoril da janela, um papel dobrado em quatro. Dentro, uma linha só: \"vocês fecham tarde demais para quem não dorme\"."
+              },
+              {
+                "w": "narrador",
+                "t": "Quando você levanta os olhos, a silhueta foi. A chuva, não."
+              }
+            ]
+          },
+          {
+            "type": "bg",
+            "time": "00:55"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev_mochi_rota",
+      "title": "Carta trocada",
+      "night": 2,
+      "scene": {
+        "time": "00:00",
+        "cast": [
+          {
+            "id": "mochi",
+            "expr": "surpreso",
+            "pos": "center"
+          }
+        ],
+        "flow": [
+          {
+            "type": "bg",
+            "time": "01:40"
+          },
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "mochi",
+                "t": "ENTREGA! ...para a Rua das Acácias 77?",
+                "e": "surpreso"
+              },
+              {
+                "w": "narrador",
+                "t": "A gatinha de roupinha pastel olha o envelope, olha o balcão, olha o envelope de novo. O laço verde-menta dela está amarrado no avesso."
+              },
+              {
+                "w": "mochi",
+                "t": "Esse endereço não existe mais. Essa rua não existe mais. EU NÃO EXISTO MAIS NESSA RUA.",
+                "e": "triste"
+              },
+              {
+                "w": "narrador",
+                "t": "Você aponta para a cadeira mais perto do radiador. Mochi entende convites assim. Senta com a carta na mão, decidindo o que fazer com um endereço que acabou."
+              }
+            ]
+          },
+          {
+            "type": "bg",
+            "time": "02:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev_cinthya_xicara",
+      "title": "A xícara de rimel",
+      "night": 3,
+      "scene": {
+        "time": "00:00",
+        "cast": [
+          {
+            "id": "cinthya",
+            "expr": "triste",
+            "pos": "left",
+            "dim": true
+          }
+        ],
+        "flow": [
+          {
+            "type": "bg",
+            "time": "00:20"
+          },
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "No meio do apagão, alguém deixou uma xícara preta com a marca de batom escuro na borda. Do lado de fora, a figura de renda observa a vela tremendo."
+              },
+              {
+                "w": "cinthya",
+                "t": "Não acenda a luz.",
+                "e": "triste"
+              },
+              {
+                "w": "cinthya",
+                "t": "No escuro todo mundo é vidro fumê. É o mais perto que eu chego de ser gente comum.",
+                "e": "neutro"
+              },
+              {
+                "w": "narrador",
+                "t": "Ela pega a xícara pela alça, como quem pega uma mão. Some na chuva preta."
+              }
+            ]
+          },
+          {
+            "type": "bg",
+            "time": "00:35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev_mochi_guardachuva",
+      "title": "O guarda-chuva que voltou",
+      "night": 4,
+      "scene": {
+        "time": "00:00",
+        "cast": [
+          {
+            "id": "mochi",
+            "expr": "sorriso",
+            "pos": "center"
+          }
+        ],
+        "flow": [
+          {
+            "type": "bg",
+            "time": "01:15"
+          },
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "mochi",
+                "t": "GUARDA-CHUVA ACHADO! Eu achei ele lá na parada, sozinho, sofrendo!",
+                "e": "feliz"
+              },
+              {
+                "w": "narrador",
+                "t": "Ela sacode o guarda-chuza preto dentro do café. A chuva voa para todo lado. A gatinha olha para a poça no chão com culpa profissional."
+              },
+              {
+                "w": "mochi",
+                "t": "...eu limpo. Eu limpo com a minha toalha. A minha toalha é pequena.",
+                "e": "encabulado"
+              },
+              {
+                "w": "narrador",
+                "t": "O dono do guarda-chuva — ninguém sabe quem é — agora tem uma dívida de carinho com a rota noturna."
+              }
+            ]
+          },
+          {
+            "type": "bg",
+            "time": "01:30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev_cinthya_livro",
+      "title": "O livro pela metade",
+      "night": 5,
+      "scene": {
+        "time": "00:00",
+        "cast": [
+          {
+            "id": "cinthya",
+            "expr": "neutro",
+            "pos": "center"
+          }
+        ],
+        "flow": [
+          {
+            "type": "bg",
+            "time": "05:05"
+          },
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Cinco da manhã: a hora em que as pessoas honestas começam a mentir para si mesmas sobre dormir. Cinthya entra com um livro pela metade."
+              },
+              {
+                "w": "cinthya",
+                "t": "Você já parou de ler um livro no meio porque ele estava ficando bom demais?",
+                "e": "neutro"
+              },
+              {
+                "w": "cinthya",
+                "t": "Se eu terminar, acaba. Se não terminar, eu continuo tendo um livro ótimo para ler pela frente.",
+                "e": "triste"
+              },
+              {
+                "w": "narrador",
+                "t": "Ela lê uma página sentada na cadeira da janela e vai embora com o marcador na mesma página de sempre."
+              }
+            ]
+          },
+          {
+            "type": "bg",
+            "time": "05:20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev_mochi_marshmallow",
+      "title": "A festa da rota",
+      "night": 6,
+      "scene": {
+        "time": "00:00",
+        "cast": [
+          {
+            "id": "mochi",
+            "expr": "feliz",
+            "pos": "center"
+          }
+        ],
+        "flow": [
+          {
+            "type": "bg",
+            "time": "00:10"
+          },
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "mochi",
+                "t": "FESTA! Eu senti da Rua do Cruzeiro! Eu trouxe a encomenda de festa!",
+                "e": "feliz"
+              },
+              {
+                "w": "narrador",
+                "t": "O satchel dela está cheio de envelopes — e cada envelope tem um marshmallow colado com fita colorida. Sete cartas. Sete pessoas na festa. A matemática da Mochi é feita de doçura."
+              },
+              {
+                "w": "mochi",
+                "t": "Hoje a rota é curta. Hoje eu entrego tudo no mesmo lugar.",
+                "e": "sorriso"
+              },
+              {
+                "w": "narrador",
+                "t": "A presilha de estrela dela pisca no ritmo da música. Ninguém explica. Todo mundo aceita."
+              }
+            ]
+          },
+          {
+            "type": "bg",
+            "time": "00:25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev_cinthya_bota",
+      "title": "A bota e a tempestade",
+      "night": 8,
+      "scene": {
+        "time": "00:00",
+        "cast": [
+          {
+            "id": "cinthya",
+            "expr": "neutro",
+            "pos": "left"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "As botas grossas da Cinthya fazem um barulho de trovão pequeno no piso molhado. Elas sobreviveram a sete poças e um ralo engasgado."
+              },
+              {
+                "w": "cinthya",
+                "t": "Eu nomeei cada poça do caminho. Essa aqui é a Desilusão. Aquela é a Última Chance.",
+                "e": "sorriso"
+              },
+              {
+                "w": "narrador",
+                "t": "Ela tira as botas e fica de meia listrada no café. É a coisa mais vulnerável que você já viu a poeta fazer."
+              }
+            ]
+          },
+          {
+            "type": "bg",
+            "time": "03:45"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev_mochi_presilhas",
+      "title": "Trezentas presilhas",
+      "night": 8,
+      "scene": {
+        "time": "00:00",
+        "cast": [
+          {
+            "id": "mochi",
+            "expr": "feliz",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Um estalo seco. A presilha de estrela da Mochi voa da franja dela e pousa no balcão como uma estrela cadente doméstica."
+              },
+              {
+                "w": "mochi",
+                "t": "Ahhhh! Meu backup! Onde está o meu backup!",
+                "e": "surpreso"
+              },
+              {
+                "w": "narrador",
+                "t": "Três presilhas iguais aparecem na palma da mão dela. Ela respira aliviada. Você tinha reparado que a estrela da franja nunca é a mesma estrela duas noites seguidas."
+              },
+              {
+                "w": "mochi",
+                "t": "Regra da rota: sempre carregar estrela extra. Nunca se sabe quando uma estrela decide cair.",
+                "e": "sorriso"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev_oito_madruga",
+      "title": "A nona cadeira",
+      "night": 9,
+      "scene": {
+        "time": "00:00",
+        "cast": [],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Madruga, o gato do café, faz o percurso das oito cadeiras com a solenidade de um inspetor. Em cada uma, ele para. Testa o pano. Segue."
+              },
+              {
+                "w": "narrador",
+                "t": "Na cadeira vazia ao lado do balcão — a nona — ele deita. Fecha os olhos. O relógio atrasado bate uma vez, como se concordasse."
+              },
+              {
+                "w": "narrador",
+                "t": "Ninguém tira o gato da cadeira. A casa inteira entende: tem lugar que é da pessoa, e tem lugar que é do gato, e os dois casos são sérios."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev_oito_relogio",
+      "title": "O relógio desiste",
+      "night": 9,
+      "scene": {
+        "time": "00:00",
+        "cast": [],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "O relógio atrasado do café, que nunca esteve certo em sete anos, faz um tik. Depois outro. Depois marca 23:47."
+              },
+              {
+                "w": "narrador",
+                "t": "E continua marcando 23:47."
+              },
+              {
+                "w": "narrador",
+                "t": "Você tinha duas opções: consertar o relógio ou aceitar que o café tinha ganhado o argumento. Existe uma hora certa para tudo — e essa hora, aqui dentro, era 23:47."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev_madruga_mesa",
+      "title": "O gato da mesa 3",
+      "night": 7,
+      "scene": {
+        "time": "00:00",
+        "cast": [],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Madruga escolhe a mesa 3 — a mesa dos poemas — e deita em cima do papel mais novo. O calor dele derrete um pouco da tinta."
+              },
+              {
+                "w": "narrador",
+                "t": "Quando ele levanta, tem um verso espelhado no pelo. Um poema publicado em pelo de gato. A cidade ainda não está pronta."
+              },
+              {
+                "w": "narrador",
+                "t": "O gato não se desculpa. Gatos nunca se desculpam. Por isso são a maior autoridade moral de qualquer café."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev_aldo_radio",
+      "title": "A música que parou o café",
+      "night": 4,
+      "scene": {
+        "time": "00:00",
+        "cast": [],
+        "flow": [
+          {
+            "type": "bg",
+            "time": "02:20"
+          },
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "O rádio velho, que só pega três estações e duas são meteorologia, toca uma música inteira sem chiado. A primeira em anos."
+              },
+              {
+                "w": "narrador",
+                "t": "O apagão ajuda: sem luz, todo mundo escuta. Alguém bate o compasso na mesa. Alguém para de bater."
+              },
+              {
+                "w": "aldo",
+                "t": "Essa eu dedico à casa. — A."
+              },
+              {
+                "w": "narrador",
+                "t": "Quando a música acaba, o silêncio continua no mesmo tom."
+              }
+            ]
+          },
+          {
+            "type": "bg",
+            "time": "02:35"
+          }
+        ]
+      },
+      "when": {
+        "$expr": "flagCount(S)>=2 || H.rel(S,'nina')>=8"
+      }
+    },
+    {
+      "id": "ev_cida_buque",
+      "title": "O buquê de mesa",
+      "night": 8,
+      "scene": {
+        "time": "00:00",
+        "cast": [
+          {
+            "id": "cida",
+            "expr": "feliz",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "cida",
+                "t": "Trouxe seco, para durar. Flor fresca é otimista demais para essa hora.",
+                "e": "feliz"
+              },
+              {
+                "w": "narrador",
+                "t": "Dona Cida amarra um buquê de flores secas com barbante de embrulho e o pendura perto dos poemas da janela. A parede vira uma estante de coisas que ficaram."
+              },
+              {
+                "w": "cida",
+                "t": "Isso aqui é para a moça da renda. Diz que é para os poemas não ficarem com frio.",
+                "e": "sorriso"
+              },
+              {
+                "w": "narrador",
+                "t": "O café inteiro cheira a erva-guardada e a manhã."
+              }
+            ]
+          }
+        ]
+      },
+      "when": {
+        "$expr": "!!S.flags.cida_paz"
+      }
+    },
+    {
+      "id": "ev_icaro_xadrez",
+      "title": "Xadrez sem tabuleiro",
+      "night": 9,
+      "scene": {
+        "time": "00:00",
+        "cast": [
+          {
+            "id": "icaro",
+            "expr": "neutro",
+            "pos": "left"
+          },
+          {
+            "id": "rafa",
+            "expr": "sorriso",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Ícaro e Rafa jogam xadrez sem tabuleiro — de memória, em voz alta, do jeito que se joga quando não se tem nada e sobra companhia."
+              },
+              {
+                "w": "icaro",
+                "t": "Torre em e7. Você perdeu em três lances, meu filho.",
+                "e": "sorriso"
+              },
+              {
+                "w": "rafa",
+                "t": "Eu não perdi. Eu escolhi um final onde o rei sobrevive.",
+                "e": "neutro"
+              },
+              {
+                "w": "narrador",
+                "t": "Os dois riem baixo, para não acordar a manhã."
+              }
+            ]
+          }
+        ]
+      },
+      "when": {
+        "$expr": "!!S.flags.icaro_aberto && !!S.flags.rafa_ice"
+      }
+    },
+    {
+      "id": "ev_nina_cello",
+      "title": "Uma nota só",
+      "night": 8,
+      "scene": {
+        "time": "00:00",
+        "cast": [
+          {
+            "id": "nina",
+            "expr": "neutro",
+            "pos": "center"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Nina não trouxe o violoncelo. Trouxe só o arco, para não esquecer o gesto."
+              },
+              {
+                "w": "narrador",
+                "t": "Ela encosta o arco na borda da mesa de mármore e puxa uma nota. O mármore não é madeira: a nota sai curta, quase apagada, mas existe."
+              },
+              {
+                "w": "nina",
+                "t": "Dó.",
+                "e": "feliz"
+              },
+              {
+                "w": "narrador",
+                "t": "O Dó fica pendurado no teto do café o resto da noite. Todo mundo passa por baixo dele."
+              }
+            ]
+          }
+        ]
+      },
+      "when": {
+        "$expr": "!!S.flags.nina_janela"
+      }
+    },
+    {
+      "id": "ev_theo_pausa",
+      "title": "A última rodada do plantão",
+      "night": 9,
+      "scene": {
+        "time": "00:00",
+        "cast": [
+          {
+            "id": "theo",
+            "expr": "cansado",
+            "pos": "center"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "theo",
+                "t": "Plantão acabou. O resto da noite é meu.",
+                "e": "cansado"
+              },
+              {
+                "w": "narrador",
+                "t": "Theo deixa a bolsa do hospital debaixo da cadeira como quem despe um peso. Ele conta as xícaras na mesa — oito — e entende a conta sem ninguém explicar."
+              },
+              {
+                "w": "theo",
+                "t": "Oito. Então é hoje.",
+                "e": "sorriso"
+              },
+              {
+                "w": "narrador",
+                "t": "Ele é o primeiro a servir café para os outros. Não é mais plantão. É só isso: gente que fica acordada junto."
+              }
+            ]
+          }
+        ]
+      },
+      "when": {
+        "$expr": "!!S.flags.theo_abriu && H.rel(S,'theo')>=10"
+      }
     }
   ]
 }

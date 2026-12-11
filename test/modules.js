@@ -148,6 +148,7 @@ global.requestAnimationFrame = () => 0;
   store['afterHours_v3'] = JSON.stringify({ v: 3, night: 2, rel: { lina: 4 }, flags: {}, inv: {}, recipes: {}, notes: {} });
   const old = save.loadSave();
   check('save antigo recebe padrões', old && old.ngplus === false && old.cycle === 0 && old.mode === 'story' && old.diff === 'normal' && !!old.inv);
+  check('save antigo ganha os clientes novos', old && old.rel.lina === 4 && old.rel.cinthya === 0 && old.rel.mochi === 0);
 
   /* receitas e preparo */
   const drinks = await import('../js/systems/drinks.js');

@@ -25,6 +25,18 @@
       }
     },
     {
+      "id": "oito_luzes",
+      "priority": 2,
+      "test": {
+        "$expr": "H.rel(S,'cinthya')>=10 && H.rel(S,'mochi')>=10 && H.total(S)>=72 && H.secretTotal(S)>=6"
+      },
+      "title": "Oito Luzes",
+      "sub": "sobre a noite em que nenhuma das oito cadeiras ficou vazia",
+      "body": {
+        "$expr": "[\"Quando o sol tocou a janela, ninguém tinha levantado.\", \"A quadrinista e a poeta liam os trabalhos uma da outra. O enfermeiro e a florista brigavam sobre manjericão. A violoncelista dormia encostada na poeta. O motorista e o professor jogavam xadrez sem tabuleiro. A gatinha de laço verde-menta distribuía os últimos marshmallows.\", \"E atrás do balcão, alguém entendeu: o café não vende madrugada. Ele guarda companhia.\", \"Confirmação do Sr. Aldo: 8 cadeiras ocupadas; 0 despedidas.\"]"
+      }
+    },
+    {
       "id": "antes_do_sol",
       "priority": 2,
       "test": {
@@ -49,6 +61,18 @@
       }
     },
     {
+      "id": "vidro",
+      "priority": 3,
+      "test": {
+        "$expr": "H.rel(S,'cinthya')>=14 && !!S.flags.cinthya_versos"
+      },
+      "title": "Vidro Fumê",
+      "sub": "sobre a poeta que tinha medo do próprio coração",
+      "body": {
+        "$expr": "[\"Ela leu o poema inteiro em voz alta. A voz tremia e ninguém no café olhou para o relógio.\", \"Os versos eram sobre a mãe dela, sobre a chuva, sobre uma xícara que esfriava devagar. Quando acabou, o aplauso veio primeiro do canto mais escuro da sala. A poeta de renda preta descobriu que ser vista não desmancha a magia — confirma.\", \"Confirmação do Sr. Aldo: 3 xícaras de Verso Noturno; 1 poema lido sem tremer.\"]"
+      }
+    },
+    {
       "id": "plantao",
       "priority": 4,
       "test": {
@@ -58,6 +82,18 @@
       "sub": "final do Theo",
       "body": {
         "$expr": "[ 'Theo volta ao hospital em outro turno. Antes de entrar, ele passa no café às 22h50 — quando ainda está fechando as cadeiras — e toma um chá de camomila com mel, sem limão.', 'Ele conta que, no primeiro plantão de volta, segurou a mão de uma senhora de 84 anos e não preencheu nenhum formulário.', '\"Não foi a Dona Ruth\", ele diz. \"Mas foi alguém. E eu estava lá.\" Ele deixa o dinheiro exato, mais um real. \"Para a canela.\"' ]"
+      }
+    },
+    {
+      "id": "estrela",
+      "priority": 4,
+      "test": {
+        "$expr": "H.rel(S,'mochi')>=14 && !!S.flags.mochi_carta"
+      },
+      "title": "Estrela da Madrugada",
+      "sub": "sobre a gatinha que finalmente entregou a própria carta",
+      "body": {
+        "$expr": "[\"A carta era curta e estava amassada de tanto ser relida. \\\"Obrigada por ter me ensinado o caminho. Agora eu sei voltar.\\\"\", \"A entregadora de madrugada entregou o envelope para quem estava atrás do balcão, pediu a Estrela da Madrugada e, pela primeira vez em meses, tirou o casaco. A cadeira perto da janela já tinha nome.\", \"Confirmação do Sr. Aldo: 1 carta entregue; 1 estrela servida morna.\"]"
       }
     },
     {

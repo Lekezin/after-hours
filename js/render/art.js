@@ -13,6 +13,7 @@ export const ART = {
   POS: {
     left: 130, center: 240, right: 350, farleft: 70, farright: 410,
     p1: 66, p2: 132, p3: 198, p4: 264, p5: 330, p6: 396,
+    g1: 26, g2: 84, g3: 142, g4: 200, g5: 258, g6: 316, g7: 374, g8: 432,
   },
   ready: false,
   imgs: {},     /* caminho -> HTMLImageElement */
@@ -47,10 +48,14 @@ const BG = {
   partyFront: 'assets/art/backgrounds/party-frente.png',
   title: 'assets/art/backgrounds/title.png',
   titleFront: 'assets/art/backgrounds/title-frente.png',
+  storm: 'assets/art/backgrounds/storm.png',
+  stormFront: 'assets/art/backgrounds/storm-frente.png',
+  late: 'assets/art/backgrounds/late.png',
+  lateFront: 'assets/art/backgrounds/late-frente.png',
   flores: 'assets/art/backgrounds/decor-flores.png',
   poster: 'assets/art/backgrounds/decor-poster.png',
 };
-const FRONT_KEY = { night: 'nightFront', dawn: 'dawnFront', blackout: 'blackoutFront', party: 'partyFront', title: 'titleFront' };
+const FRONT_KEY = { night: 'nightFront', dawn: 'dawnFront', blackout: 'blackoutFront', party: 'partyFront', title: 'titleFront', storm: 'stormFront', late: 'lateFront' };
 const SPRITE = (id, expr) => `assets/art/sprites/${id}/${expr}.png`;
 const PORTRAIT = (id, expr) => `assets/art/ui/portraits/${id}-${expr}.png`;
 const ITEM = id => `assets/art/items/${id}.png`;
@@ -193,6 +198,7 @@ ART.drawScene = function (ctx, t, o) {
   let bgKey = 'night';
   if (o.title) bgKey = 'title';
   else if (o.blackout) bgKey = 'blackout';
+  else if (o.bg && BG[o.bg]) bgKey = o.bg;
   else if (o.party) bgKey = 'party';
 
   safeDraw(ctx, ART.imgs[BG[bgKey]], 0, 0);

@@ -13,7 +13,7 @@ const URL='http://127.0.0.1:'+(process.env.AH_PORT||'8000')+'/after-hours.html';
   G.state().settings.speed=3;
   if(!$('#modal').hidden) $('#modalClose').click();
   const drv=makeDriver(w,d,G);
-  check('história completa até o final', await drv.playUntilEnding(90000));
+  check('história completa até o final', await drv.playUntilEnding(260000));
   const before=G.state();
   check('final da história alcançado', !$('#endingScreen').hidden, before.ending);
   check('noite bônus liberada', before.bonusUnlocked===true);
@@ -25,7 +25,7 @@ const URL='http://127.0.0.1:'+(process.env.AH_PORT||'8000')+'/after-hours.html';
   const relBefore=JSON.stringify(before.rel);
 
   $('#btnBonusNight').click(); await wait(300);
-  check('noite bônus inicia', G.state().mode==='bonus' && G.state().night===8);
+  check('noite bônus inicia', G.state().mode==='bonus' && G.state().night===10);
   check('cartão da noite bônus', !$('#nightCard').hidden && $('#nightNum').textContent.includes('BÔNUS'), $('#nightTitle').textContent);
   await drv.playUntilEnding(90000);
 
@@ -40,10 +40,10 @@ const URL='http://127.0.0.1:'+(process.env.AH_PORT||'8000')+'/after-hours.html';
   check('relacionamentos mantidos (continuidade)', JSON.stringify(after.rel)!==relBefore, 'rel seguiu evoluindo');
   check('notas preservadas', Object.keys(after.notes).length===notesBefore, Object.keys(after.notes).length+' notas');
   check('segredos preservados', Object.keys(after.secrets).length===secretsBefore, Object.keys(after.secrets).length+' segredos');
-  check('total de receitas do jogo', w.AH.data.RECIPES.length===14, w.AH.data.RECIPES.length+' (13 + 1 bônus)');
-  check('13 receitas originais intactas', w.AH.data.RECIPES.filter(r=>!r.bonus).length===13);
-  check('7 finais originais intactos', w.AH.data.ENDINGS.filter(e=>!['noite_que_volta'].includes(e.id)).length===7);
-  check('clientes mantidos', w.AH.data.CHARACTERS.length===6);
+  check('total de receitas do jogo', w.AH.data.RECIPES.length===20, w.AH.data.RECIPES.length+' (19 + 1 bônus)');
+  check('19 receitas da campanha intactas', w.AH.data.RECIPES.filter(r=>!r.bonus).length===19);
+  check('10 finais de história intactos', w.AH.data.ENDINGS.filter(e=>!['noite_que_volta'].includes(e.id)).length===10);
+  check('clientes mantidos', w.AH.data.CHARACTERS.length===8);
   check('persistiu no save', (()=>{ try{ const s=JSON.parse(w.localStorage.getItem('afterHours_v3')||'{}'); return s.bonusDone===true && s.mode==='bonus'; }catch(e){ return false; } })());
   // volta para a tela inicial e recupera o final salvo
   $('#btnToTitle').click(); await wait(300);

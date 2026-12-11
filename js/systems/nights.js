@@ -55,13 +55,14 @@ export function beginNight(n){
   store.S.choiceStep=null; store.S.choiceOpt=null; store.S.prepRating=null;
   store.S.weather=N.weather||'fina'; store.S.mood=N.mood||'calm'; store.S.blackout=!!N.blackout; store.S.party=!!N.party;
   store.S.dawn=!!N.dawn; store.S.time=N.subtitle? N.subtitle.split('·')[0].trim() : '23:00';
+  store.S.bg=N.bg||null;
   store.S.decor={ flores:n>=3, poster:n>=5 };
   store.S.cast=[]; store.S.speaker=null;
   if(store.S.restockedNight!==n){ store.S.inv=D.restock(store.S.inv||D.makeInventory(store.S.diff), n, store.S.diff); store.S.restockedNight=n; }
   store.S.startRel=JSON.parse(JSON.stringify(store.S.rel||{}));
   store.S.nightEvents = pickEvents(store.S, n);
   if(N.note) unlockNote(N.note,true);
-  AUD.setMood(store.S.mood); AUD.setBlackout(store.S.blackout);
+  AUD.setMood(store.S.mood); AUD.setBlackout(store.S.blackout); AUD.setDawn(!!store.S.dawn);
   if(store.S.settings.music) AUD.setRain(rainLevel(store.S.weather));
   updateHUD(); saveNow(true);
   showNightCard(N);
@@ -74,7 +75,7 @@ export function showNightCard(N,hint){
   $('nightNum').textContent = bonus? 'NOITE BÔNUS' : ('NOITE '+N.n);
   $('nightTitle').textContent=N.title;
   $('nightSub').textContent=N.subtitle||'';
-  $('nightCardHint').textContent = hint || (bonus? 'um mês depois · clique para entrar' : ('Noite '+N.n+' de 7'));
+  $('nightCardHint').textContent = hint || (bonus? 'um mês depois · clique para entrar' : ('Noite '+N.n+' de '+D.NIGHTS.length));
   card.hidden=false;
   card.classList.add('in');
   var go=function(){
@@ -136,6 +137,7 @@ export function runStep(){
     return;
   }
   if(st.type==='bg'){
+    if(st.bg!==undefined){ store.S.bg=st.bg||null; }
     if(st.blackout!==undefined){ store.S.blackout=st.blackout; AUD.setBlackout(st.blackout); }
     if(st.weather){ store.S.weather=st.weather; if(store.S.settings.music) AUD.setRain(rainLevel(st.weather)); }
     if(st.mood){ store.S.mood=st.mood; AUD.setMood(st.mood); }
@@ -185,7 +187,7 @@ export function showNightSummary(){
   $('sumSub').textContent = store.nightSnapshot?store.nightSnapshot.title:'';
   var rows='';
   var snap=store.nightSnapshot?store.nightSnapshot.rel:{};
-  ['lina','theo','nina','rafa','cida','icaro'].forEach(function(k){
+  D.CHARACTERS.forEach(function(k){
     var v=store.S.rel[k]||0, before=snap[k]||0, delta=v-before;
     var pct=clamp(v/12*100,0,100);
     rows+='<div class="sum-row"><span class="sum-name">'+esc(relName(k))+'</span>'+
@@ -193,7 +195,7 @@ export function showNightSummary(){
       '<span class="sum-val">'+v+(delta>0?' <em>+'+delta+'</em>':'')+'</span></div>';
   });
   $('sumStats').innerHTML=rows+
-    '<div class="sum-foot">☕ '+store.S.drinks+' bebidas servidas · 📖 '+Object.keys(store.S.recipes).length+'/'+D.RECIPES.length+' receitas · 🔑 '+D.secretTotal(store.S)+'/6 segredos · 🗒 '+D.allNotes(store.S)+'/6 notas</div>';
+    '<div class="sum-foot">☕ '+store.S.drinks+' bebidas servidas · 📖 '+Object.keys(store.S.recipes).length+'/'+D.RECIPES.length+' receitas · 🔑 '+D.secretTotal(store.S)+'/'+Object.keys(D.SECRET_FLAGS).length+' segredos · 🗒 '+D.allNotes(store.S)+'/'+D.NOTES.length+' notas</div>';
   $('sumBtn').textContent = isLast? 'Ver o amanhecer ▸' : 'Próxima noite ▸';
   $('sumBtn').onclick=function(){
     ov.hidden=true;
@@ -213,16 +215,16 @@ export function startBonus(){
   setHudVisible(true);
   $('titleScreen').hidden=true; $('endingScreen').hidden=true; $('nightSummary').hidden=true;
   $('dialogue').hidden=false;
-  store.S.mode='bonus'; store.S.night=8; store.S.finished=false; store.S.bonusDone=false; store.S.bonusEnding=null;
+  store.S.mode='bonus'; store.S.night=10; store.S.finished=false; store.S.bonusDone=false; store.S.bonusEnding=null;
   store.S.phase='intro'; store.S.scene=0; store.S.step=0; store.S.line=0; store.S.ctx='intro';
   store.S.choiceStep=null; store.S.choiceOpt=null; store.S.prepRating=null;
   store.S.weather=D.BONUS.weather; store.S.mood=D.BONUS.mood; store.S.party=!!D.BONUS.party;
   store.S.blackout=false; store.S.dawn=false; store.S.decor=D.BONUS.decor||{}; store.S.time='23:00';
   store.S.cast=[]; store.S.speaker=null;
-  store.S.nightEvents = pickEvents(store.S, 8);
-  store.S.inv=D.restock(store.S.inv||D.makeInventory(store.S.diff), 8, store.S.diff);
+  store.S.nightEvents = pickEvents(store.S, 10);
+  store.S.inv=D.restock(store.S.inv||D.makeInventory(store.S.diff), 10, store.S.diff);
   store.S.restockedNight='bonus';
-  AUD.setMood(store.S.mood); AUD.setBlackout(false);
+  AUD.setMood(store.S.mood); AUD.setBlackout(false); AUD.setDawn(false);
   if(store.S.settings.music) AUD.setRain(rainLevel(store.S.weather));
   updateHUD(); saveNow(true);
   showNightCard(D.BONUS);

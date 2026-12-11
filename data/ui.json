@@ -3,9 +3,9 @@
   "title": {
     "name": "AFTER HOURS",
     "sub": "CAFÉ MEIA-NOITE",
-    "desc": "Uma cafeteria que só abre de madrugada. Sete noites, seis pessoas que não conseguem dormir e uma xícara para cada coisa que ninguém consegue dizer de dia.\n\n**Você é o barista.** Escute, escolha, prepare café, chá, chocolate e leite — e descubra quatorze receitas, incluindo as seis secretas. Depois do final ainda tem a noite bônus e o Novo Jogo+.",
+    "desc": "Uma cafeteria que só abre de madrugada. Nove noites, oito pessoas que não conseguem dormir e uma xícara para cada coisa que ninguém consegue dizer de dia.\n\n**Você é o barista.** Escute, escolha, prepare café, chá, chocolate e leite — e descubra vinte receitas, incluindo as oito secretas. Depois do final ainda tem a noite bônus e o Novo Jogo+.",
     "foot": "Arte, música e roteiro originais — gerados neste projeto. Sem dependências externas.",
-    "stats": "7 noites · 6 clientes · 14 receitas · 8 finais + desfecho da noite bônus · pixel art e música geradas por código."
+    "stats": "9 noites · 8 clientes · 20 receitas · 11 finais + desfecho da noite bônus · pixel art e música geradas por código."
   },
   "tutorial": {
     "title": "Como jogar",
@@ -24,11 +24,11 @@
       },
       {
         "t": "Descubra receitas.",
-        "d": "Oito receitas normais e seis secretas (uma delas só existe na noite bônus). As secretas estão nas notas do Aldo e em combinações improváveis."
+        "d": "Doze receitas normais e oito secretas (uma delas só existe na noite bônus). As secretas estão nas notas do Aldo e em combinações improváveis."
       },
       {
-        "t": "Sete noites, oito finais.",
-        "d": "A confiança e os segredos que você descobre decidem como a história termina: sete finais de história, o final exclusivo do Novo Jogo+ e o desfecho da noite bônus."
+        "t": "Nove noites, onze finais.",
+        "d": "A confiança e os segredos que você descobre decidem como a história termina: dez finais de história, o final exclusivo do Novo Jogo+ e o desfecho da noite bônus."
       }
     ],
     "note": "Atalhos: espaço/enter avança · esc fecha janelas · 🎵 liga a música.",

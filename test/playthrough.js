@@ -1,4 +1,4 @@
-/* Teste automatizado: joga as 7 noites de ponta a ponta no build único.
+/* Teste automatizado: joga as 9 noites de ponta a ponta no build único.
    Uso: node test/playthrough.js [good|random|bad|care|collect|perfect|best] [velocidade] */
 const {env,wait,ready}=require('./_env');
 
@@ -31,8 +31,8 @@ function pickSecret(I,G){
   let guard=0, preps=0, choicesTaken=0, nights=new Set(), prepRatings=[], lastNight=0;
   const t0=Date.now();
 
-  while(guard++<4000){
-    if(Date.now()-t0>120000){ console.log('⏱ timeout'); break; }
+  while(guard++<8000){
+    if(Date.now()-t0>240000){ console.log('⏱ timeout'); break; }
     if(!$('#endingScreen').hidden) break;
 
     if(!$('#modal').hidden){ $('#modalClose').click(); await wait(10); continue; }
