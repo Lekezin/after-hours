@@ -1,0 +1,63 @@
+name: Gerar assets
+
+# Os assets binários do After Hours (PNGs e WAVs em assets/, e as
+# imagens preview-*.png) são gerados por código e não são versionados
+# manualmente. Este workflow os regenera a partir do código-fonte e
+# commita o resultado de volta na main.
+#
+# Os gatilhos evitam assets/** e preview-*.png de propósito, para o
+# commit do próprio workflow não disparar uma nova execução (loop).
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "tools/**"
+      - "data/**"
+      - ".github/workflows/assets.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gerar-assets
+  cancel-in-progress: false
+
+jobs:
+  gerar-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependências de sistema do canvas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev build-essential
+
+      - name: Instalar o pacote canvas (sem salvar no package.json)
+        run: npm install --no-save canvas
+
+      - name: Gerar assets e prévias
+        run: |
+          node tools/gen-assets.js
+          node tools/render-preview.js
+
+      - name: Commitar assets gerados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets preview-scene.png preview-bonus.png preview-dawn.png preview-party.png
+          if git diff --cached --quiet; then
+            echo "Nada para commitar: assets já estão atualizados."
+          else
+            git commit -m "Gerar assets (arte e áudio) a partir do código"
+            git push
+          fi
