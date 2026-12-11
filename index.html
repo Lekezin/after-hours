@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Hours — Café Meia-Noite</title>
+<meta name="description" content="Visual novel de cafeteria noturna: sete noites, seis clientes, quatorze receitas e oito finais. Arte e áudio originais.">
+<meta name="theme-color" content="#150d18">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/dialogue.css">
+<link rel="stylesheet" href="css/drinks.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+<!-- tela de carregamento: sai assim que os dados e os assets estiverem prontos -->
+<div id="boot">
+  <div class="boot-inner">
+    <div class="boot-logo">AFTER HOURS</div>
+    <div class="boot-sub">acendendo as luminárias…</div>
+    <div class="boot-bar"><i id="bootBar"></i></div>
+    <div class="boot-hint" id="bootHint">carregando</div>
+  </div>
+</div>
+
+<noscript><p style="padding:20px;color:#ffb347;text-align:center">After Hours precisa de JavaScript ativado para rodar.</p></noscript>
+<h1 class="logo">AFTER HOURS<small>CAFÉ MEIA-NOITE</small></h1>
+
+<div id="game">
+  <canvas id="scene" width="480" height="270"></canvas>
+  <div id="fx"></div>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud">
+    <span class="pill" id="pillNight"><b>Noite 1</b>/7</span>
+    <span class="pill" id="pillTime">23:00</span>
+    <span class="pill" id="pillWeather">🌦 chuva fina</span>
+    <span class="pill" id="pillDrinks">☕ 0</span>
+    <span class="pill" id="pillCycle" hidden>♻ ciclo 2</span>
+    <span class="spacer"></span>
+    <button class="hbtn" id="btnBook" title="Caderno de clientes">📔</button>
+    <button class="hbtn" id="btnRecipes" title="Caderno de receitas">📖</button>
+    <button class="hbtn" id="btnNotes" title="Notas do Sr. Aldo">📝</button>
+    <button class="hbtn" id="btnStock" title="Estoque da despensa">🧺</button>
+    <button class="hbtn" id="btnMusic" title="Música lo-fi">🎵 OFF</button>
+    <button class="hbtn" id="btnSave" title="Salvar">💾</button>
+    <button class="hbtn" id="btnMenu" title="Menu">☰</button>
+  </div>
+
+  <!-- ================= DIÁLOGO ================= -->
+  <div id="dialogue" hidden>
+    <div id="dname" hidden>Narrador</div>
+    <div id="dtext"></div>
+    <div id="choices"></div>
+    <div id="dnext"></div>
+  </div>
+
+  <!-- ================= TELA INICIAL ================= -->
+  <div id="titleScreen" class="overlay">
+    <div class="title-wrap">
+      <div class="title-art" id="titleArt">AFTER<br>HOURS<span>CAFÉ MEIA-NOITE</span></div>
+      <p class="title-desc" id="titleDesc"></p>
+      <div class="title-btns">
+        <button class="btn" id="btnNew">▶ NOVO JOGO</button>
+        <button class="btn ghost" id="btnDiff">🎯 Dificuldade: NORMAL</button>
+        <button class="btn ghost" id="btnContinue" hidden>↩ CONTINUAR</button>
+        <button class="btn bonus" id="btnBonusTitle" hidden>★ NOITE BÔNUS</button>
+        <button class="btn ghost" id="btnHow">? COMO JOGAR</button>
+        <button class="btn ghost" id="btnTitleBook">📔 CADERNO</button>
+        <button class="btn ghost" id="btnTitleRecipes">📖 RECEITAS</button>
+        <button class="btn ghost" id="btnTitleMusic">🎵 Música lo-fi: OFF</button>
+      </div>
+      <p class="title-foot" id="titleFoot"></p>
+      <p id="storageNote" hidden>⚠ Este preview bloqueia armazenamento persistente. Para salvar de verdade, abra o arquivo <b>index.html</b> direto no navegador (ou sirva por HTTP).</p>
+      <p class="title-foot" id="titleStats"></p>
+    </div>
+  </div>
+
+  <!-- ================= CARTÃO DE NOITE ================= -->
+  <div id="nightCard" class="overlay" hidden>
+    <div class="night-wrap">
+      <div id="nightNum">NOITE 1</div>
+      <div class="night-rule"></div>
+      <div id="nightTitle">Primeira Noite</div>
+      <div id="nightSub">23:40 · chuva fina</div>
+      <div id="nightCardHint">clique para abrir o café</div>
+    </div>
+  </div>
+
+  <!-- ================= PREPARO ================= -->
+  <div id="prepOverlay" class="overlay" hidden>
+    <div class="panel">
+      <div class="prep-head"><h2 id="prepTitle">Preparo</h2></div>
+      <div id="prepSub">Passo 1 de 3</div>
+      <div id="prepOrder"></div>
+      <div id="prepBody"></div>
+      <div id="prepActions" class="prep-actions"></div>
+    </div>
+  </div>
+
+  <!-- ================= RESUMO DA NOITE ================= -->
+  <div id="nightSummary" class="overlay" hidden>
+    <div class="panel">
+      <h2 id="sumTitle">Fim da noite</h2>
+      <div class="sub" id="sumSub"></div>
+      <div id="sumStats"></div>
+      <div class="prep-actions"><button class="btn" id="sumBtn">Próxima noite ▸</button></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL ================= -->
+  <div id="modal" class="overlay" hidden>
+    <div class="panel">
+      <h2 id="modalTitle">Título</h2>
+      <div id="modalBody"></div>
+      <div class="prep-actions"><button class="btn ghost" id="modalClose">Fechar (esc)</button></div>
+    </div>
+  </div>
+
+  <!-- ================= FINAL ================= -->
+  <div id="endingScreen" class="overlay" hidden>
+    <div class="panel">
+      <div id="endTitle">Amanhecer</div>
+      <div id="endSub">final</div>
+      <div id="endBody"></div>
+      <div id="endEpi"></div>
+      <div id="endStats"></div>
+      <div class="end-btns">
+        <button class="btn bonus" id="btnBonusNight" hidden>☕ JOGAR A NOITE BÔNUS</button>
+        <button class="btn ngplus" id="btnNGPlus">↻ NOVO JOGO+</button>
+        <button class="btn ghost" id="btnRestart">↻ Jogar de novo (do zero)</button>
+        <button class="btn ghost" id="btnEndBook">📖 Receitas</button>
+        <button class="btn ghost" id="btnEndClients">📔 Clientes</button>
+        <button class="btn ghost" id="btnToTitle">☰ Tela inicial</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<p class="hint">
+  <b>After Hours</b> · jogo completo · espaço/enter avança · escolhas e bebidas mudam a história ·
+  salva no navegador · pixel art, música lo-fi e chuva geradas por código, sem dependências externas.
+</p>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

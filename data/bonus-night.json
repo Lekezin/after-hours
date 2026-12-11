@@ -1,0 +1,681 @@
+{
+  "night": {
+    "n": "★",
+    "title": "A Noite Inteira",
+    "subtitle": "um mês depois · 23:00",
+    "weather": "fina",
+    "mood": "warm",
+    "party": false,
+    "decor": {
+      "flores": true,
+      "poster": true
+    },
+    "intro": [
+      {
+        "w": "narrador",
+        "t": "Um mês depois. O café continua abrindo de madrugada, mas hoje tem uma diferença: alguém pendurou um aviso na porta com fita crepe."
+      },
+      {
+        "w": "voce",
+        "t": "\"Hoje o café é de quem já foi.\""
+      },
+      {
+        "w": "narrador",
+        "t": "Você não escreveu esse aviso. Ninguém escreveu. Mas às onze da noite, a porta range — e eles começam a chegar."
+      },
+      {
+        "w": "narrador",
+        "t": "Todos. Como se tivessem combinado uma coisa que ninguém combinou."
+      }
+    ],
+    "scenes": [
+      {
+        "id": "b1_lina_theo",
+        "time": "23:20",
+        "cast": [
+          {
+            "id": "lina",
+            "expr": "sorriso",
+            "pos": "left"
+          },
+          {
+            "id": "theo",
+            "expr": "sorriso",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Lina chega primeiro, com um exemplar impresso debaixo do braço e um marcador de página novo. Theo chega depois, sem crachá."
+              },
+              {
+                "w": "lina",
+                "t": "Segunda edição. Tem uma página nova. A 97. É sobre um enfermeiro que fala baixo.",
+                "e": "feliz"
+              },
+              {
+                "w": "theo",
+                "t": "Eu não falo baixo. Eu falo no volume certo para essa hora.",
+                "e": "sorriso"
+              },
+              {
+                "w": "lina",
+                "t": "Você fala baixo.",
+                "e": "sorriso"
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "\"A página 97 tem licença poética?\"",
+                "fx": {
+                  "lina": 2,
+                  "theo": 1
+                },
+                "say": [
+                  {
+                    "w": "lina",
+                    "t": "Tem licença afetiva. É diferente e é melhor.",
+                    "e": "feliz"
+                  },
+                  {
+                    "w": "theo",
+                    "t": "Eu li três vezes. Não conta para ela.",
+                    "e": "encabulado"
+                  }
+                ]
+              },
+              {
+                "t": "\"Theo, você leu a página 97?\"",
+                "fx": {
+                  "theo": 3
+                },
+                "say": [
+                  {
+                    "w": "theo",
+                    "t": "Li. E eu não vou falar sobre isso.",
+                    "e": "encabulado"
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "Ele bebe para esconder o sorriso. Funciona mal."
+                  }
+                ]
+              },
+              {
+                "t": "Servir duas xícaras e deixar os dois conversarem",
+                "fx": {
+                  "lina": 1,
+                  "theo": 2
+                },
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Você serve e volta para o balcão. Eles conversam sobre uma página que não existe no resto do mundo."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "theo",
+                "t": "Pedi transferência para os cuidados paliativos. É o mesmo hospital. Só que agora eu tenho tempo de segurar a mão.",
+                "e": "sorriso"
+              },
+              {
+                "w": "lina",
+                "t": "E eu vou dar aula de quadrinho. Terças. Para seis pessoas que desenham pior do que eu no começo.",
+                "e": "feliz"
+              },
+              {
+                "w": "voce",
+                "t": "Nenhum dos dois diz \"eu estou bem\". Os dois estão."
+              }
+            ]
+          },
+          {
+            "type": "prep",
+            "client": "both",
+            "title": "Duas xícaras para a mesa",
+            "order": {
+              "base": "cafe",
+              "wants": [
+                "canela"
+              ],
+              "avoid": [],
+              "hint": "café com canela — duas xícaras"
+            },
+            "results": {
+              "good": [
+                {
+                  "w": "lina",
+                  "t": "Ele pediu café com canela e eu pedi café com canela e nenhum dos dois combinou antes. Isso é amizade ou é costume?",
+                  "e": "feliz"
+                },
+                {
+                  "w": "theo",
+                  "t": "É costume. Que virou amizade. É assim que funciona.",
+                  "e": "sorriso"
+                }
+              ],
+              "ok": [
+                {
+                  "w": "theo",
+                  "t": "Está bom. Está quente. Está aqui.",
+                  "e": "sorriso"
+                }
+              ],
+              "bad": [
+                {
+                  "w": "lina",
+                  "t": "Isso tem gosto de decisão errada e eu vou tomar até o fim, porque foi você que fez.",
+                  "e": "encabulado"
+                }
+              ]
+            }
+          },
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Eles dividem a mesa e o caderno. Você lava xícaras ouvindo os dois rirem de coisas que só eles acham graça."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b2_cida_icaro",
+        "time": "00:40",
+        "cast": [
+          {
+            "id": "cida",
+            "expr": "feliz",
+            "pos": "left"
+          },
+          {
+            "id": "icaro",
+            "expr": "sorriso",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Dona Cida chega com uma caixa de sementes e cheiro de mato. Ícaro chega com uma pasta de partituras escritas à mão."
+              },
+              {
+                "w": "cida",
+                "t": "Eu vendo flores na feira agora. Sábado, das seis ao meio-dia. Descobri que eu acordo cedo quando não tenho medo.",
+                "e": "feliz"
+              },
+              {
+                "w": "icaro",
+                "t": "E eu tenho três alunos. Um deles desafina com convicção. É o meu favorito.",
+                "e": "sorriso"
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "\"E se a feira tivesse música ao vivo?\"",
+                "fx": {
+                  "cida": 2,
+                  "icaro": 3
+                },
+                "flag": "b_feira",
+                "say": [
+                  {
+                    "w": "icaro",
+                    "t": "A senhora venderia mais flor. E eu teria plateia.",
+                    "e": "surpreso"
+                  },
+                  {
+                    "w": "cida",
+                    "t": "Eu vendo desde 1971, meu filho. Plateia só melhora.",
+                    "e": "feliz"
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "Eles passam quarenta minutos acertando horários num guardanapo. O guardanapo vira um contrato."
+                  }
+                ]
+              },
+              {
+                "t": "\"Dona Cida, o senhor Otávio ia gostar disso.\"",
+                "fx": {
+                  "cida": 3
+                },
+                "say": [
+                  {
+                    "w": "cida",
+                    "t": "Ia. Ia ficar bravo com o preço do girassol e depois ia comprar todos. Como sempre.",
+                    "e": "triste"
+                  }
+                ]
+              },
+              {
+                "t": "Perguntar como estão as mãos de cada um",
+                "fx": {
+                  "cida": 1,
+                  "icaro": 1
+                },
+                "say": [
+                  {
+                    "w": "cida",
+                    "t": "Minhas mãos estão ocupadas. É a melhor coisa que se pode dizer de mãos.",
+                    "e": "sorriso"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prep",
+            "client": "cida",
+            "title": "Chá para a mesa do canto",
+            "order": {
+              "base": "cha",
+              "wants": [
+                "mel",
+                "laranja"
+              ],
+              "avoid": [],
+              "hint": "chá com mel e laranja, para dividir"
+            },
+            "results": {
+              "good": [
+                {
+                  "w": "cida",
+                  "t": "Isso é a bebida dos sábados. Já decidi.",
+                  "e": "feliz"
+                }
+              ],
+              "ok": [
+                {
+                  "w": "icaro",
+                  "t": "Quente é quente. E hoje está bom demais para reclamar.",
+                  "e": "sorriso"
+                }
+              ],
+              "bad": [
+                {
+                  "w": "cida",
+                  "t": "Ai, meu filho. Isso é uma surpresa, e eu já aprendi a gostar de surpresa.",
+                  "e": "encabulado"
+                }
+              ]
+            }
+          },
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Eles ficam até a madrugada planejando uma banca de flores com violoncelo. Você não sabe se vai dar certo. Você sabe que vai ser bonito."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b3_rafa_nina",
+        "time": "02:10",
+        "cast": [
+          {
+            "id": "rafa",
+            "expr": "sorriso",
+            "pos": "left"
+          },
+          {
+            "id": "nina",
+            "expr": "feliz",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Rafa chega com a Tereza adormecida no colo. Nina chega com o celular na mão, mostrando a tela para quem quiser ver."
+              },
+              {
+                "w": "nina",
+                "t": "Segunda cadeira! Eu toquei, não tremi, e o professor Ícaro chorou na terceira fila.",
+                "e": "feliz"
+              },
+              {
+                "w": "rafa",
+                "t": "E eu estou dirigindo de dia. A Tereza tem uma escola com jardim. Jardim, gente.",
+                "e": "sorriso"
+              },
+              {
+                "w": "narrador",
+                "t": "Tereza acorda, olha o café e anuncia, com a autoridade de quem tem seis anos: \"Eu quero o chocolate do gato.\""
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "\"A Tereza pode desenhar o Madruga na parede?\"",
+                "fx": {
+                  "rafa": 2,
+                  "nina": 1
+                },
+                "flag": "b_gato",
+                "say": [
+                  {
+                    "w": "rafa",
+                    "t": "Ela vai desenhar sete pernas. Eu já avisei que gato tem quatro.",
+                    "e": "sorriso"
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "Tereza desenha sete pernas e assina embaixo com o nome inteiro, sem errar nenhuma letra."
+                  }
+                ]
+              },
+              {
+                "t": "\"Nina, toca aquela música de três acordes?\"",
+                "fx": {
+                  "nina": 3
+                },
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Nina toca baixinho, para não acordar o gato. A cafeteria inteira fica quieta do jeito certo."
+                  }
+                ]
+              },
+              {
+                "t": "Servir o chocolate e deixar a noite correr",
+                "fx": {
+                  "rafa": 1,
+                  "nina": 1
+                },
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Você serve. Rafa olha a filha dormir como quem confere se o mundo continua no lugar."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prep",
+            "client": "rafa",
+            "title": "O chocolate do gato",
+            "order": {
+              "base": "chocolate",
+              "wants": [
+                "marshmallow"
+              ],
+              "avoid": [
+                "cacau"
+              ],
+              "hint": "chocolate com marshmallow, sem cacau (ela tem seis anos)"
+            },
+            "results": {
+              "good": [
+                {
+                  "w": "rafa",
+                  "t": "Ela disse que é o melhor do mundo. Ela tem seis anos, mas ela sabe das coisas.",
+                  "e": "feliz"
+                }
+              ],
+              "ok": [
+                {
+                  "w": "rafa",
+                  "t": "Ela gostou. Vai ficar acordada até as seis. Obrigado.",
+                  "e": "sorriso"
+                }
+              ],
+              "bad": [
+                {
+                  "w": "rafa",
+                  "t": "Ela tomou duas colheres e disse \"obrigada\". Para uma criança de seis anos, isso é crítica dura.",
+                  "e": "sorriso"
+                }
+              ]
+            }
+          },
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Tereza adormece de novo com o marshmallow na mão. Rafa diz que essa é a melhor foto do ano — e não tira nenhuma."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b4_grupo",
+        "time": "03:30",
+        "cast": [
+          {
+            "id": "lina",
+            "expr": "sorriso",
+            "pos": "p1"
+          },
+          {
+            "id": "cida",
+            "expr": "feliz",
+            "pos": "p2"
+          },
+          {
+            "id": "theo",
+            "expr": "sorriso",
+            "pos": "p3"
+          },
+          {
+            "id": "nina",
+            "expr": "feliz",
+            "pos": "p4"
+          },
+          {
+            "id": "icaro",
+            "expr": "sorriso",
+            "pos": "p5"
+          },
+          {
+            "id": "rafa",
+            "expr": "sorriso",
+            "pos": "p6"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Às três e meia a mesa do canto está cheia: seis pessoas, uma criança dormindo e um gato que finge não gostar de ninguém."
+              },
+              {
+                "w": "icaro",
+                "t": "Eu queria propor uma coisa. Uma bebida. Uma só. Que seja o resumo de tudo isso.",
+                "e": "sorriso"
+              },
+              {
+                "w": "cida",
+                "t": "Café, porque a noite é longa.",
+                "e": "feliz"
+              },
+              {
+                "w": "theo",
+                "t": "Cacau, porque a noite é amarga.",
+                "e": "sorriso"
+              },
+              {
+                "w": "nina",
+                "t": "Laranja, porque a noite tem acorde.",
+                "e": "feliz"
+              },
+              {
+                "w": "lina",
+                "t": "E chantilly, porque a noite merece.",
+                "e": "sorriso"
+              },
+              {
+                "w": "icaro",
+                "t": "Então está decidido. Você é o barista. Inventa.",
+                "e": "sorriso"
+              }
+            ]
+          },
+          {
+            "type": "prep",
+            "client": "both",
+            "title": "A bebida da casa",
+            "order": {
+              "base": "cafe",
+              "wants": [
+                "cacau",
+                "laranja",
+                "chantilly"
+              ],
+              "avoid": [],
+              "hint": "café, cacau, laranja e chantilly — a invenção dos seis"
+            },
+            "results": {
+              "good": [
+                {
+                  "w": "narrador",
+                  "t": "Você serve seis xícaras — cinco para os adultos e uma de leite para a Tereza, que já sabe pedir \"igual, mas sem café\"."
+                },
+                {
+                  "w": "icaro",
+                  "t": "Isso tem gosto de gente junto. Eu não sabia que isso tinha gosto.",
+                  "e": "surpreso"
+                }
+              ],
+              "ok": [
+                {
+                  "w": "narrador",
+                  "t": "Não é bem o que eles pediram, mas ninguém reclama: a xícara passa de mão em mão e todo mundo bebe do mesmo."
+                }
+              ],
+              "bad": [
+                {
+                  "w": "narrador",
+                  "t": "Saiu estranho. Cida diz que já tomou coisa pior em 1979. Ícaro bebe até o fim e afirma que \"quente é quente\"."
+                }
+              ]
+            }
+          },
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Você escreve a receita no caderno, na última página em branco. A tinta ainda está molhada quando Theo pergunta o nome."
+              },
+              {
+                "w": "voce",
+                "t": "\"A Noite Inteira.\""
+              },
+              {
+                "w": "lina",
+                "t": "Tem nome de coisa que a gente inventa e depois não sabe mais viver sem.",
+                "e": "feliz"
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Deixar cada um escrever um bilhete para o próximo barista",
+                "fx": {},
+                "flag": "b_bilhetes",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Seis bilhetes embaixo do açucareiro. Cada um na sua letra, cada um com o mesmo tamanho de coragem."
+                  },
+                  {
+                    "w": "voce",
+                    "t": "O primeiro diz: \"Sirva quem chegar.\" O último diz: \"E fique acordado.\""
+                  }
+                ]
+              },
+              {
+                "t": "Fechar o café e ir com eles ver o sol na praça",
+                "fx": {},
+                "flag": "b_praca",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Vocês fecham o café pela primeira vez na história e atravessam a rua com as xícaras na mão."
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "O sol nasce na praça, entre uma banca de flores que ainda não existe e um violoncelo que desafina de propósito."
+                  }
+                ]
+              },
+              {
+                "t": "Pedir para todos assinarem a parede",
+                "fx": {},
+                "flag": "b_parede",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Cida assina de caneta. Theo com a letra de quem preenche formulário há nove anos. Tereza desenha o gato de sete pernas."
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "Você assina por último, embaixo, do jeito que o Sr. Aldo assinava: um traço."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "outro": [
+      {
+        "w": "narrador",
+        "t": "O sol nasce em cima de uma cafeteria que já não é só sua."
+      },
+      {
+        "w": "voce",
+        "t": "Você olha o caderno: quatorze receitas. A última ainda está com a tinta molhada."
+      },
+      {
+        "w": "narrador",
+        "t": "A noite inteira caberia em uma xícara. Mas ninguém aqui quer uma xícara. Todos querem a noite inteira."
+      }
+    ],
+    "desfecho": {
+      "title": "A Noite Inteira",
+      "sub": "desfecho da noite bônus",
+      "body": {
+        "$expr": "['Um mês depois, o café encheu sem que ninguém combinasse. Lina trouxe a segunda edição, Theo trouxe o plantão trocado, Nina trouxe a segunda cadeira, Rafa trouxe a Tereza, Cida trouxe sementes e Ícaro trouxe três alunos num guardanapo.', ...(flags.b_feira?['A banca de flores com violoncelo existe agora todos os sábados, das seis ao meio-dia. Desafina com convicção. Vende muito.']:[]), ...(flags.b_gato?['Na parede, ao lado do cartaz da Lina, tem um gato de sete pernas desenhado por uma criança de seis anos, assinado com o nome inteiro.']:[]), ...(flags.b_bilhetes?['Embaixo do açucareiro há seis bilhetes novos. O primeiro diz \"sirva quem chegar\". O último diz \"e fique acordado\". Você não sabe qual dos dois é o seu.']:[]), ...(flags.b_praca?['Vocês fecharam o café pela primeira vez na história para ver o sol nascer na praça, com as xícaras na mão. Voltaram depois, porque o café é de quem volta.']:[]), ...(flags.b_parede?['A parede agora tem seis assinaturas e um gato. A sua é a última, um traço só, do jeito que o Sr. Aldo assinava.']:[]), ...(recipes && recipes.noiteinteira?['A Noite Inteira entrou no caderno como a décima quarta receita e como a única que não dá para fazer sozinho: café, cacau, laranja e chantilly — na medida em que cada um pediu.']:[]), 'Você lava a última xícara enquanto o sol termina de nascer. O café continua abrindo de madrugada. Só que agora, quando a porta range, você já sabe o nome de quem vem.']"
+      }
+    }
+  }
+}

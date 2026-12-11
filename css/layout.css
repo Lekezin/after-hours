@@ -1,0 +1,75 @@
+/* layout: palco da cena, overlays, título, cartão de noite, final */
+/* ============ overlays genéricos ============ */
+.overlay{
+  position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;padding:16px;
+  background:rgba(10,6,15,.86);
+}
+.overlay[hidden]{display:none}
+.overlay.in{animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.panel{
+  background:#20122a;border:3px solid #ffb347;border-radius:12px;padding:18px 18px 14px;
+  max-width:640px;width:100%;max-height:92%;overflow:auto;box-shadow:8px 8px 0 #000;
+  animation:pop .18s ease-out;
+}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:scale(1);opacity:1}}
+.panel h2{color:#ffb347;letter-spacing:2px;font-size:17px;margin-bottom:4px;text-align:center}
+.panel .sub{color:#ff8fb3;text-align:center;font-size:11px;letter-spacing:2px;margin-bottom:12px}
+
+/* ============ título ============ */
+#titleScreen{background:rgba(10,6,15,.55)}
+.title-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.title-art{
+  font-size:clamp(30px,6vw,58px);line-height:.92;color:#ffb347;letter-spacing:4px;
+
+}
+.title-art span{display:block;font-size:.42em;letter-spacing:10px;color:#ff8fb3;margin-top:8px}
+.title-desc{
+  max-width:560px;font-size:12px;line-height:1.65;color:#ffe9c4;
+  background:rgba(16,9,22,.85);padding:10px 14px;border:2px dashed #6b4a7a;border-radius:10px;
+}
+.title-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:560px}
+.title-btns .btn{min-width:170px}
+.title-foot{font-size:10px;color:#a2917e;max-width:560px;line-height:1.5}
+#storageNote{display:block;font-size:10px;color:#ff8fb3;max-width:560px;line-height:1.5}
+#storageNote[hidden]{display:none}
+
+/* ============ cartão de noite ============ */
+#nightCard{background:rgba(8,4,12,.94);cursor:pointer}
+.night-wrap{text-align:center;animation:fade .3s}
+#nightNum{font-size:clamp(12px,2vw,15px);letter-spacing:10px;color:#ff8fb3}
+#nightTitle{font-size:clamp(24px,5vw,46px);color:#ffb347;letter-spacing:2px;margin:8px 0;}
+#nightSub{font-size:13px;color:#e8dcc8;letter-spacing:1px}
+#nightCardHint{margin-top:18px;font-size:11px;color:#8a7a6a;letter-spacing:2px}
+.night-rule{width:200px;height:2px;background:linear-gradient(90deg,transparent,#ffb347,transparent);margin:14px auto}
+
+/* ============ final ============ */
+#endingScreen{background:rgba(8,4,12,.9)}
+#endingScreen .panel{max-width:680px}
+#endTitle{font-size:clamp(20px,3.4vw,30px);color:#ffb347;text-align:center;letter-spacing:1px}
+#endSub{text-align:center;font-size:10px;letter-spacing:4px;color:#ff8fb3;margin-bottom:10px}
+#endBody p{font-size:12px;line-height:1.75;color:#e8dcc8;margin-bottom:8px}
+#endEpi{margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.epi-row{display:flex;gap:7px;align-items:center;background:#2b1a2e;border:2px solid #4a3355;border-radius:8px;padding:6px}
+.epi-row b{font-size:11px;color:#ffb347;display:block}
+.epi-tag{font-size:9px;color:#9ad1a3}
+.epi-tag.distante{color:#ff8fb3}
+.epi-tag.em-aberto{color:#ffcf7a}
+.epi-bar{height:5px;background:#150d1c;border-radius:3px;overflow:hidden;margin-top:3px;width:100%}
+.epi-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8fb3,#ffb347)}
+#endStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:10px 0}
+.stat{background:#2b1a2e;border:2px solid #4a3355;border-radius:8px;padding:6px 8px;font-size:10px;color:#c8b8a4;text-align:center}
+.stat b{display:block;color:#ffb347;font-size:13px;margin-top:2px}
+.end-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+
+/* ============ toast / rodapé ============ */
+#toast{
+  position:absolute;top:44px;left:50%;transform:translate(-50%,-8px);z-index:40;
+  background:#ffb347;color:#1a0f1e;font-weight:bold;padding:7px 14px;border:3px solid #000;
+  border-radius:8px;box-shadow:4px 4px 0 #000;font-size:11.5px;opacity:0;transition:.25s;
+  pointer-events:none;max-width:92%;text-align:center;line-height:1.4;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.hint{font-size:10.5px;color:#8a7a6a;text-align:center;max-width:1120px;line-height:1.5}
+.hint b{color:#ffb347}

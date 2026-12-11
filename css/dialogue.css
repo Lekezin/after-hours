@@ -1,0 +1,38 @@
+/* diálogo: caixa de fala, nome, escolhas */
+/* ============ diálogo ============ */
+#dialogue{
+  position:absolute;left:10px;right:10px;bottom:10px;z-index:9;
+  background:rgba(17,10,24,.95);border:3px solid #ffb347;border-radius:10px;
+  padding:20px 18px 14px;min-height:112px;cursor:pointer;
+  box-shadow:0 8px 0 rgba(0,0,0,.55),inset 0 0 40px rgba(255,179,71,.05);
+}
+#dialogue[hidden]{display:none}
+#dname{
+  position:absolute;top:-14px;left:14px;background:#ffb347;color:#1a0f1e;
+  font-weight:bold;padding:3px 12px;border:2px solid #000;border-radius:6px;
+  box-shadow:3px 3px 0 #000;font-size:12px;letter-spacing:1px;
+}
+#dname[hidden]{display:none}
+#dname.narrador{background:#8fb8ff;color:#0d1220}
+#dname.voce{background:#f5e6d3;color:#1a0f1e}
+#dname.escolha{background:#ff8fb3}
+#dname.ch-lina{background:#e8b84b;color:#241428}
+#dname.ch-theo{background:#8fb8ff;color:#0d1220}
+#dname.ch-nina{background:#9ad1a3;color:#0d1220}
+#dname.ch-rafa{background:#e0a060;color:#241428}
+#dname.ch-cida{background:#c9a0e8;color:#241428}
+#dname.ch-icaro{background:#b8a48a;color:#241428}
+#dname.ch-aldo{background:#ffb347;color:#1a0f1e}
+#dtext{font-size:clamp(13px,1.5vw,16px);line-height:1.55;color:#fff3df;white-space:pre-wrap;min-height:3.1em}
+#dtext.narrador{color:#cfd8ea;font-style:italic}
+#dnext{text-align:right;color:#ffb347;font-size:11px;animation:bob 1.1s infinite;margin-top:4px}
+#dnext:empty{display:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+#choices{display:flex;flex-direction:column;gap:7px;margin-top:9px;overflow:visible}
+.choice{
+  text-align:left;background:#2b1a2e;color:#ffe9c4;border:2px solid #ff8fb3;
+  padding:9px 12px;border-radius:8px;font-size:13px;box-shadow:3px 3px 0 #000;line-height:1.4;
+}
+.choice:hover{background:#4a2a4e;border-color:#ffb347}
+.choice:active{transform:translateY(2px);box-shadow:none}
+.choice .arrow{color:#ffb347;margin-right:4px}

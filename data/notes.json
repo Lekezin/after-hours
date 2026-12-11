@@ -1,0 +1,40 @@
+{
+  "notes": [
+    {
+      "id": "nota0",
+      "night": 1,
+      "title": "O primeiro bilhete",
+      "text": "Só abra de madrugada. Sirva quem chegar. Não deixe ninguém sair com frio.\n\nO gato se chama Madruga e não gosta de colo. O resto você aprende.\n\n— A."
+    },
+    {
+      "id": "nota1",
+      "night": 2,
+      "title": "Sobre a receita da casa",
+      "text": "Café, cacau, canela e um pouco de chantilly. Quatro partes. Chame de Meia-Noite e não conte para ninguém.\n\n— A."
+    },
+    {
+      "id": "nota2",
+      "night": 3,
+      "title": "Sobre mãos tremendo",
+      "text": "Quando alguém chega tremendo, mel e laranja. Se ainda estiver tremendo, hortelã. Chá. Nunca café.\n\n— A."
+    },
+    {
+      "id": "nota3",
+      "night": 4,
+      "title": "Sobre a chuva",
+      "text": "Leite, baunilha, canela e marshmallow. É o que a cidade toma quando chove por dentro. Eu chamava de Chuva de Abril.\n\n— A."
+    },
+    {
+      "id": "nota4",
+      "night": 5,
+      "title": "Sobre o chocolate",
+      "text": "Gengibre, mel e cardamomo. Se a pessoa chorar, finja que não viu e traga um guardanapo. Chama-se Bilhete Sem Nome.\n\n— A."
+    },
+    {
+      "id": "nota5",
+      "night": 7,
+      "title": "Sobre a última xícara",
+      "text": "Café, cardamomo, laranja e mel. Sirva para quem vai embora. E não pergunte para onde.\n\nEssa é minha. Agora é sua.\n\n— A."
+    }
+  ]
+}

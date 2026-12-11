@@ -1,0 +1,169 @@
+{
+  "recipes": [
+    {
+      "id": "casa",
+      "name": "Café da Casa",
+      "base": "cafe",
+      "ings": [
+        "leite",
+        "acucar"
+      ],
+      "secret": false,
+      "desc": "O primeiro café do dia de quem não dormiu."
+    },
+    {
+      "id": "canela",
+      "name": "Café com Canela",
+      "base": "cafe",
+      "ings": [
+        "leite",
+        "canela"
+      ],
+      "secret": false,
+      "desc": "A canela perdoa quase tudo."
+    },
+    {
+      "id": "plantao",
+      "name": "Café do Plantão",
+      "base": "cafe",
+      "ings": [
+        "creme"
+      ],
+      "secret": false,
+      "desc": "Forte, sem açúcar, para quem ainda tem horas pela frente."
+    },
+    {
+      "id": "calma",
+      "name": "Chá da Calma",
+      "base": "cha",
+      "ings": [
+        "mel"
+      ],
+      "secret": false,
+      "desc": "Camomila com mel: um abraço com colher."
+    },
+    {
+      "id": "inverno",
+      "name": "Chá de Inverno",
+      "base": "cha",
+      "ings": [
+        "mel",
+        "gengibre",
+        "limao"
+      ],
+      "secret": false,
+      "desc": "Esquenta a garganta e o resto."
+    },
+    {
+      "id": "abraco",
+      "name": "Chocolate Abraço",
+      "base": "chocolate",
+      "ings": [
+        "leite",
+        "marshmallow"
+      ],
+      "secret": false,
+      "desc": "Doce do jeito que a madrugada pede."
+    },
+    {
+      "id": "picante",
+      "name": "Chocolate Picante",
+      "base": "chocolate",
+      "ings": [
+        "cacau",
+        "canela"
+      ],
+      "secret": false,
+      "desc": "Acorda por dentro. Coragem líquida."
+    },
+    {
+      "id": "baunilha",
+      "name": "Leite de Baunilha",
+      "base": "leite",
+      "ings": [
+        "baunilha",
+        "mel"
+      ],
+      "secret": false,
+      "desc": "O que se toma quando a noite é longa e doce."
+    },
+    {
+      "id": "meianoite",
+      "name": "Meia-Noite",
+      "base": "cafe",
+      "ings": [
+        "cacau",
+        "canela",
+        "chantilly"
+      ],
+      "secret": true,
+      "desc": "A receita da casa. Quatro partes: café, cacau, canela e coragem.",
+      "note": "nota1"
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "base": "cha",
+      "ings": [
+        "mel",
+        "laranja",
+        "hortela"
+      ],
+      "secret": true,
+      "desc": "Para quem chega tremendo. Se continuar tremendo, dobre a hortelã.",
+      "note": "nota2"
+    },
+    {
+      "id": "abril",
+      "name": "Chuva de Abril",
+      "base": "leite",
+      "ings": [
+        "baunilha",
+        "canela",
+        "marshmallow"
+      ],
+      "secret": true,
+      "desc": "O que a cidade toma quando chove por dentro.",
+      "note": "nota3"
+    },
+    {
+      "id": "bilhete",
+      "name": "Bilhete Sem Nome",
+      "base": "chocolate",
+      "ings": [
+        "gengibre",
+        "mel",
+        "cardamomo"
+      ],
+      "secret": true,
+      "desc": "Se a pessoa chorar, finja que não viu.",
+      "note": "nota4"
+    },
+    {
+      "id": "ultimax",
+      "name": "Última Xícara",
+      "base": "cafe",
+      "ings": [
+        "cardamomo",
+        "laranja",
+        "mel"
+      ],
+      "secret": true,
+      "desc": "Para quem vai embora. Não pergunte para onde.",
+      "note": "nota5"
+    },
+    {
+      "id": "noiteinteira",
+      "name": "A Noite Inteira",
+      "base": "cafe",
+      "ings": [
+        "cacau",
+        "laranja",
+        "chantilly"
+      ],
+      "secret": true,
+      "bonus": true,
+      "desc": "A bebida que os seis inventaram numa mesa. Só existe quando todo mundo está junto."
+    }
+  ]
+}

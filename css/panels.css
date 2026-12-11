@@ -1,0 +1,42 @@
+/* painéis: modais, cadernos, notas, estoque e ajustes */
+/* ============ modais ============ */
+#modal .panel{max-width:760px}
+.menu-list{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.modal-note{font-size:10px;color:#9a8a78;line-height:1.6;margin-top:10px;text-align:center}
+.clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.client-card{display:flex;gap:8px;background:#2b1a2e;border:2px solid #4a3355;border-radius:9px;padding:8px}
+.cc-name{font-weight:bold;color:#ffb347;font-size:12px}
+.cc-role{font-size:10px;color:#b8a898;margin-bottom:4px}
+.cc-bar{height:6px;background:#150d1c;border-radius:4px;overflow:hidden;margin:3px 0}
+.cc-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8fb3,#ffb347)}
+.cc-known{font-size:9.5px;color:#9ad1a3;line-height:1.4}
+.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.recipe-card{background:#2b1a2e;border:2px solid #4a3355;border-radius:9px;padding:8px 9px;font-size:11px}
+.recipe-card.found{border-color:#ffb347}
+.recipe-card.secret{border-color:#ff8fb3;background:#301a2c}
+.recipe-card.hinted{border-style:dashed;border-color:#8fb8ff}
+.recipe-card.locked{opacity:.55}
+.rc-head{display:flex;align-items:center;gap:6px;color:#ffb347;font-size:12px;margin-bottom:3px}
+.rc-sec{font-size:8.5px;background:#ff8fb3;color:#241428;padding:1px 5px;border-radius:6px;letter-spacing:1px}
+.rc-base{font-size:10px;color:#c8b8a4;margin-bottom:3px}
+.rc-desc{font-size:10px;color:#9a8a78;line-height:1.45}
+.notes{display:flex;flex-direction:column;gap:8px}
+.note-card{background:#2b1a2e;border:2px solid #4a3355;border-radius:9px;padding:9px 11px}
+.note-card.locked{opacity:.5}
+.nc-title{color:#ffb347;font-size:12px;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+.nc-night{color:#8a7a6a;font-size:9px;letter-spacing:1px}
+.nc-text{font-size:11px;color:#e8dcc8;line-height:1.6;font-style:italic}
+.settings{display:flex;flex-direction:column;gap:9px}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:#e8dcc8;
+  border-bottom:1px dashed #3d2a45;padding-bottom:7px;flex-wrap:wrap}
+.speed-group{display:flex;gap:4px;flex-wrap:wrap}
+.set-row input[type=range]{width:130px;accent-color:#ffb347}
+.stock-wrap .st-title{color:#ffb347;font-size:12px;margin:8px 0 5px;letter-spacing:1px}
+.stock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px}
+.stock-item{display:flex;align-items:center;gap:6px;background:#2b1a2e;border:2px solid #4a3355;border-radius:7px;padding:5px 7px;font-size:11px;color:#e8dcc8}
+.stock-item b{margin-left:auto;color:#9ad1a3}
+.stock-item.zero{opacity:.5}
+.stock-item.zero b{color:#ff8fb3}
+.tut h3{color:#ffb347;margin-bottom:8px;font-size:14px}
+.tut p{font-size:11.5px;line-height:1.7;margin-bottom:7px;color:#e8dcc8}
+.tut b{color:#ffb347}

@@ -1,0 +1,71 @@
+/* bebidas: overlay de preparo, etapas e zona de temperatura */
+/* ============ preparo ============ */
+#prepOverlay{background:rgba(8,4,12,.93)}
+#prepOverlay .panel{max-width:720px}
+.prep-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+#prepTitle{font-size:15px;color:#ffb347;letter-spacing:1px}
+#prepSub{font-size:11px;color:#c8b8a4;text-align:left;margin:2px 0 10px}
+.order-card{
+  background:rgba(255,179,71,.08);border:2px solid #6b4a7a;border-radius:9px;
+  padding:8px 10px;margin-bottom:10px;font-size:12px;
+}
+.order-head{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.order-client{color:#ff8fb3;letter-spacing:1px;font-size:11px}
+.order-main{color:#fff3df;font-size:13px;line-height:1.4}
+.order-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
+.tag-good,.tag-bad{font-size:10px;padding:2px 7px;border-radius:10px;display:inline-flex;align-items:center;gap:4px}
+.tag-good{background:rgba(154,209,163,.18);color:#b7e3bd;border:1px solid #4a7a55}
+.tag-bad{background:rgba(255,143,179,.16);color:#ffb8cd;border:1px solid #7a3a50}
+.base-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:6px 0}
+.base-card{
+  background:#2b1a2e;border:2px solid #6b4a7a;border-radius:10px;padding:10px 8px;color:#ffe9c4;
+  text-align:center;transition:.12s;
+}
+.base-card:hover{border-color:#ffb347;background:#3d2440;transform:translateY(-2px)}
+.base-card.out{opacity:.45}
+.bc-name{font-weight:bold;font-size:12px;margin:3px 0}
+.bc-stock{font-size:10px;color:#9ad1a3}
+.bc-stock.zero{color:#ff8fb3}
+.ing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:6px 0}
+.ing-card{
+  display:flex;align-items:center;gap:6px;background:#2b1a2e;border:2px solid #6b4a7a;
+  border-radius:8px;padding:7px 8px;color:#ffe9c4;font-size:11px;text-align:left;
+}
+.ing-card:hover{border-color:#ffb347}
+.ing-card.on{background:#ffb347;color:#1a0f1e;border-color:#000;font-weight:bold}
+.ing-card.out{opacity:.4}
+.in-name{flex:1}
+.in-stock{font-size:10px;opacity:.8;background:rgba(0,0,0,.25);padding:1px 5px;border-radius:8px}
+.in-stock.zero{background:rgba(255,80,120,.3)}
+.recipe-preview{
+  font-size:11px;color:#c8b8a4;background:rgba(143,184,255,.08);border:1px dashed #4a5a7a;
+  border-radius:8px;padding:7px 9px;margin:8px 0;line-height:1.5;
+}
+.recipe-preview b{color:#8fb8ff}
+.rp-known{color:#9ad1a3}
+.rp-new{color:#ffb347;font-weight:bold}
+.temp-wrap{margin:10px 0}
+.temp-bar{
+  position:relative;height:34px;background:#150d1c;border:3px solid #ffb347;border-radius:8px;overflow:hidden;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px);
+}
+.temp-zone{position:absolute;top:0;bottom:0;background:rgba(120,220,150,.42);
+  border-left:2px solid #9ad1a3;border-right:2px solid #9ad1a3;
+  box-shadow:0 0 14px rgba(120,220,150,.45) inset}
+.temp-cursor{position:absolute;top:-3px;bottom:-3px;width:8px;background:#ff8fb3;border:2px solid #000;border-radius:2px}
+.temp-hint{text-align:center;font-size:11px;color:#c8b8a4;margin-top:6px}
+.temp-hint.good{color:#9ad1a3;font-weight:bold}
+.temp-hint.bad{color:#ff8fb3;font-weight:bold}
+.prep-detail{font-size:11px;color:#e8dcc8;text-align:center;margin:8px 0;line-height:1.6}
+.prep-actions{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.tip{font-size:10px;color:#9ad1a3;background:rgba(154,209,163,.08);border-left:3px solid #4a7a55;
+  padding:6px 8px;border-radius:4px;margin-top:8px;line-height:1.5}
+
+/* ============ resumo da noite ============ */
+.sum-row{display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 0}
+.sum-name{width:64px;color:#e8dcc8}
+.sum-bar{flex:1;height:8px;background:#150d1c;border:1px solid #4a3355;border-radius:5px;overflow:hidden}
+.sum-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8fb3,#ffb347);border-radius:4px;transition:width .5s}
+.sum-val{width:52px;text-align:right;color:#ffb347;font-weight:bold}
+.sum-val em{font-style:normal;color:#9ad1a3;font-size:10px}
+.sum-foot{margin-top:12px;font-size:11px;color:#c8b8a4;text-align:center;line-height:1.6;border-top:1px dashed #4a3355;padding-top:10px}

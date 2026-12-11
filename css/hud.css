@@ -1,0 +1,19 @@
+/* hud: barra superior e pílulas */
+/* ============ HUD ============ */
+#hud{
+  position:absolute;top:0;left:0;right:0;z-index:8;display:flex;gap:6px;align-items:center;
+  padding:7px 9px;background:linear-gradient(to bottom,rgba(9,5,14,.94),rgba(9,5,14,0));
+  font-size:11px;flex-wrap:wrap;
+}
+.pill{
+  background:rgba(22,13,30,.92);border:2px solid #4a3355;color:#ffe9c4;
+  padding:3px 8px;border-radius:20px;white-space:nowrap;display:flex;align-items:center;gap:4px;
+}
+.pill b{color:#ffb347}
+#hud .spacer{flex:1}
+.hbtn{
+  background:#2b1a2e;color:#ffe9c4;border:2px solid #6b4a7a;padding:4px 8px;border-radius:7px;
+  font-size:11px;box-shadow:2px 2px 0 #000;white-space:nowrap;
+}
+.hbtn:hover{background:#3d2440;border-color:#ffb347}
+.hbtn:active{transform:translate(1px,1px);box-shadow:none}

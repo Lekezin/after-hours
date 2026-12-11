@@ -1,0 +1,48 @@
+/* persistência (localStorage com fallback em memória) */
+import { $ } from '../core/utils.js';
+import { store } from '../core/state.js';
+import { toast } from '../ui/hud.js';
+import { D } from '../data/loader.js';
+import { ART } from '../render/art.js';
+import { AUD } from './audio.js';
+
+export const SAVE_KEY = 'afterHours_v3';
+export const SETTINGS_KEY = 'afterHours_settings_v3';
+
+export function storeSet(k,v){ try{ window.localStorage.setItem(k,v); store.storageOK=true; return true; }catch(e){ store.memStore[k]=v; store.storageOK=false; return false; } }
+export function storeGet(k){ try{ var v=window.localStorage.getItem(k); if(v!==null){ store.storageOK=true; return v; } }catch(e){ store.storageOK=false; }
+  return Object.prototype.hasOwnProperty.call(store.memStore,k)?store.memStore[k]:null; }
+export function storeDel(k){ try{ window.localStorage.removeItem(k);}catch(e){} delete store.memStore[k]; }
+
+
+export function saveNow(silent){
+  if(!store.S) return;
+  var ok=storeSet(SAVE_KEY, JSON.stringify(store.S));
+  if(!silent) toast(ok?'💾 Progresso salvo':'💾 Salvo nesta sessão (preview bloqueia armazenamento)');
+  refreshStorageNote();
+}
+export function loadSave(){
+  try{
+    var raw=storeGet(SAVE_KEY);
+    if(!raw) return null;
+    var d=JSON.parse(raw);
+    if(!d || !d.night) return null;
+    if(!d.inv) d.inv=D.makeInventory();
+    if(!d.rel) d.rel={lina:0,theo:0,nina:0,rafa:0,cida:0,icaro:0};
+    if(!d.settings) d.settings={music:false,sfx:true,speed:1,volume:0.7};
+    if(d.secrets){ Object.keys(d.secrets).forEach(function(k){ if(k.indexOf('receita_')===0){ d.secretRecipes=d.secretRecipes||{}; d.secretRecipes[k.slice(8)]=true; delete d.secrets[k]; } }); }
+    d.mode = (d.mode==='bonus')?'bonus':'story';
+    d.diff = (d.diff==='hard')?'hard':'normal';
+    d.ngplus = !!d.ngplus; d.cycle = d.cycle||0;
+    d.bonusUnlocked = !!d.bonusUnlocked; d.bonusDone = !!d.bonusDone;
+    d.secretRecipes = d.secretRecipes||{};
+    d.stats = d.stats||{perfect:0,ok:0,bad:0,recipesFound:0,secretsFound:0};
+    return d;
+  }catch(e){ return null; }
+}
+export function refreshStorageNote(){
+  var elNote=$('storageNote');
+  if(elNote) elNote.hidden=store.storageOK;
+}
+
+/* ---------------- áudio/ajustes ---------------- */

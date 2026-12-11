@@ -1,0 +1,4 @@
+{
+  "type": "module",
+  "//": "os módulos do jogo são ES modules; este arquivo restringe o escopo a js/"
+}

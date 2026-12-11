@@ -1,0 +1,51 @@
+{
+  "$schema": "textos de interface (tutorial, telas, avisos)",
+  "title": {
+    "name": "AFTER HOURS",
+    "sub": "CAFÉ MEIA-NOITE",
+    "desc": "Uma cafeteria que só abre de madrugada. Sete noites, seis pessoas que não conseguem dormir e uma xícara para cada coisa que ninguém consegue dizer de dia.\n\n**Você é o barista.** Escute, escolha, prepare café, chá, chocolate e leite — e descubra quatorze receitas, incluindo as seis secretas. Depois do final ainda tem a noite bônus e o Novo Jogo+.",
+    "foot": "Arte, música e roteiro originais — gerados neste projeto. Sem dependências externas.",
+    "stats": "7 noites · 6 clientes · 14 receitas · 8 finais + desfecho da noite bônus · pixel art e música geradas por código."
+  },
+  "tutorial": {
+    "title": "Como jogar",
+    "steps": [
+      {
+        "t": "Converse.",
+        "d": "Clique (ou aperte espaço) para avançar. Nas escolhas, cada resposta muda a confiança dos clientes — e a história das próximas noites."
+      },
+      {
+        "t": "Prepare.",
+        "d": "Escolha a base, marque os ingredientes do pedido e pare o cursor na zona verde. Pedido + ingredientes + ponto certo = preparo perfeito."
+      },
+      {
+        "t": "Cuide do estoque.",
+        "d": "Cada bebida consome ingredientes. O Sr. Aldo reabastece a cada noite, mas o que você usa hoje pode faltar amanhã."
+      },
+      {
+        "t": "Descubra receitas.",
+        "d": "Oito receitas normais e seis secretas (uma delas só existe na noite bônus). As secretas estão nas notas do Aldo e em combinações improváveis."
+      },
+      {
+        "t": "Sete noites, oito finais.",
+        "d": "A confiança e os segredos que você descobre decidem como a história termina: sete finais de história, o final exclusivo do Novo Jogo+ e o desfecho da noite bônus."
+      }
+    ],
+    "note": "Atalhos: espaço/enter avança · esc fecha janelas · 🎵 liga a música.",
+    "events": "Eventos de madrugada são cenas curtas que aparecem conforme suas escolhas. Cada partida vê um conjunto diferente deles."
+  },
+  "menus": {
+    "resume": "Voltar ao jogo",
+    "how": "Como jogar",
+    "book": "Caderno de clientes",
+    "recipes": "Caderno de receitas",
+    "notes": "Notas do Sr. Aldo",
+    "stock": "Estoque da despensa",
+    "settings": "Ajustes",
+    "title": "Tela inicial"
+  },
+  "endingStats": {
+    "bonus": "desfecho da noite bônus",
+    "ng": "final do Novo Jogo+"
+  }
+}

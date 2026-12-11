@@ -1,0 +1,100 @@
+{
+  "endings": [
+    {
+      "id": "noite_que_volta",
+      "priority": 0,
+      "test": {
+        "$expr": "!!S.ngplus && !!S.flags.ng_final && H.total(S)>=40"
+      },
+      "title": "A Noite que Volta",
+      "sub": "final exclusivo do Novo Jogo+",
+      "body": {
+        "$expr": "[ 'Você disse em voz alta: eu já vivi esta noite. E ninguém pediu que você provasse. Cida assentiu como quem entende de tempo, Ícaro comparou com música, Theo levantou a xícara.', 'O caderno de receitas continua cheio. As notas do Sr. Aldo continuam debaixo do açucareiro. E você entende, com o café esfriando na mão, que o café nunca foi uma noite — é a vontade de abrir a porta de novo.', 'Na semana seguinte você abre às 23h. Alguém bate. Você ainda não sabe o nome. Mas já sabe que vai aprender — e que vai servir a bebida certa antes de a pessoa pedir.' ]"
+      }
+    },
+    {
+      "id": "bilhete",
+      "priority": 1,
+      "test": {
+        "$expr": "H.allNotes(S)>=5 && H.secretRecipes(S)>=4 && H.secretTotal(S)>=5 && (S.flags.final_bilhete||S.flags.final_luz)"
+      },
+      "title": "O Bilhete Sem Nome",
+      "sub": "final secreto",
+      "body": {
+        "$expr": "[ 'Você aprendeu as cinco receitas que o Sr. Aldo deixou em bilhetes. Aprendeu também que nenhuma delas era sobre bebida: eram sobre o que dizer quando não se sabe o que dizer.', 'Na manhã seguinte, você encontra um envelope na caixa de correio do café. Sem remetente. Dentro, um molho de chaves e uma linha: \"O café é seu. Sempre foi. Eu só estava segurando a porta até você chegar.\"', 'Você pendura o bilhete na parede, ao lado do cartaz da Lina, e escreve embaixo, na sua letra: \"Aberto de madrugada. Sempre.\"' ]"
+      }
+    },
+    {
+      "id": "antes_do_sol",
+      "priority": 2,
+      "test": {
+        "$expr": "H.total(S)>=72 && H.secretRecipes(S)>=3 && H.secretTotal(S)>=5"
+      },
+      "title": "Antes do Sol",
+      "sub": "final completo",
+      "body": {
+        "$expr": "[ 'Seis pessoas entraram naquele café sem endereço e saíram com uma mesa. Não é pouco: a cidade é cheia de gente que atravessa a madrugada sem que ninguém saiba o nome.', 'Lina publica. Theo volta a segurar mãos sem formulário. Nina toca o compasso 34 sem atrasar. Rafa promete e cumpre. Cida dança aos 72. Ícaro dá aula numa sala de três alunos — um deles é a Nina.', 'E você continua abrindo às 23h. Nem todo mundo é salvo pela manhã. Alguns são salvos por uma xícara quente e alguém que ficou acordado.' ]"
+      }
+    },
+    {
+      "id": "tinta",
+      "priority": 3,
+      "test": {
+        "$expr": "H.rel(S,'lina')>=14 && !!S.flags.lina_mostrou"
+      },
+      "title": "Tinta Fresca",
+      "sub": "final da Lina",
+      "body": {
+        "$expr": "[ 'A editora liga numa terça-feira, às nove da manhã — horário em que você jamais atende. Você atende.', '\"Madrugada\" vai ser publicado. Lina aparece no café com a notícia e um marcador de página novo, e chora na frente de todo mundo sem pedir desculpa.', 'Meses depois, você recebe um exemplar pelo correio. Na página 74, uma cafeteria com a luz acesa. Na dedicatória: \"Para quem me desenhou inteira.\"' ]"
+      }
+    },
+    {
+      "id": "plantao",
+      "priority": 4,
+      "test": {
+        "$expr": "H.rel(S,'theo')>=14 && !!S.flags.theo_abriu"
+      },
+      "title": "Plantão Encerrado",
+      "sub": "final do Theo",
+      "body": {
+        "$expr": "[ 'Theo volta ao hospital em outro turno. Antes de entrar, ele passa no café às 22h50 — quando ainda está fechando as cadeiras — e toma um chá de camomila com mel, sem limão.', 'Ele conta que, no primeiro plantão de volta, segurou a mão de uma senhora de 84 anos e não preencheu nenhum formulário.', '\"Não foi a Dona Ruth\", ele diz. \"Mas foi alguém. E eu estava lá.\" Ele deixa o dinheiro exato, mais um real. \"Para a canela.\"' ]"
+      }
+    },
+    {
+      "id": "mesa",
+      "priority": 5,
+      "test": {
+        "$expr": "H.total(S)>=48"
+      },
+      "title": "A Mesa de Sempre",
+      "sub": "final de grupo",
+      "body": {
+        "$expr": "[ 'Nada virou manchete. Lina desenha, Theo trabalha, Nina estuda, Rafa dirige, Cida rega o manjericão, Ícaro ensina. A vida não resolve — ela continua.', 'Mas toda quinta-feira, sem combinar, alguém aparece às 23h. Depois outro. No fim do mês, a mesa do canto está sempre cheia.', 'Você aprende que \"comunidade\" é uma palavra grande para uma coisa pequena: gente que sabe a sua hora e aparece.' ]"
+      }
+    },
+    {
+      "id": "ultima",
+      "priority": 6,
+      "test": {
+        "$expr": "H.total(S)<=24"
+      },
+      "title": "A Última Xícara",
+      "sub": "final melancólico",
+      "body": {
+        "$expr": "[ 'Eles continuam vindo, mas cada um na sua noite, nas suas próprias cadeiras, com pressa de ir embora. A cidade é boa nisso: aproxima todo mundo no mesmo horário e deixa cada um por conta própria.', 'No último dia do mês, você lava a última xícara e percebe que não sabe o nome de ninguém que passou por ali.', 'Você deixa a luz da janela acesa mesmo assim. Talvez alguém veja. Talvez, na próxima madrugada, alguém sente e fique.' ]"
+      }
+    },
+    {
+      "id": "cinza",
+      "priority": 7,
+      "test": {
+        "$expr": "true"
+      },
+      "title": "Amanhecer Cinza",
+      "sub": "final neutro",
+      "body": {
+        "$expr": "[ 'A noite acaba como todas as noites: o céu fica cinza, a chuva para, o café esfria nas xícaras esquecidas.', 'Você não salvou ninguém. Mas também não deixou ninguém sair com frio — e talvez seja exatamente isso que um barista de madrugada pode fazer.', 'Na segunda-feira, a porta range outra vez. Você acende as luminárias. A noite começa de novo.' ]"
+      }
+    }
+  ]
+}

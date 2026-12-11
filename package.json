@@ -1,0 +1,16 @@
+{
+  "name": "after-hours",
+  "version": "2.1.0",
+  "private": true,
+  "description": "After Hours — Café Meia-Noite: visual novel de cafeteria noturna (ES modules + JSON + assets, arte e áudio originais)",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "node build.js",
+    "assets": "node tools/gen-assets.js",
+    "preview": "node tools/render-preview.js",
+    "test": "bash test/run-all.sh",
+    "test:data": "node test/endings.js && node test/modules.js && node test/assets.js"
+  },
+  "engines": { "node": ">=16" },
+  "license": "UNLICENSED"
+}

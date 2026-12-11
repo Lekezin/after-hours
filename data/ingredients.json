@@ -1,0 +1,129 @@
+{
+  "$schema": "bases e ingredientes",
+  "bases": {
+    "cafe": {
+      "name": "Café coado",
+      "icon": "cafe",
+      "tag": "intenso",
+      "desc": "o clássico da casa"
+    },
+    "cha": {
+      "name": "Chá",
+      "icon": "cha",
+      "tag": "erva",
+      "desc": "folhas em infusão"
+    },
+    "chocolate": {
+      "name": "Chocolate quente",
+      "icon": "chocolate",
+      "tag": "doce",
+      "desc": "cremoso e escuro"
+    },
+    "leite": {
+      "name": "Leite quente",
+      "icon": "leite",
+      "tag": "cremoso",
+      "desc": "simples e gentil"
+    }
+  },
+  "ings": {
+    "leite": {
+      "name": "Leite",
+      "icon": "leite_ing",
+      "tag": "cremoso"
+    },
+    "creme": {
+      "name": "Creme",
+      "icon": "creme",
+      "tag": "cremoso"
+    },
+    "acucar": {
+      "name": "Açúcar",
+      "icon": "acucar",
+      "tag": "doce"
+    },
+    "canela": {
+      "name": "Canela",
+      "icon": "canela",
+      "tag": "especiaria"
+    },
+    "mel": {
+      "name": "Mel",
+      "icon": "mel",
+      "tag": "doce"
+    },
+    "limao": {
+      "name": "Limão",
+      "icon": "limao",
+      "tag": "cítrico"
+    },
+    "gengibre": {
+      "name": "Gengibre",
+      "icon": "gengibre",
+      "tag": "picante"
+    },
+    "hortela": {
+      "name": "Hortelã",
+      "icon": "hortela",
+      "tag": "erva"
+    },
+    "marshmallow": {
+      "name": "Marshmallow",
+      "icon": "marshmallow",
+      "tag": "doce"
+    },
+    "chantilly": {
+      "name": "Chantilly",
+      "icon": "chantilly",
+      "tag": "cremoso"
+    },
+    "cacau": {
+      "name": "Cacau",
+      "icon": "cacau",
+      "tag": "intenso"
+    },
+    "cardamomo": {
+      "name": "Cardamomo",
+      "icon": "cardamomo",
+      "tag": "especiaria"
+    },
+    "laranja": {
+      "name": "Laranja",
+      "icon": "laranja",
+      "tag": "cítrico"
+    },
+    "baunilha": {
+      "name": "Baunilha",
+      "icon": "baunilha",
+      "tag": "doce"
+    }
+  },
+  "restock": {
+    "bases": {
+      "cafe": 5,
+      "cha": 4,
+      "chocolate": 4,
+      "leite": 3
+    },
+    "ings": {
+      "leite": 4,
+      "creme": 2,
+      "acucar": 4,
+      "canela": 4,
+      "mel": 4,
+      "limao": 3,
+      "gengibre": 3,
+      "hortela": 3,
+      "marshmallow": 3,
+      "chantilly": 3,
+      "cacau": 3,
+      "cardamomo": 2,
+      "laranja": 3,
+      "baunilha": 3
+    }
+  },
+  "caps": {
+    "base": 12,
+    "ing": 10
+  }
+}

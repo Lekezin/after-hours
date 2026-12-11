@@ -1,0 +1,53 @@
+/* HUD, avisos (toast) e controles de música */
+import { $, rainLevel } from '../core/utils.js';
+import { store } from '../core/state.js';
+import { saveNow } from '../systems/save.js';
+import { AUD } from '../systems/audio.js';
+import { isBonus, nightProgressLabel } from '../systems/nights.js';
+import { D } from '../data/loader.js';
+import { ART } from '../render/art.js';
+
+export function toast(msg,ms){
+  var t=$('toast'); if(!t) return;
+  t.innerHTML=msg; t.classList.add('show');
+  clearTimeout(store.toastTimer); store.toastTimer=setTimeout(function(){ t.classList.remove('show'); }, ms||2400);
+}
+
+/* ---------------- estado ---------------- */
+
+export function updateMusicBtn(){
+  var on=store.S&&store.S.settings.music;
+  var b=$('btnMusic'); if(b) b.textContent=on?'🎵 ON':'🎵 OFF';
+  var b2=$('btnTitleMusic'); if(b2) b2.textContent='🎵 Música lo-fi: '+(on?'ON':'OFF');
+  var b3=$('btnMenuMusic'); if(b3) b3.textContent='Música: '+(on?'ON':'OFF');
+}
+export function toggleMusic(){
+  if(!store.S) return;
+  store.S.settings.music=!store.S.settings.music;
+  AUD.unlock();
+  AUD.toggleMusic(store.S.settings.music);
+  if(store.S.settings.music && store.S.mood){ AUD.setMood(store.S.mood); AUD.setRain(rainLevel(store.S.weather)); }
+  updateMusicBtn(); saveNow(true);
+}
+
+export function updateHUD(){
+  if(!store.S) return;
+  var nightEl=$('pillNight'), timeEl=$('pillTime'), wEl=$('pillWeather');
+  if(nightEl){
+    if(isBonus()) nightEl.innerHTML='<b>Noite bônus</b> ★';
+    else nightEl.innerHTML='<b>Noite '+Math.min(store.S.night,7)+'</b>/7'+(store.S.ngplus?' <span class="ngtag">NG+</span>':'');
+  }
+  if(timeEl) timeEl.textContent=store.S.time;
+  if(wEl){
+    var w=store.S.weather;
+    wEl.textContent = w==='tempestade'?'⛈ tempestade':(w==='forte'?'🌧 chuva forte':(w==='fina'?'🌦 chuva fina':'☁ nublado'));
+  }
+  var dEl=$('pillDrinks'); if(dEl) dEl.textContent='☕ '+store.S.drinks;
+  var gEl=$('pillCycle');
+  if(gEl){ if(store.S.ngplus){ gEl.hidden=false; gEl.textContent='♻ ciclo '+(store.S.cycle||1); } else { gEl.hidden=true; } }
+  var pEl=$('pillProgress'); if(pEl) pEl.textContent = nightProgressLabel();
+}
+
+export function setHudVisible(v){
+  var h=$('hud'); if(h) h.style.display=v?'':'none';
+}

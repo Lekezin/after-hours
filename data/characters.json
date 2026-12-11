@@ -1,0 +1,86 @@
+{
+  "order": [
+    "lina",
+    "theo",
+    "nina",
+    "rafa",
+    "cida",
+    "icaro"
+  ],
+  "chars": {
+    "lina": {
+      "name": "Lina Vasques",
+      "role": "quadrinista",
+      "color": "#ffcf7a"
+    },
+    "theo": {
+      "name": "Theo Amaral",
+      "role": "enfermeiro noturno",
+      "color": "#8fb8ff"
+    },
+    "nina": {
+      "name": "Nina Okada",
+      "role": "violoncelista",
+      "color": "#9ad1a3"
+    },
+    "rafa": {
+      "name": "Rafa Duarte",
+      "role": "motorista",
+      "color": "#e0a060"
+    },
+    "cida": {
+      "name": "Dona Cida",
+      "role": "florista",
+      "color": "#c9a0e8"
+    },
+    "icaro": {
+      "name": "Ícaro Menezes",
+      "role": "professor (ex-)",
+      "color": "#b8a48a"
+    },
+    "aldo": {
+      "name": "Sr. Aldo",
+      "role": "o dono",
+      "color": "#ffb347"
+    }
+  },
+  "secretFlags": {
+    "lina": {
+      "flags": [
+        "lina_mostrou"
+      ],
+      "label": "mostrou a HQ \"Madrugada\""
+    },
+    "theo": {
+      "flags": [
+        "theo_abriu"
+      ],
+      "label": "contou sobre a Dona Ruth"
+    },
+    "nina": {
+      "flags": [
+        "nina_janela"
+      ],
+      "label": "contou do medo do teste"
+    },
+    "rafa": {
+      "flags": [
+        "rafa_ice"
+      ],
+      "label": "contou da Tereza"
+    },
+    "cida": {
+      "flags": [
+        "cida_paz"
+      ],
+      "label": "decidiu sobre a floricultura"
+    },
+    "icaro": {
+      "flags": [
+        "icaro_aberto",
+        "icaro_digno"
+      ],
+      "label": "contou da rodoviária"
+    }
+  }
+}
