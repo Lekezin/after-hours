@@ -2,7 +2,7 @@
 import { $, esc, clamp, rainLevel, relName } from '../core/utils.js';
 import { store, freshState } from '../core/state.js';
 import { saveNow, loadSave } from './save.js';
-import { applyAudioSettings, AUD } from './audio.js';
+import { applyAudioSettings, AUD, themeForCast } from './audio.js';
 import { toast, updateHUD, setHudVisible } from '../ui/hud.js';
 import { playLines, renderChoices } from './dialogue.js';
 import { openPrep } from './drinks.js';
@@ -101,6 +101,7 @@ export function enterScene(){
   var sc=list[store.S.scene];
   if(!sc){ startOutro(); return; }
   store.S.cast=(sc.cast||[]).map(function(c){ return {id:c.id,expr:c.expr||'neutro',pos:c.pos}; });
+  themeForCast(store.S.cast);
   if(sc.time) store.S.time=sc.time;
   store.S.blackout = (sc.blackout!==undefined)? sc.blackout : store.S.blackout;
   store.S.party = (sc.party!==undefined)? sc.party : store.S.party;
@@ -148,7 +149,7 @@ export function runStep(){
     store.S.step++; runStep(); return;
   }
   if(st.type==='cast'){
-    store.S.cast=st.cast||[]; store.S.step++; runStep(); return;
+    store.S.cast=st.cast||[]; themeForCast(store.S.cast); store.S.step++; runStep(); return;
   }
   store.S.step++; runStep();
 }
@@ -224,7 +225,7 @@ export function startBonus(){
   store.S.nightEvents = pickEvents(store.S, 10);
   store.S.inv=D.restock(store.S.inv||D.makeInventory(store.S.diff), 10, store.S.diff);
   store.S.restockedNight='bonus';
-  AUD.setMood(store.S.mood); AUD.setBlackout(false); AUD.setDawn(false);
+  AUD.setMood(store.S.mood); AUD.setTrack('bonus'); AUD.setBlackout(false); AUD.setDawn(false);
   if(store.S.settings.music) AUD.setRain(rainLevel(store.S.weather));
   updateHUD(); saveNow(true);
   showNightCard(D.BONUS);

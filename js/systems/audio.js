@@ -9,7 +9,64 @@ import { $ } from '../core/utils.js';
 import { assetUrl } from '../render/art.js';
 var AC=null, master=null, musicBus=null, rainBus=null, sfxBus=null;
 var started=false, musicTimer=null, rainSrc=null, rainGain=null, crackleGain=null;
-var state={ music:false, sfx:true, volume:0.7, mood:'calm', rain:0.35, blackout:false };
+var state={ music:false, sfx:true, volume:0.7, mood:'calm', rain:0.35, blackout:false, track:'menu', trackLock:false };
+/* trilha da edição completa (assets/audio/music/*.wav, gerada por tools/gen-soundtrack.js).
+   Na edição leve (arquivo único, __AH_ASSETS__ presente) as faixas não são embutidas:
+   vale a música procedural de sempre. */
+var TRACKS={ menu:'assets/audio/music/menu.wav', cafe:'assets/audio/music/cafe.wav',
+  cinthya:'assets/audio/music/cinthya.wav', mochi:'assets/audio/music/mochi.wav',
+  bonus:'assets/audio/music/bonus.wav' };
+var MOOD_TRACK={ neon:'cinthya', doce:'mochi', final:'bonus' };
+var trackEl=null, trackName=null, trackFailed={}, fadeTimer=null;
+function completeEdition(){
+  return typeof window!=='undefined' && !window.__AH_ASSETS__ &&
+    typeof Audio==='function' && !/jsdom/i.test((window.navigator&&window.navigator.userAgent)||'');
+}
+function fadeTo(el,target,done){
+  if(!el){ if(done) done(); return; }
+  var from=el.volume, t0=Date.now();
+  var iv=setInterval(function(){
+    var k=Math.min(1,(Date.now()-t0)/1600);
+    el.volume=Math.max(0,Math.min(1,from+(target-from)*k));
+    if(k>=1){ clearInterval(iv); if(done) done(); }
+  },50);
+}
+function startProcedural(){
+  startCrackle();
+  if(!musicTimer){ tick(); musicTimer=setInterval(tick,1500); }
+}
+function stopProcedural(){ if(musicTimer){ clearInterval(musicTimer); musicTimer=null; } }
+/* toca a faixa do contexto com crossfade; se o arquivo não existir/falhar,
+   volta para a música procedural (edição leve ou pasta incompleta) */
+function playTrack(name){
+  if(!completeEdition() || trackFailed[name]) return false;
+  if(trackEl && trackName===name && !trackEl.paused) return true;
+  var el;
+  try{ el=new Audio(TRACKS[name]); }catch(e){ trackFailed[name]=true; return false; }
+  el.loop=true; el.preload='auto'; el.volume=0;
+  var old=trackEl; trackEl=el; trackName=name;
+  var p;
+  try{ p=el.play(); }catch(e){ p=null; }
+  var ok=function(){
+    stopProcedural();
+    fadeTo(el,state.volume*0.85);
+    if(old && old!==el) fadeTo(old,0,function(){ try{old.pause();}catch(e){} });
+  };
+  var fail=function(){
+    trackFailed[name]=true;
+    if(trackEl===el){ trackEl=null; trackName=null; }
+    if(state.music) startProcedural();
+  };
+  if(p && p.then) p.then(ok).catch(fail);
+  else if(el.readyState>=2) ok();
+  el.addEventListener('error',fail);
+  return true;
+}
+function stopTrack(){
+  if(!trackEl) return;
+  var el=trackEl; trackEl=null; trackName=null;
+  fadeTo(el,0,function(){ try{el.pause();}catch(e){} });
+}
 var step=0, bar=0;
 
 /* progressões originais (compasso 4/4, ~72 bpm, 1 acorde por compasso) */
@@ -249,7 +306,7 @@ export const AUD = {
   state: state,
   init:function(){ ensure(); },
   unlock:function(){ if(!ensure()) return; if(AC.state==='suspended') AC.resume(); },
-  setVolume:function(v){ state.volume=v; if(master) master.gain.value=v; },
+  setVolume:function(v){ state.volume=v; if(master) master.gain.value=v; if(trackEl) trackEl.volume=v*0.85; },
   setRain:function(v){ state.rain=v; setRain(v,true); },
   setDawn:function(on){
     if(!AC) return;
@@ -258,7 +315,16 @@ export const AUD = {
       setLoop('birds-loop', 0.32, true);
     } else if(AMB['birds-loop']) setLoop('birds-loop', 0, true);
   },
-  setMood:function(m){ if(state.mood===m) return; state.mood=m; step=0; },
+  setMood:function(m){
+    if(state.mood!==m){ state.mood=m; step=0; }
+    if(!state.trackLock) AUD.setTrack(MOOD_TRACK[m]||'cafe');
+  },
+  setTrack:function(name,lock){
+    if(!TRACKS[name]) return;
+    state.track=name; state.trackLock=!!lock;
+    if(state.music) playTrack(name);
+  },
+  trackOn:function(){ return !!trackEl; },
   setBlackout:function(b){ state.blackout=!!b; },
   musicOn:function(){ return state.music; },
   toggleMusic:function(force){
@@ -266,12 +332,13 @@ export const AUD = {
     if(AC.state==='suspended') AC.resume();
     state.music = (typeof force==='boolean')? force : !state.music;
     if(state.music){
-      startCrackle();
       setRain(state.rain,true);
-      if(!musicTimer){ tick(); musicTimer=setInterval(tick,1500); } /* ~72bpm: 1 tempo ≈ 0.83s; 4 tempos ≈ 3.3s */
-      if(musicTimer===null) musicTimer=setInterval(tick,1500);
+      /* edição completa: faixa em arquivo (chuva/vinil já vêm na gravação);
+         edição leve ou arquivo ausente: sequenciador procedural */
+      if(!playTrack(state.track)) startProcedural();
     } else {
-      if(musicTimer){ clearInterval(musicTimer); musicTimer=null; }
+      stopProcedural();
+      stopTrack();
       setRain(0,true);
     }
     return state.music;
@@ -341,9 +408,18 @@ export const AUD = {
   },
   loadSamples:loadSamples,
   hasSamples:function(){ return Object.keys(samples).length; },
-  suspend:function(){ if(AC&&AC.state==='running'){ try{AC.suspend();}catch(e){} } },
-  resume:function(){ if(AC&&AC.state==='suspended'){ try{AC.resume();}catch(e){} } }
+  suspend:function(){ if(trackEl){ try{trackEl.pause();}catch(e){} } if(AC&&AC.state==='running'){ try{AC.suspend();}catch(e){} } },
+  resume:function(){ if(AC&&AC.state==='suspended'){ try{AC.resume();}catch(e){} } if(state.music && trackEl){ try{trackEl.play();}catch(e){} } }
 };
+/* tema musical pelo elenco em cena: Cinthya/Mochi têm faixa própria (travada
+   até a cena trocar); sem elas, volta para a faixa do clima da noite */
+export function themeForCast(cast){
+  var ids=(cast||[]).map(function(c){ return c && c.id; });
+  if(ids.indexOf('cinthya')>=0) AUD.setTrack('cinthya',true);
+  else if(ids.indexOf('mochi')>=0) AUD.setTrack('mochi',true);
+  else if(store.S && store.S.mode==='bonus') AUD.setTrack('bonus');
+  else AUD.setTrack(MOOD_TRACK[state.mood]||'cafe');
+}
 /* aplica os ajustes do estado ao motor de áudio */
 export function applyAudioSettings(){
   var S = store.S;

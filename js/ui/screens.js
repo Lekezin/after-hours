@@ -2,7 +2,7 @@
 import { $ } from '../core/utils.js';
 import { store, freshState } from '../core/state.js';
 import { saveNow, loadSave, refreshStorageNote } from '../systems/save.js';
-import { applyAudioSettings, AUD } from '../systems/audio.js';
+import { applyAudioSettings, AUD, themeForCast } from '../systems/audio.js';
 import { toast, updateHUD, setHudVisible } from './hud.js';
 import { currentNight, beginNight, runStep, nextScene, startOutro, showNightSummary, bonusEndingObj, nightSceneList } from '../systems/nights.js';
 import { currentLinesArray, playLines, renderChoices } from '../systems/dialogue.js';
@@ -13,6 +13,7 @@ import { D } from '../data/loader.js';
 import { ART } from '../render/art.js';
 
 export function goTitle(){
+  AUD.setTrack('menu');
   setHudVisible(false);
   $('titleScreen').hidden=false;
   $('dialogue').hidden=true;
@@ -95,6 +96,7 @@ export function restoreScene(){
   var sc=list[store.S.scene];
   if(!sc){ startOutro(); return; }
   store.S.cast=(sc.cast||[]).map(function(c){ return {id:c.id,expr:c.expr||'neutro',pos:c.pos}; });
+  themeForCast(store.S.cast);
   var st=sc.flow[store.S.step];
   if(!st){ nextScene(); return; }
   if(store.S.ctx==='choice'){ renderChoices(st); return; }

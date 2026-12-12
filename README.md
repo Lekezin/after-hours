@@ -25,10 +25,14 @@ python3 -m http.server 8000     # ou: npm run dev
 ### Versão distribuível (arquivo único)
 
 ```bash
-node build.js          # gera after-hours.html (~1,2 MB, tudo embutido)
+node build.js          # gera after-hours.html (~2 MB, tudo embutido, sem a trilha completa)
 ```
 
-Abra **`after-hours.html`** com duplo clique — CSS, módulos, JSON e assets (PNG/WAV em data URI) vão todos dentro do arquivo. Funciona offline, em qualquer navegador moderno, inclusive `file://`.
+Abra **`after-hours.html`** com duplo clique — CSS, módulos, JSON e assets (PNG/WAV em data URI) vão todos dentro do arquivo. Funciona offline, em qualquer navegador moderno, inclusive `file://`. É a **edição leve**: a música é a trilha lo-fi sintetizada em tempo real.
+
+### Edição completa (com trilha sonora)
+
+A versão multi-arquivos (a de desenvolvimento, servida por `python3 -m http.server`) é a **edição completa**: além de tudo, traz a **trilha sonora original** em `assets/audio/music/` — 5 faixas de 90 s em WAV estéreo 44,1 kHz (menu, café, tema da Cinthya, tema da Mochi e noite bônus/final), geradas por síntese procedural com `node tools/gen-soundtrack.js`. O jogo toca a faixa certa por contexto, com crossfade e carregamento sob demanda; se os arquivos não estiverem presentes, volta sozinho para a trilha procedural. Com a trilha, o pacote completo passa de 80 MB.
 
 ---
 
@@ -80,20 +84,22 @@ after-hours/
 │   ├── notes.json             notas do Sr. Aldo
 │   ├── nights.json            as 9 noites (cenas, falas, escolhas, preparos)
 │   ├── bonus-night.json       a noite bônus + desfecho próprio
-│   ├── events.json            15 eventos de madrugada condicionais
+│   ├── events.json            41 eventos de madrugada condicionais
 │   ├── endings.json           11 finais (prioridade + condição + corpo)
 │   └── ui.json                textos de interface (título, tutorial, menus)
 │
 ├── assets/                    arte e áudio como arquivos
 │   ├── art/backgrounds/       cenários 480×270 em camadas (fundo + frente) + decoração
-│   ├── art/sprites/<char>/    63 sprites (7 personagens × 9 expressões) + meta.json
+│   ├── art/sprites/<char>/    81 sprites (9 personagens × 9 expressões) + meta.json
 │   ├── art/ui/portraits/      retratos do caderno
 │   ├── art/items/             ícones 16×16 de bases e ingredientes
-│   └── audio/                 12 WAV: efeitos e ambiências (chuva, sala com vinil)
+│   └── audio/                 15 WAV: efeitos e ambiências (chuva, sala com vinil)
+│       └── music/             trilha da edição completa: 5 faixas WAV estéreo de 90 s
 │
 ├── tools/
 │   ├── art-source.js          renderizador procedural usado para *assar* os assets
 │   ├── gen-assets.js          gera PNGs (cenários, sprites, retratos, ícones) e WAVs
+│   ├── gen-soundtrack.js      gera a trilha original da edição completa (5 faixas WAV)
 │   ├── render-preview.js      compõe as prévias de divulgação a partir dos assets
 │   ├── export-data.js         (migração) conteúdo legado → data/*.json
 │   └── split-engine.js        (migração) engine monolítico → js/**/*.js
@@ -134,7 +140,7 @@ Como JSON não guarda funções, as condições são **expressões em texto** (`
 | helper | o que faz |
 |---|---|
 | `H.rel(S,'lina')` | confiança com um cliente |
-| `H.total(S)` | soma da confiança dos seis |
+| `H.total(S)` | soma da confiança dos oito clientes |
 | `H.secretsOf(S)` / `H.secretTotal(S)` | segredos descobertos |
 | `H.secretRecipes(S)` | receitas secretas já preparadas |
 | `H.allNotes(S)` | notas do Aldo encontradas |
@@ -153,16 +159,16 @@ Isso mantém o motor **livre de história**: trocar diálogo, adicionar uma noit
 
 | | falas | opções de escolha | preparos |
 |---|---|---|---|
-| 9 noites (26 cenas, 5 condicionais) | 150 | 69 | 20 |
+| 9 noites (26 cenas) | 186 | 87 | 18 |
 | noite bônus (4 cenas) | 27 | 12 | 4 |
-| 15 eventos de madrugada | 42 | 40 | — |
-| **total** | **219** | **121** | **18** |
+| 41 eventos de madrugada | 121 | 60 | — |
+| **total** | **334** | **159** | **22** |
 
 Além das 20 cenas das noites, há **cenas condicionais** que só aparecem conforme o que você fez (as mãos do Rafa, o Ícaro aberto, a conta do Aldo) e **cenas exclusivas de NG+**.
 
 ### Eventos de madrugada
 
-`data/events.json` descreve cenas curtas que entram na noite quando as condições batem (`night`, `mode`, `ngplus`, `when`). São 15 no total — a goteira do teto, a troca de plantão do Theo, o palco improvisado da Nina, o gato das cinco, o brinde da festa, o bilhete extra de NG+ e a ligação da Tereza na noite bônus, entre outros. O sorteio acontece uma vez por noite e fica salvo em `S.nightEvents`, então o índice das cenas continua estável depois de salvar e continuar. Cada evento dispara **uma única vez** por partida e rende afinidade só se você se envolver — a opção passiva não dá nada.
+`data/events.json` descreve cenas curtas que entram na noite quando as condições batem (`night`, `mode`, `ngplus`, `when`). São 41 no total — a goteira do teto, a troca de plantão do Theo, o palco improvisado da Nina, o gato das cinco, o brinde da festa, o bilhete extra de NG+ e a ligação da Tereza na noite bônus, entre outros. O sorteio acontece uma vez por noite e fica salvo em `S.nightEvents`, então o índice das cenas continua estável depois de salvar e continuar. Cada evento dispara **uma única vez** por partida e rende afinidade só se você se envolver — a opção passiva não dá nada.
 
 ---
 
@@ -177,11 +183,12 @@ node tools/render-preview.js      # refaz as prévias com os assets atuais
 ```
 
 - **Cenários em camadas:** `night.png` (parede, janela, letreiro, lousa, relógio, lâmpadas) + `night-frente.png` (balcão, gato, xícaras) — por isso os personagens ficam **atrás** do balcão. Variantes: `dawn`, `blackout`, `party`, `title`.
-- **Sprites:** 7 personagens × 9 expressões, recortados automaticamente com âncora dos pés em `sprites/meta.json`.
+- **Sprites:** 9 personagens × 9 expressões, recortados automaticamente com âncora dos pés em `sprites/meta.json`.
 - **Itens:** 18 ícones 16×16 usados no preparo, no estoque e no caderno.
-- **Áudio:** 12 WAV (efeitos de clique, xícara, líquido, vapor, sino, trovão, acerto, erro, página, coração e as ambiências de chuva e de sala com vinil). A **trilha lo-fi continua sintetizada em tempo real** pelo sequenciador em `js/systems/audio.js` — é uma decisão de projeto: cinco faixas em WAV somariam vários MB ao arquivo único sem ganho real, e a música reage ao clima da noite.
+- **Áudio:** 15 WAV (efeitos de clique, xícara, líquido, vapor, sino, trovão, acerto, erro, página, coração e as ambiências de chuva e de sala com vinil).
+- **Trilha sonora (edição completa):** 5 faixas originais de 90 s em WAV estéreo 44,1 kHz/16-bit em `assets/audio/music/` (menu, café, Cinthya, Mochi, bônus/final), compostas e sintetizadas por código em `tools/gen-soundtrack.js` (Rhodes, piano, caixinha de música, cordas, baixo, vassourinha, chuva e vinil). Na edição completa o jogo toca a faixa do contexto com crossfade; na **edição leve** (arquivo único) as faixas não são embutidas e vale a trilha lo-fi sintetizada em tempo real pelo sequenciador em `js/systems/audio.js`, que também é o plano B se os arquivos da trilha faltarem.
 
-O build converte cada asset em data URI (`window.__AH_ASSETS__`), então o arquivo único continua funcionando offline.
+O build converte cada asset em data URI (`window.__AH_ASSETS__`), exceto a trilha de `assets/audio/music/`, então o arquivo único continua leve e funcionando offline.
 
 ---
 
@@ -209,6 +216,8 @@ O build converte cada asset em data URI (`window.__AH_ASSETS__`), então o arqui
 | **Rafa Duarte**, 33 | motorista de app, ex-boxeador | voltou a lutar clandestino para pagar o tratamento da filha |
 | **Dona Cida**, 72 | florista | vai fechar a floricultura de 52 anos |
 | **Ícaro Menezes**, 55 | ex-professor de música | dorme na rodoviária e é o antigo professor de Nina |
+| **Cinthya Ravel** | poeta gótica | os poemas anônimos que aparecem no café são dela |
+| **Mochi** | entregadora de madrugada | carrega uma carta que nunca conseguiu entregar |
 
 E **Sr. Aldo**, o dono que nunca aparece — só deixa bilhetes.
 
@@ -222,13 +231,15 @@ E **Sr. Aldo**, o dono que nunca aparece — só deixa bilhetes.
 | 4 | confronto Theo/Rafa, reencontro Ícaro/Nina · **cena condicional** (mãos do Rafa) |
 | 5 | os segredos mais pesados · **cena extra de NG+** (a pasta da Lina) · **cena condicional** (Ícaro) |
 | 6 | **Sete Anos de Meia-Noite**: festa, os seis no palco, a receita da casa · **cena condicional** (o caderno de contas do Aldo) |
-| 7 | epílogos que mudam conforme cada relação + a última escolha |
-| ★ bônus | **A Noite Inteira**: os seis juntos, 4 cenas, a 14ª receita e desfecho próprio |
+| 7 | epílogos que mudam conforme cada relação |
+| 8 | **Vidro Fumê**: Cinthya e Mochi entram em cena |
+| 9 | **A Noite das Oito Luzes**: o desfecho dos oito clientes |
+| ★ bônus | **A Noite Inteira**: 4 cenas, receita secreta própria e desfecho próprio |
 
-### Receitas (8 normais + 6 secretas)
+### Receitas (12 normais + 8 secretas)
 
-Café da Casa · Café com Canela · Café do Plantão · Chá da Calma · Chá de Inverno · Chocolate Abraço · Chocolate Picante · Leite de Baunilha
-**Meia-Noite** · **Aurora** · **Chuva de Abril** · **Bilhete Sem Nome** · **Última Xícara** · **A Noite Inteira** (só na noite bônus)
+Café da Casa · Café com Canela · Café do Plantão · Chá da Calma · Chá de Inverno · Chocolate Abraço · Chocolate Picante · Leite de Baunilha · Rosa Negra · Quentinho de Madrugada · Vidro Fumê · Sereno
+**Meia-Noite** · **Aurora** · **Chuva de Abril** · **Bilhete Sem Nome** · **Última Xícara** · **A Noite Inteira** (só na noite bônus) · **Verso Noturno** · **Estrela da Madrugada**
 
 ### Finais
 
@@ -239,8 +250,11 @@ Café da Casa · Café com Canela · Café do Plantão · Chá da Calma · Chá 
 5. 🌫 **Amanhecer Cinza** — neutro
 6. ☕ **A Última Xícara** — melancólico
 7. ✉ **O Bilhete Sem Nome** — secreto (notas + receitas secretas + segredos)
-8. 🌌 **A Noite que Volta** — **exclusivo do Novo Jogo+**
-9. ★ **A Noite Inteira** — desfecho da noite bônus
+8. 🪟 **Vidro Fumê** — Cinthya
+9. ⭐ **Estrela da Madrugada** — Mochi
+10. 💡 **Oito Luzes** — os oito clientes
+11. 🌌 **A Noite que Volta** — **exclusivo do Novo Jogo+**
+12. ★ **A Noite Inteira** — desfecho da noite bônus
 
 ---
 
@@ -263,7 +277,7 @@ Requer `jsdom` e `canvas` fora do projeto (`npm i` em `/tmp` — os testes apont
 node test/endings.js            # dados + condições compiladas + 9 finais/desfechos
 node test/modules.js            # grafo de imports/exports, regras de jogo, serving da versão modular
 node test/dev-modules.js        # roda a versão multi-arquivo (ES modules) num DOM do jsdom
-node test/assets.js             # integridade dos 127 assets (PNG/WAV, âncoras, orçamento)
+node test/assets.js             # integridade dos assets (PNG/WAV, âncoras, orçamento)
 node test/playthrough.js care 3 # joga as 9 noites no build único (good/random/bad/care/collect/perfect)
 node test/session.js            # save/continue, modais, preparo, resumo
 node test/bonus.js              # noite bônus inteira

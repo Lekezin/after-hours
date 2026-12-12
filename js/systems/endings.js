@@ -18,6 +18,7 @@ export function finishGame(){
 /* ---------------- NOITE BÔNUS ---------------- */
 
 export function showEnding(ending,isBonusEnd){
+  AUD.setTrack('bonus');
   setHudVisible(false);
   $('dialogue').hidden=true;
   var ov=$('endingScreen'); ov.hidden=false;

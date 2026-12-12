@@ -135,6 +135,7 @@ function assetPayload() {
   for (const f of files) {
     const key = rel(f);
     if (key.endsWith('meta.json')) continue;      /* vai como __AH_META__ */
+    if (key.startsWith('assets/audio/music/')) continue; /* trilha da edição completa: fora do arquivo único leve */
     const buf = bytes(key);
     const mime = MIME[path.extname(f).toLowerCase()] || 'application/octet-stream';
     map[key] = `data:${mime};base64,${buf.toString('base64')}`;
