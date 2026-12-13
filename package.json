@@ -1,6 +1,6 @@
 {
   "name": "after-hours",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "private": true,
   "description": "After Hours — Café Meia-Noite: visual novel de cafeteria noturna (ES modules + JSON + assets, arte e áudio originais)",
   "scripts": {

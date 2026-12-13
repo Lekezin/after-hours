@@ -12,12 +12,16 @@ import { D } from '../data/loader.js';
 import { pickEvents, eventScenes, markEventDone } from './events.js';
 import { ART } from '../render/art.js';
 
-/* cenas da noite corrente: eventos de madrugada + roteiro da noite */
+/* cenas da noite corrente: roteiro da noite com eventos de madrugada
+   inseridos DEPOIS da primeira cena — nunca na abertura, para o jogador
+   conhecer o café e servir o primeiro cliente antes de qualquer evento */
 export function nightSceneList(){
   var N=currentNight();
   if(!N) return [];
   var evs=eventScenes((store.S && store.S.nightEvents)||[]);
-  return evs.concat(N.scenes||[]);
+  var scenes=N.scenes||[];
+  if(!evs.length || !scenes.length) return scenes.concat(evs);
+  return scenes.slice(0,1).concat(evs, scenes.slice(1));
 }
 
 export function nightProgressLabel(){
