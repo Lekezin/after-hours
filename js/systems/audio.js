@@ -9,7 +9,7 @@ import { $ } from '../core/utils.js';
 import { assetUrl } from '../render/art.js';
 var AC=null, master=null, musicBus=null, rainBus=null, sfxBus=null;
 var started=false, musicTimer=null, rainSrc=null, rainGain=null, crackleGain=null;
-var state={ music:false, sfx:true, volume:0.7, mood:'calm', rain:0.35, blackout:false, track:'menu', trackLock:false };
+var state={ music:false, sfx:true, volume:0.7, musicVolume:0.7, sfxVolume:0.7, mood:'calm', rain:0.35, blackout:false, track:'menu', trackLock:false };
 /* trilha da edição completa (assets/audio/music/*.wav, gerada por tools/gen-soundtrack.js).
    Na edição leve (arquivo único, __AH_ASSETS__ presente) as faixas não são embutidas:
    vale a música procedural de sempre. */
@@ -49,7 +49,7 @@ function playTrack(name){
   try{ p=el.play(); }catch(e){ p=null; }
   var ok=function(){
     stopProcedural();
-    fadeTo(el,state.volume*0.85);
+    fadeTo(el,state.musicVolume*0.85);
     if(old && old!==el) fadeTo(old,0,function(){ try{old.pause();}catch(e){} });
   };
   var fail=function(){
@@ -306,7 +306,8 @@ export const AUD = {
   state: state,
   init:function(){ ensure(); },
   unlock:function(){ if(!ensure()) return; if(AC.state==='suspended') AC.resume(); },
-  setVolume:function(v){ state.volume=v; if(master) master.gain.value=v; if(trackEl) trackEl.volume=v*0.85; },
+  setVolume:function(v){ AUD.setVolumes(v,v); },
+  setVolumes:function(mv,sv){ state.musicVolume=mv; state.sfxVolume=sv; state.volume=Math.max(mv,sv); if(master) master.gain.value=1; if(musicBus) musicBus.gain.value=0.55*mv/0.7; if(rainBus) rainBus.gain.value=rainBus.gain.value; if(sfxBus) sfxBus.gain.value=0.9*sv/0.7; if(trackEl) trackEl.volume=mv*0.85; },
   setRain:function(v){ state.rain=v; setRain(v,true); },
   setDawn:function(on){
     if(!AC) return;
@@ -424,7 +425,7 @@ export function themeForCast(cast){
 export function applyAudioSettings(){
   var S = store.S;
   if(!S) return;
-  AUD.setVolume(S.settings.volume);
+  AUD.setVolumes(S.settings.musicVolume!==undefined?S.settings.musicVolume:S.settings.volume, S.settings.sfxVolume!==undefined?S.settings.sfxVolume:S.settings.volume);
   AUD.toggleSfx(S.settings.sfx);
   if(S.settings.music){ AUD.unlock(); AUD.toggleMusic(true); }
   updateMusicBtn();

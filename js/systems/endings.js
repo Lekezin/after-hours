@@ -6,10 +6,11 @@ import { AUD } from './audio.js';
 import { setHudVisible } from '../ui/hud.js';
 import { D } from '../data/loader.js';
 import { ART } from '../render/art.js';
+import { recordEnding, ensureV3 } from './management.js';
 
 export function finishGame(){
   var ending=D.evaluateEnding(store.S);
-  store.S.ending=ending.id; store.S.finished=true;
+  store.S.ending=ending.id; store.S.finished=true; ensureV3(store.S); recordEnding(store.S,ending.id);
   store.S.bonusUnlocked=true;
   saveNow(true);
   showEnding(ending);
@@ -17,7 +18,7 @@ export function finishGame(){
 
 /* ---------------- NOITE BÔNUS ---------------- */
 
-export function showEnding(ending,isBonusEnd){
+export function showEnding(ending,isBonusEnd){ ensureV3(store.S); if(ending&&ending.id)recordEnding(store.S,ending.id);
   AUD.setTrack('bonus');
   setHudVisible(false);
   $('dialogue').hidden=true;

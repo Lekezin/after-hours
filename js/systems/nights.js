@@ -11,6 +11,7 @@ import { openModal } from '../ui/panels.js';
 import { D } from '../data/loader.js';
 import { pickEvents, eventScenes, markEventDone } from './events.js';
 import { ART } from '../render/art.js';
+import { ensureV3, crossTalkScene, makeFreeNight, chargeNight, resetNightLedger, money, checkAchievements } from './management.js';
 
 /* cenas da noite corrente: roteiro da noite com eventos de madrugada
    inseridos DEPOIS da primeira cena — nunca na abertura, para o jogador
@@ -18,10 +19,12 @@ import { ART } from '../render/art.js';
 export function nightSceneList(){
   var N=currentNight();
   if(!N) return [];
+  if(store.S && store.S.mode==='free') return N.scenes||[];
   var evs=eventScenes((store.S && store.S.nightEvents)||[]);
   var scenes=N.scenes||[];
-  if(!evs.length || !scenes.length) return scenes.concat(evs);
-  return scenes.slice(0,1).concat(evs, scenes.slice(1));
+  var cross=(store.S && crossTalkScene(store.S)) ? [crossTalkScene(store.S)] : [];
+  if(!scenes.length) return scenes.concat(evs,cross);
+  return scenes.slice(0,1).concat(evs, cross, scenes.slice(1));
 }
 
 export function nightProgressLabel(){
@@ -37,6 +40,7 @@ export function nightProgressLabel(){
 export function isBonus(){ return !!(store.S && store.S.mode==='bonus'); }
 export function currentNight(){
   if(!store.S) return null;
+  if(store.S.mode==='free'){ if(!store.freeNightObj) store.freeNightObj=makeFreeNight(store.S); return store.freeNightObj; }
   if(store.S.mode==='bonus') return D.BONUS;
   var list=D.NIGHTS;
   return list[store.S.night-1]||null;
@@ -64,6 +68,7 @@ export function beginNight(n){
   store.S.cast=[]; store.S.speaker=null;
   if(store.S.restockedNight!==n){ store.S.inv=D.restock(store.S.inv||D.makeInventory(store.S.diff), n, store.S.diff); store.S.restockedNight=n; }
   store.S.startRel=JSON.parse(JSON.stringify(store.S.rel||{}));
+  ensureV3(store.S); resetNightLedger(store.S); store.S.crossTalkNight=(n>=3 && store.S.cafe.reputation>=55)?n:0;
   store.S.nightEvents = pickEvents(store.S, n);
   if(N.note) unlockNote(N.note,true);
   AUD.setMood(store.S.mood); AUD.setBlackout(store.S.blackout); AUD.setDawn(!!store.S.dawn);
@@ -76,7 +81,7 @@ export function showNightCard(N,hint){
   var card=$('nightCard');
   if(!card){ startNightIntro(); return; }
   var bonus = (store.S && store.S.mode==='bonus');
-  $('nightNum').textContent = bonus? 'NOITE BÔNUS' : ('NOITE '+N.n);
+  $('nightNum').textContent = bonus? 'NOITE BÔNUS' : ((store.S&&store.S.mode==='free')?'MODO LIVRE':('NOITE '+N.n));
   $('nightTitle').textContent=N.title;
   $('nightSub').textContent=N.subtitle||'';
   $('nightCardHint').textContent = hint || (bonus? 'um mês depois · clique para entrar' : ('Noite '+N.n+' de '+D.NIGHTS.length));
@@ -177,6 +182,8 @@ export function startOutro(){
 
 export function endNight(){
   var N=currentNight();
+  ensureV3(store.S); chargeNight(store.S);
+  if(store.S.mode==='free'){ store.S.free.nightsDone++; checkAchievements(store.S); }
   if(store.S.mode==='bonus'){ finishBonus(); return; }
   store.S.phase='done';
   saveNow(true);
@@ -187,8 +194,8 @@ export function endNight(){
 }
 export function showNightSummary(){
   var ov=$('nightSummary');
-  var isLast = store.S.night>=D.NIGHTS.length;
-  $('sumTitle').textContent = isLast? 'Amanheceu' : 'Fim da noite '+store.S.night;
+  var isFree = store.S.mode==='free'; var isLast = !isFree && store.S.night>=D.NIGHTS.length;
+  $('sumTitle').textContent = isFree? ('Fim da noite livre '+store.S.free.night) : (isLast? 'Amanheceu' : 'Fim da noite '+store.S.night);
   $('sumSub').textContent = store.nightSnapshot?store.nightSnapshot.title:'';
   var rows='';
   var snap=store.nightSnapshot?store.nightSnapshot.rel:{};
@@ -200,18 +207,42 @@ export function showNightSummary(){
       '<span class="sum-val">'+v+(delta>0?' <em>+'+delta+'</em>':'')+'</span></div>';
   });
   $('sumStats').innerHTML=rows+
-    '<div class="sum-foot">☕ '+store.S.drinks+' bebidas servidas · 📖 '+Object.keys(store.S.recipes).length+'/'+D.RECIPES.length+' receitas · 🔑 '+D.secretTotal(store.S)+'/'+Object.keys(D.SECRET_FLAGS).length+' segredos · 🗒 '+D.allNotes(store.S)+'/'+D.NOTES.length+' notas</div>';
-  $('sumBtn').textContent = isLast? 'Ver o amanhecer ▸' : 'Próxima noite ▸';
+    '<div class="sum-foot">💰 caixa '+money(store.S.cafe.money)+' · ganhou '+money(store.S.cafe.nightEarnings)+' (gorjetas '+money(store.S.cafe.nightTips)+') · custos da noite '+money(store.S.cafe.nightCosts)+' · reputação '+Math.round(store.S.cafe.reputation)+'/100 · barista nível '+store.S.barista.level+(store.S.barista.skillPoints?' ('+store.S.barista.skillPoints+' ponto(s) de habilidade no menu Gestão)':'')+'<br>☕ '+store.S.drinks+' bebidas servidas · 📖 '+Object.keys(store.S.recipes).length+'/'+D.RECIPES.length+' receitas · 🔑 '+D.secretTotal(store.S)+'/'+Object.keys(D.SECRET_FLAGS).length+' segredos · 🗒 '+D.allNotes(store.S)+'/'+D.NOTES.length+' notas</div>';
+  $('sumBtn').textContent = isFree? 'Próxima noite livre ▸' : (isLast? 'Ver o amanhecer ▸' : 'Próxima noite ▸');
   $('sumBtn').onclick=function(){
     ov.hidden=true;
     AUD.sfx('click');
-    if(isLast){ finishGame(); }
+    if(isFree){ startFreeNight(true); }
+    else if(isLast){ finishGame(); }
     else{ beginNight(store.S.night+1); }
   };
   ov.hidden=false;
   AUD.sfx('success');
 }
 
+export function startFreeNight(next){
+  var sv=store.S||loadSave();
+  if(!sv || !(sv.bonusUnlocked||sv.finished)){ toast('Termine a história uma vez para liberar o modo livre'); return; }
+  store.S=sv; ensureV3(store.S);
+  AUD.unlock(); setHudVisible(true);
+  $('titleScreen').hidden=true; $('endingScreen').hidden=true; $('nightSummary').hidden=true;
+  $('dialogue').hidden=false;
+  store.S.mode='free'; store.S.finished=false;
+  store.S.free.night=(store.S.free.night||0)+1;
+  store.freeNightObj=makeFreeNight(store.S);
+  var N=store.freeNightObj;
+  store.S.night=10+store.S.free.night; store.S.phase='intro'; store.S.scene=0; store.S.step=0; store.S.line=0; store.S.ctx='intro';
+  store.S.choiceStep=null; store.S.choiceOpt=null; store.S.prepRating=null;
+  store.S.weather=N.weather; store.S.mood=N.mood; store.S.party=false; store.S.blackout=false; store.S.dawn=false;
+  store.S.decor={flores:true,poster:true}; store.S.time='23:00'; store.S.cast=[]; store.S.speaker=null;
+  store.S.nightEvents=[];
+  resetNightLedger(store.S);
+  store.S.inv=D.restock(store.S.inv||D.makeInventory(store.S.diff), 9, store.S.diff);
+  store.S.startRel=JSON.parse(JSON.stringify(store.S.rel||{}));
+  AUD.setMood(store.S.mood); AUD.setTrack('cafe');
+  updateHUD(); saveNow(true);
+  showNightCard(N,'modo livre · clique para abrir');
+}
 export function startBonus(){
   var sv=store.S||loadSave();
   if(!sv){ toast('Termine a história primeiro para liberar a noite bônus'); return; }
@@ -260,7 +291,7 @@ export function startNewGamePlus(){
   setHudVisible(true);
   store.S=freshState();
   store.S.recipes=keepRecipes; store.S.notes=keepNotes; store.S.secrets=keepSecrets; store.S.secretRecipes=keepSecretRecipes;
-  store.S.settings=keepSettings; store.S.cycle=cycle; store.S.ngplus=true; store.S.bonusUnlocked=hadBonus; store.S.tutorial=true;
+  store.S.settings=keepSettings; store.S.cycle=cycle; store.S.gallery=JSON.parse(JSON.stringify(from.gallery||{endings:{}})); store.S.achievements=JSON.parse(JSON.stringify(from.achievements||{})); store.S.barista=JSON.parse(JSON.stringify(from.barista||{xp:0,level:1,skillPoints:0,skills:{}})); if(from.cafe)store.S.cafe.upgrades=JSON.parse(JSON.stringify(from.cafe.upgrades||{})); store.S.ngplus=true; store.S.bonusUnlocked=hadBonus; store.S.tutorial=true;
   store.S.diff=(from.diff==='hard')?'hard':'normal';
   AUD.unlock(); applyAudioSettings();
   saveNow(true);

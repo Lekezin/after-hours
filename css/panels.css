@@ -40,3 +40,12 @@
 .tut h3{color:#ffb347;margin-bottom:8px;font-size:14px}
 .tut p{font-size:11.5px;line-height:1.7;margin-bottom:7px;color:#e8dcc8}
 .tut b{color:#ffb347}
+
+/* v3: gestão e loja */
+.mgmt-top{font-size:12.5px;color:#ffe9c4;background:rgba(255,179,71,.09);border:2px solid #6b4a7a;border-radius:9px;padding:9px 11px;margin-bottom:8px;line-height:1.7}
+.shop-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#2b1a2e;border:2px solid #4a3355;border-radius:9px;padding:8px 10px;margin:6px 0;font-size:12px;color:#e8dcc8}
+.shop-row small{color:#b8a898;line-height:1.45}
+.shop-row .btn{min-height:44px;white-space:nowrap}
+.stock-item.buy{cursor:pointer;text-align:left;min-height:44px}
+.stock-item.buy:hover{border-color:#ffb347}
+.btn[disabled]{opacity:.45;cursor:not-allowed}

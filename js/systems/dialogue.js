@@ -5,7 +5,7 @@ import { saveNow } from './save.js';
 import { AUD } from './audio.js';
 import { aff } from './characters.js';
 import { toast, updateHUD } from '../ui/hud.js';
-import { currentNight, enterScene, runStep, endNight } from './nights.js';
+import { currentNight, enterScene, runStep, endNight, nightSceneList } from './nights.js';
 import { D } from '../data/loader.js';
 import { ART } from '../render/art.js';
 
@@ -20,7 +20,7 @@ export function currentLinesArray(){
   if(store.S.ctx==='intro') return N.intro||[];
   if(store.S.ctx==='outro') return N.outro||[];
   if(store.S.ctx==='step'||store.S.ctx==='prepResult'){
-    var sc=N.scenes[store.S.scene];
+    var sc=nightSceneList()[store.S.scene];
     var st=sc&&sc.flow?sc.flow[store.S.step]:null;
     if(!st) return [];
     if(store.S.ctx==='step') return st.lines||[];
@@ -29,7 +29,7 @@ export function currentLinesArray(){
   }
   if(store.S.ctx==='say'){
     var N2=currentNight();
-    var sc2=N2.scenes[store.S.scene];
+    var sc2=nightSceneList()[store.S.scene];
     var st2=sc2&&sc2.flow?sc2.flow[store.S.choiceStep]:null;
     if(!st2||!st2.options) return [];
     var opt=st2.options[store.S.choiceOpt];

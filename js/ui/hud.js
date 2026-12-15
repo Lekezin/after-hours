@@ -4,6 +4,7 @@ import { store } from '../core/state.js';
 import { saveNow } from '../systems/save.js';
 import { AUD } from '../systems/audio.js';
 import { isBonus, nightProgressLabel } from '../systems/nights.js';
+import { ensureV3, money } from '../systems/management.js';
 import { D } from '../data/loader.js';
 import { ART } from '../render/art.js';
 
@@ -35,6 +36,7 @@ export function updateHUD(){
   var nightEl=$('pillNight'), timeEl=$('pillTime'), wEl=$('pillWeather');
   if(nightEl){
     if(isBonus()) nightEl.innerHTML='<b>Noite bônus</b> ★';
+    else if(store.S.mode==='free') nightEl.innerHTML='<b>Modo livre</b> noite '+store.S.free.night;
     else nightEl.innerHTML='<b>Noite '+Math.min(store.S.night,D.NIGHTS.length)+'</b>/'+D.NIGHTS.length+(store.S.ngplus?' <span class="ngtag">NG+</span>':'');
   }
   if(timeEl) timeEl.textContent=store.S.time;
@@ -43,6 +45,10 @@ export function updateHUD(){
     wEl.textContent = w==='tempestade'?'⛈ tempestade':(w==='forte'?'🌧 chuva forte':(w==='fina'?'🌦 chuva fina':'☁ nublado'));
   }
   var dEl=$('pillDrinks'); if(dEl) dEl.textContent='☕ '+store.S.drinks;
+  ensureV3(store.S);
+  var mEl=$('pillMoney'); if(mEl) mEl.textContent='💰 '+money(store.S.cafe.money);
+  var rEl=$('pillRep'); if(rEl) rEl.textContent='⭐ '+Math.round(store.S.cafe.reputation);
+  var lEl=$('pillLevel'); if(lEl) lEl.textContent='☕ nv '+store.S.barista.level+(store.S.barista.skillPoints?' (+'+store.S.barista.skillPoints+')':'');
   var gEl=$('pillCycle');
   if(gEl){ if(store.S.ngplus){ gEl.hidden=false; gEl.textContent='♻ ciclo '+(store.S.cycle||1); } else { gEl.hidden=true; } }
   var pEl=$('pillProgress'); if(pEl) pEl.textContent = nightProgressLabel();

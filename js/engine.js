@@ -5,12 +5,14 @@ import { SAVE_KEY, storeSet, storeGet, storeDel, saveNow, loadSave, refreshStora
 import { applyAudioSettings } from './systems/audio.js';
 import { toast, updateMusicBtn, toggleMusic } from './ui/hud.js';
 import { aff } from './systems/characters.js';
-import { startBonus, startNewGamePlus, nightSceneList } from './systems/nights.js';
+import { startBonus, startNewGamePlus, nightSceneList, startFreeNight } from './systems/nights.js';
 import { showLine, finishTyping, onLinesDone } from './systems/dialogue.js';
 import { matchRecipe, ratingFor } from './systems/drinks.js';
-import { openModal, closeModal, clientsHTML, recipesHTML, notesHTML, stockHTML, settingsHTML, bindSettings, tutorialHTML } from './ui/panels.js';
+import { openModal, closeModal, clientsHTML, recipesHTML, notesHTML, stockHTML, settingsHTML, bindSettings, tutorialHTML, managementHTML, bindManagement, galleryHTML, slotsHTML, bindSlots, interactiveTutorialHTML, bindTutorial } from './ui/panels.js';
+import { ensureV3, buyUpgrade, buyItem, learnSkill, checkAchievements, ACHIEVEMENTS, UPGRADES, SKILLS } from './systems/management.js';
+import { saveSlot, loadSlot, slotInfo } from './systems/save.js';
 import { goTitle, startNewGame, continueGame } from './ui/screens.js';
-import { setupCanvas, renderLoop, startWeatherLoop } from './render/stage.js';
+import { setupCanvas, renderLoop, startWeatherLoop, setupParallax } from './render/stage.js';
 import { D } from './data/loader.js';
 import { ART } from './render/art.js';
 
@@ -25,7 +27,7 @@ export function bindUI(){
   document.addEventListener('keydown',function(e){
     if(e.code==='Space'||e.code==='Enter'||e.code==='NumpadEnter'){
       if(!$('modal').hidden) return;
-      if(!$('prepOverlay').hidden) return;
+      if(!$('prepOverlay').hidden){ e.preventDefault(); var pb=document.querySelector('#prepActions .btn.big-touch:not([disabled])')||document.querySelector('#prepActions .btn:not([disabled])'); if(pb)pb.click(); return; }
       if(!$('titleScreen').hidden || !$('endingScreen').hidden) return;
       e.preventDefault(); advance();
     }
@@ -38,7 +40,7 @@ export function bindUI(){
   hook('btnDiff',cycleDifficulty);
   syncDiffButton();
   hook('btnContinue',continueGame);
-  hook('btnHow',function(){ openModal('Como jogar',tutorialHTML()); });
+  hook('btnHow',function(){ openModal('Como jogar',interactiveTutorialHTML(0)); bindTutorial(0); });
   hook('btnTitleMusic',toggleMusic);
   hook('btnTitleBook',function(){
     var sv=loadSave();
@@ -60,6 +62,14 @@ export function bindUI(){
   hook('btnNGPlus',startNewGamePlus);
   hook('btnBonusNight',startBonus);
   hook('btnBonusTitle',startBonus);
+  hook('btnFreeTitle',function(){ startFreeNight(); });
+  hook('btnFreeNight',function(){ startFreeNight(); });
+  hook('btnMgmt',function(){ openModal('Gestão do café',managementHTML()); bindManagement(); });
+  hook('btnGallery',function(){ openModal('Galeria e conquistas',galleryHTML()); });
+  hook('btnEndGallery',function(){ openModal('Galeria e conquistas',galleryHTML()); });
+  hook('btnTitleGallery',function(){ var sv=loadSave(); if(sv)store.S=sv; ensureV3(store.S); openModal('Galeria e conquistas',galleryHTML()); });
+  hook('btnTitleSlots',function(){ openModal('Slots de save',slotsHTML()); bindSlots(loadFromSlot); });
+  hook('btnTitleSettings',function(){ var sv=loadSave(); if(sv)store.S=sv; ensureV3(store.S); openModal('Ajustes',settingsHTML()); bindSettings(); });
   hook('btnToTitle',goTitle);
   hook('btnEndBook',function(){ openModal('Caderno de receitas',recipesHTML()); });
   hook('btnEndClients',function(){ openModal('Caderno de clientes',clientsHTML()); });
@@ -94,23 +104,35 @@ export function openMenu(){
     '<button class="btn ghost" id="mnRecipes">📖 Caderno de receitas</button>'+
     '<button class="btn ghost" id="mnNotes">📝 Notas do Sr. Aldo</button>'+
     '<button class="btn ghost" id="mnStock">🧺 Estoque da despensa</button>'+
+    '<button class="btn ghost" id="mnMgmt">💰 Gestão do café (loja, upgrades, habilidades)</button>'+
+    '<button class="btn ghost" id="mnGallery">🏆 Galeria e conquistas</button>'+
+    '<button class="btn ghost" id="mnSlots">💾 Slots de save</button>'+
     '<button class="btn ghost" id="mnSettings">⚙ Ajustes</button>'+
     '<button class="btn ghost" id="mnTitle">☰ Tela inicial</button>'+
     '</div>'+
     '<p class="modal-note">'+(sv?('Save: noite '+sv.night+'/'+D.NIGHTS.length+' · '+(sv.drinks||0)+' bebidas servidas'):'Nenhum save ainda')+'</p>';
   openModal('Menu',html);
   $('mnResume').onclick=closeModal;
-  $('mnTut').onclick=function(){ openModal('Como jogar',tutorialHTML()); };
+  $('mnTut').onclick=function(){ openModal('Como jogar',interactiveTutorialHTML(0)); bindTutorial(0); };
   $('mnBook').onclick=function(){ openModal('Caderno de clientes',clientsHTML()); };
   $('mnRecipes').onclick=function(){ openModal('Caderno de receitas',recipesHTML()); };
   $('mnNotes').onclick=function(){ openModal('Notas do Sr. Aldo',notesHTML()); };
   if($('mnStock')) $('mnStock').onclick=function(){ openModal('Estoque',stockHTML()); };
+  if($('mnMgmt')) $('mnMgmt').onclick=function(){ openModal('Gestão do café',managementHTML()); bindManagement(); };
+  if($('mnGallery')) $('mnGallery').onclick=function(){ openModal('Galeria e conquistas',galleryHTML()); };
+  if($('mnSlots')) $('mnSlots').onclick=function(){ openModal('Slots de save',slotsHTML()); bindSlots(loadFromSlot); };
   $('mnSettings').onclick=function(){ openModal('Ajustes',settingsHTML()); bindSettings(); };
   $('mnTitle').onclick=function(){ closeModal(); goTitle(); };
 }
 
+export function loadFromSlot(d){
+  store.S=d; ensureV3(store.S); store.freeNightObj=null;
+  closeModal(); saveNow(true);
+  continueGame();
+}
 export function boot(){
   setupCanvas();
+  setupParallax();
   startWeatherLoop();
   bindUI();
   store.S=freshState();               /* estado "de fachada" para o título */
@@ -138,6 +160,9 @@ export const gameApi = {
     inventory:function(){ return store.S?store.S.inv:null; }, rel:function(){ return store.S?store.S.rel:null; },
     recipes:function(){ return D.RECIPES; }, flags:function(){ return store.S?store.S.flags:null; },
     secrets:function(){ return store.S?store.S.secrets:null; }, choices:function(){ return store.lastChoiceOpts; },
-    nightScenes:function(){ return nightSceneList(); }
+    nightScenes:function(){ return nightSceneList(); },
+    art:ART, management:{ ensureV3:ensureV3, buyUpgrade:buyUpgrade, buyItem:buyItem, learnSkill:learnSkill, checkAchievements:checkAchievements, ACHIEVEMENTS:ACHIEVEMENTS, UPGRADES:UPGRADES, SKILLS:SKILLS },
+    slots:{ saveSlot:saveSlot, loadSlot:loadSlot, slotInfo:slotInfo },
+    startFreeNight:startFreeNight
   }
 };

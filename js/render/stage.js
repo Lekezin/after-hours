@@ -18,7 +18,10 @@ export function sceneOpts(){
     title:!!(store.S && store.S.phase==='title'),
     weather:(store.S?store.S.weather:'fina'), blackout:!!(store.S&&store.S.blackout), party:!!(store.S&&store.S.party),
     bg:(store.S&&store.S.bg)||null,
-    dawn:(store.S&&store.S.dawn)?1:0, decor:(store.S&&store.S.decor)||{}, time:(store.S&&store.S.time)||'23:00', chars:chars
+    dawn:(store.S&&store.S.dawn)?1:0, decor:(store.S&&store.S.decor)||{}, time:(store.S&&store.S.time)||'23:00', chars:chars,
+    speaker:store.S?store.S.speaker:null, typing:!!store.typing,
+    reduceMotion:!!(store.S&&store.S.settings&&store.S.settings.reduceMotion),
+    parallaxX:store.parallaxX||0
   };
 }
 export function renderLoop(ts){
@@ -38,5 +41,12 @@ export function maybeThunder(){
   }
 }
 export function startWeatherLoop(){ setInterval(maybeThunder, 1200); }
+export function setupParallax(){
+  if(typeof window==='undefined'||!window.addEventListener) return;
+  window.addEventListener('pointermove',function(e){
+    store.parallaxX=clampNum((e.clientX/Math.max(1,window.innerWidth)-0.5)*2);
+  },{passive:true});
+}
+function clampNum(v){ return Math.max(-1,Math.min(1,v)); }
 
 /* ---------------- HUD ---------------- */

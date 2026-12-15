@@ -61,10 +61,10 @@ function pickSecret(I,G){
         }
         for(const el of ings){ if(!el.classList.contains('on')) el.click(); }
         await wait(20);
-        const next=[...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Aquecer'));
+        const next=[...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Infusão'));
         next.click(); await wait(30); continue;
       }
-      if(p.stage===2){
+      if(p.stage===2||p.stage===3){
         if(wantSecret){ console.log('   🧪 tentando receita secreta:', wantSecret.name); }
         // espera o cursor entrar na zona
         let tries=0;
@@ -78,10 +78,17 @@ function pickSecret(I,G){
         }
         const stop=[...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Parar'));
         if(stop){ stop.click(); await wait(40); }
+        const nxt=[...d.querySelectorAll('#prepActions .btn')].find(b=>/Temperatura|Latte/.test(b.textContent));
+        if(!nxt){ console.log('❌ botão de próximo passo não apareceu'); break; }
+        nxt.click(); await wait(40);
+        continue;
+      }
+      if(p.stage===4){
+        if(strat!=='bad'){ for(const idx of p.artPattern.seq){ const el=d.querySelector('[data-art="'+idx+'"]'); if(el) el.click(); await wait(10); } }
+        else { const skip=[...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Pular')); if(skip)skip.click(); await wait(20); }
         const serve=[...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Servir'));
         if(!serve){ console.log('❌ botão Servir não apareceu'); break; }
         serve.click(); preps++; await wait(60);
-        prepRatings.push(G.state().stats.perfect>0?'x':'');
         continue;
       }
       await wait(20); continue;

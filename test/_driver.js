@@ -39,20 +39,29 @@ function makeDriver(w,d,G){
         if(el && !el.classList.contains('on') && !el.classList.contains('out')) el.click();
       }
       await wait(15);
-      const nx=[...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Aquecer'));
+      const nx=[...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Infusão'));
       nx.click(); await wait(20); return;
     }
-    let tries=0;
-    while(tries++<400){
-      const cur=$('#tempCursor'), zone=$('#tempZone'); if(!cur) break;
-      const pos=parseFloat(cur.style.left||'0'), zs=parseFloat(zone.style.left), zw=parseFloat(zone.style.width);
-      if(pos>=zs+zw*0.25 && pos<=zs+zw*0.75) break;
-      await wait(6);
+    if(p.stage===2||p.stage===3){
+      let tries=0;
+      while(tries++<400){
+        const cur=$('#tempCursor'), zone=$('#tempZone'); if(!cur) break;
+        const pos=parseFloat(cur.style.left||'0'), zs=parseFloat(zone.style.left), zw=parseFloat(zone.style.width);
+        if(pos>=zs+zw*0.25 && pos<=zs+zw*0.75) break;
+        await wait(6);
+      }
+      const stop=[...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Parar'));
+      if(stop){ stop.click(); await wait(25); }
+      const next=[...d.querySelectorAll('#prepActions .btn')].find(b=>/Temperatura|Latte/.test(b.textContent));
+      if(next){ next.click(); await wait(25); }
+      return;
     }
-    const stop=[...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Parar'));
-    if(stop){ stop.click(); await wait(25); }
-    const serve=[...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Servir'));
-    if(serve){ serve.click(); preps++; await wait(50); }
+    if(p.stage===4){
+      for(const idx of p.artPattern.seq){ const el=d.querySelector('[data-art="'+idx+'"]'); if(el) el.click(); await wait(10); }
+      const serve=[...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Servir'));
+      if(serve){ serve.click(); preps++; await wait(50); }
+      return;
+    }
   }
 
   async function step(){

@@ -102,12 +102,14 @@ export function settingsHTML(){
   return '<div class="settings">'+
     '<div class="set-row"><span>Música lo-fi</span><button class="btn small" id="setMusic">'+(s.music?'ON':'OFF')+'</button></div>'+
     '<div class="set-row"><span>Efeitos sonoros</span><button class="btn small" id="setSfx">'+(s.sfx?'ON':'OFF')+'</button></div>'+
-    '<div class="set-row"><span>Volume</span><input id="setVol" type="range" min="0" max="100" value="'+Math.round(s.volume*100)+'"></div>'+
+    '<div class="set-row"><span>Volume da música</span><input id="setVolMusic" type="range" min="0" max="100" value="'+Math.round((s.musicVolume!==undefined?s.musicVolume:s.volume)*100)+'"></div>'+
+    '<div class="set-row"><span>Volume dos efeitos</span><input id="setVolSfx" type="range" min="0" max="100" value="'+Math.round((s.sfxVolume!==undefined?s.sfxVolume:s.volume)*100)+'"></div>'+
     '<div class="set-row"><span>Velocidade do texto</span><span class="speed-group">'+
       '<button class="btn small'+sel(0)+'" data-speed="0">lento</button>'+
       '<button class="btn small'+sel(1)+'" data-speed="1">normal</button>'+
       '<button class="btn small'+sel(2)+'" data-speed="2">rápido</button>'+
       '<button class="btn small'+sel(3)+'" data-speed="3">instantâneo</button></span></div>'+
+    '<div class="set-row"><span>Reduzir animações</span><button class="btn small" id="setMotion">'+(s.reduceMotion?'ON':'OFF')+'</button></div>'+
     '<div class="set-row"><span>Progresso</span><button class="btn small danger" id="setReset">apagar save</button></div>'+
     '<p class="modal-note">'+(store.storageOK?'Salvamento ativo no navegador (localStorage).':'⚠ Este preview bloqueia armazenamento: o progresso vale só nesta sessão. Abra o arquivo no navegador para salvar de verdade.')+'</p>'+
     '</div>';
@@ -116,10 +118,12 @@ export function bindSettings(){
   var s=store.S.settings;
   var m=$('setMusic'); if(m) m.onclick=function(){ toggleMusic(); openModal('Ajustes',settingsHTML()); bindSettings(); };
   var f=$('setSfx'); if(f) f.onclick=function(){ s.sfx=!s.sfx; AUD.toggleSfx(s.sfx); openModal('Ajustes',settingsHTML()); bindSettings(); };
-  var v=$('setVol'); if(v) v.oninput=function(){ s.volume=this.value/100; AUD.setVolume(s.volume); };
+  var vm=$('setVolMusic'); if(vm) vm.oninput=function(){ s.musicVolume=this.value/100; s.volume=Math.max(s.musicVolume,s.sfxVolume||0); AUD.setVolumes(s.musicVolume,s.sfxVolume); saveNow(true); };
+  var vs=$('setVolSfx'); if(vs) vs.oninput=function(){ s.sfxVolume=this.value/100; s.volume=Math.max(s.sfxVolume,s.musicVolume||0); AUD.setVolumes(s.musicVolume,s.sfxVolume); saveNow(true); };
   Array.prototype.forEach.call(document.querySelectorAll('[data-speed]'),function(b){
     b.onclick=function(){ s.speed=parseInt(this.getAttribute('data-speed'),10); saveNow(true); openModal('Ajustes',settingsHTML()); bindSettings(); };
   });
+  var mo=$('setMotion'); if(mo) mo.onclick=function(){ s.reduceMotion=!s.reduceMotion; saveNow(true); openModal('Ajustes',settingsHTML()); bindSettings(); };
   var r=$('setReset'); if(r) r.onclick=function(){
     if(confirm('Apagar o progresso e começar do zero?')){ storeDel(SAVE_KEY); store.S=null; closeModal(); goTitle(); }
   };
@@ -138,3 +142,107 @@ export function tutorialHTML(){
 /* =========================================================
    MENU / TÍTULO
    ========================================================= */
+
+/* ===== v3: gestão, habilidades, galeria, slots ===== */
+import { ensureV3, UPGRADES, SKILLS, ACHIEVEMENTS, money, itemPrice, buyItem, upgradeCost, buyUpgrade, learnSkill, xpForLevel, checkAchievements } from '../systems/management.js';
+import { saveSlot, loadSlot, slotInfo, deleteSlot } from '../systems/save.js';
+import { updateHUD, toast } from './hud.js';
+
+export function managementHTML(){
+  ensureV3(store.S);
+  var S=store.S, c=S.cafe;
+  var h='<div class="mgmt"><div class="mgmt-top">💰 Caixa <b>'+money(c.money)+'</b> · ⭐ Reputação <b>'+Math.round(c.reputation)+'/100</b> · ☕ Barista nível <b>'+S.barista.level+'</b> ('+S.barista.xp+'/'+xpForLevel(S.barista.level)+' XP)'+(S.barista.skillPoints?' · <b>'+S.barista.skillPoints+' ponto(s) de habilidade</b>':'')+'</div>';
+  h+='<h3 class="st-title">Upgrades do café</h3>';
+  Object.keys(UPGRADES).forEach(function(id){
+    var u=UPGRADES[id], lvl=c.upgrades[id]||0, cost=upgradeCost(S,id);
+    h+='<div class="shop-row"><span>'+u.icon+' <b>'+esc(u.name)+'</b> nível '+lvl+'/3<br><small>'+esc(lvl<3?u.desc[lvl]:'máximo alcançado')+'</small></span>'+
+      (cost===null?'<span class="rp-known">MAX</span>':'<button class="btn small" data-upgrade="'+id+'" '+(c.money<cost?'disabled':'')+'>Comprar '+money(cost)+'</button>')+'</div>';
+  });
+  h+='<h3 class="st-title">Loja da despensa (comprar +1)</h3><div class="stock-grid">';
+  Object.keys(D.BASES).forEach(function(k){
+    h+='<button class="stock-item buy" data-buy="b_'+k+'">'+icon(D.BASES[k].icon,16)+'<span>'+esc(D.BASES[k].name)+' ('+(S.inv['b_'+k]||0)+')</span><b>'+money(itemPrice(S,true))+'</b></button>';
+  });
+  Object.keys(D.ING).forEach(function(k){
+    h+='<button class="stock-item buy" data-buy="i_'+k+'">'+icon(D.ING[k].icon,16)+'<span>'+esc(D.ING[k].name)+' ('+(S.inv['i_'+k]||0)+')</span><b>'+money(itemPrice(S,false))+'</b></button>';
+  });
+  h+='</div><h3 class="st-title">Habilidades do barista</h3>';
+  Object.keys(SKILLS).forEach(function(id){
+    var sk=SKILLS[id], owned=S.barista.skills[id];
+    h+='<div class="shop-row"><span>'+sk.icon+' <b>'+esc(sk.name)+'</b><br><small>'+esc(sk.desc)+'</small></span>'+
+      (owned?'<span class="rp-known">aprendida</span>':'<button class="btn small" data-skill="'+id+'" '+(S.barista.skillPoints<=0?'disabled':'')+'>Aprender (1 ponto)</button>')+'</div>';
+  });
+  h+='<p class="modal-note">Pedidos pagam preço + gorjeta (qualidade, humor e reputação contam). Cada noite tem custo de funcionamento, descontado no resumo. Upgrades e habilidades têm efeito real no preparo, na fila e nos preços.</p></div>';
+  return h;
+}
+export function bindManagement(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-upgrade]'),function(b){
+    b.onclick=function(){ if(buyUpgrade(store.S,this.getAttribute('data-upgrade'))){ AUD.sfx('success'); toast('Upgrade comprado!'); } else toast('Sem caixa para esse upgrade'); saveNow(true); updateHUD(); openModal('Gestão do café',managementHTML()); bindManagement(); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'),function(b){
+    b.onclick=function(){ if(buyItem(store.S,this.getAttribute('data-buy'))){ AUD.sfx('click'); } else toast('Sem caixa ou estoque cheio'); saveNow(true); updateHUD(); openModal('Gestão do café',managementHTML()); bindManagement(); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-skill]'),function(b){
+    b.onclick=function(){ if(learnSkill(store.S,this.getAttribute('data-skill'))){ AUD.sfx('success'); toast('Habilidade aprendida!'); } saveNow(true); openModal('Gestão do café',managementHTML()); bindManagement(); };
+  });
+}
+export function galleryHTML(){
+  ensureV3(store.S); checkAchievements(store.S);
+  var S=store.S;
+  var h='<h3 class="st-title">Finais descobertos</h3><div class="recipes">';
+  (D.ENDINGS||[]).forEach(function(e){
+    var found=S.gallery.endings[e.id];
+    h+='<div class="recipe-card '+(found?'found':'locked')+'"><div class="rc-head"><b>'+(found?esc(e.title):'???')+'</b></div><div class="rc-desc">'+(found?esc(e.sub||''):'final ainda não descoberto')+'</div></div>';
+  });
+  h+='</div><h3 class="st-title">Receitas '+Object.keys(S.recipes).length+'/'+D.RECIPES.length+' · Segredos '+Object.keys(S.secrets).length+'/'+Object.keys(D.SECRET_FLAGS).length+'</h3>';
+  h+='<p class="modal-note">Receitas e segredos aparecem nos cadernos. Finais ficam registrados aqui entre partidas e no Novo Jogo+.</p>';
+  h+='<h3 class="st-title">Conquistas '+Object.keys(S.achievements).length+'/'+ACHIEVEMENTS.length+'</h3><div class="recipes">';
+  ACHIEVEMENTS.forEach(function(a){
+    var got=S.achievements[a.id];
+    h+='<div class="recipe-card '+(got?'found':'locked')+'"><div class="rc-head">'+(got?'🏆':'🔒')+' <b>'+esc(a.name)+'</b></div><div class="rc-desc">'+esc(a.desc)+'</div></div>';
+  });
+  return h+'</div>';
+}
+export function slotsHTML(){
+  var h='<div class="settings">';
+  [1,2,3].forEach(function(n){
+    var info=slotInfo(n);
+    h+='<div class="set-row"><span>Slot '+n+': '+(info?((info.mode==='free'?'modo livre':('noite '+info.night))+' · '+info.drinks+' bebidas · nível '+info.level+(info.money!==null?' · '+money(info.money):'')):'vazio')+'</span>'+
+      '<span class="speed-group"><button class="btn small" data-slot-save="'+n+'">Salvar</button>'+
+      '<button class="btn small" data-slot-load="'+n+'" '+(info?'':'disabled')+'>Carregar</button>'+
+      '<button class="btn small danger" data-slot-del="'+n+'" '+(info?'':'disabled')+'>Apagar</button></span></div>';
+  });
+  return h+'<p class="modal-note">O jogo também salva automaticamente. Slots guardam partidas separadas neste navegador.</p></div>';
+}
+export function bindSlots(onLoad){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-slot-save]'),function(b){
+    b.onclick=function(){ saveSlot(parseInt(this.getAttribute('data-slot-save'),10)); openModal('Slots de save',slotsHTML()); bindSlots(onLoad); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-slot-load]'),function(b){
+    b.onclick=function(){ var d=loadSlot(parseInt(this.getAttribute('data-slot-load'),10)); if(d&&onLoad)onLoad(d); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-slot-del]'),function(b){
+    b.onclick=function(){ deleteSlot(parseInt(this.getAttribute('data-slot-del'),10)); openModal('Slots de save',slotsHTML()); bindSlots(onLoad); };
+  });
+}
+export function interactiveTutorialHTML(step){
+  var steps=[
+    ['Bem-vindo ao Café Meia-Noite','Você é o barista de um café que só abre de madrugada. Converse, escolha e prepare bebidas: confiança, caixa e reputação mudam a história e o café.'],
+    ['1 · O pedido','Cada cliente chega com um humor (cansado, apressado, melancólico…). O humor muda a paciência e a gorjeta. A fila aparece no cartão do pedido em noites movimentadas.'],
+    ['2 · Preparo em 5 passos','Base → ingredientes NA ORDEM → tempo de infusão → temperatura → latte art. Cada passo vale pontos de qualidade (0–100): perfeita, boa ou ruim muda reação, afinidade, preço e gorjeta.'],
+    ['3 · Gestão','Pedidos pagam preço + gorjeta. No fim da noite há custo de funcionamento. No menu Gestão você compra ingredientes, upgrades (máquina, mesas, decoração) e gasta pontos de habilidade.'],
+    ['4 · Progressão','Servir dá XP de barista. Subir de nível dá pontos para habilidades como Mão firme e Memória de pedido. Galeria guarda finais, receitas, segredos e conquistas.'],
+    ['5 · Depois do final','Noite bônus, Novo Jogo+ e Modo Livre infinito: noites geradas com fila, pedidos e conversa entre clientes, gerenciando o café sem roteiro.'],
+  ];
+  step=Math.max(0,Math.min(steps.length-1,step||0));
+  var h='<div class="tut"><h3>'+esc(steps[step][0])+'</h3><p>'+esc(steps[step][1])+'</p>'+
+    '<p class="modal-note">Passo '+(step+1)+' de '+steps.length+' · espaço/enter avança o diálogo · esc fecha janelas · botões grandes funcionam no celular.</p>'+
+    '<div class="prep-actions">'+(step>0?'<button class="btn ghost" id="tutPrev">◂ Anterior</button>':'')+
+    (step<steps.length-1?'<button class="btn" id="tutNext">Próximo ▸</button>':'<button class="btn" id="tutDone">Entendi, abrir o café ▸</button>')+'</div></div>';
+  return h;
+}
+export function bindTutorial(step){
+  var prev=$('tutPrev'), next=$('tutNext'), done=$('tutDone');
+  if(prev)prev.onclick=function(){ openModal('Como jogar',interactiveTutorialHTML(step-1)); bindTutorial(step-1); };
+  if(next)next.onclick=function(){ openModal('Como jogar',interactiveTutorialHTML(step+1)); bindTutorial(step+1); };
+  if(done)done.onclick=function(){ if(store.S)store.S.tutorial=true; saveNow(true); closeModal(); };
+}

@@ -69,3 +69,19 @@
 .sum-val{width:52px;text-align:right;color:#ffb347;font-weight:bold}
 .sum-val em{font-style:normal;color:#9ad1a3;font-size:10px}
 .sum-foot{margin-top:12px;font-size:11px;color:#c8b8a4;text-align:center;line-height:1.6;border-top:1px dashed #4a3355;padding-top:10px}
+
+/* v3: humor, fila, paciência, ordem, latte art */
+.mood-tag{font-size:10px;background:rgba(143,184,255,.16);color:#bcd6ff;border:1px solid #4a5a7a;padding:2px 7px;border-radius:10px}
+.mood-tag.queue{background:rgba(255,179,71,.16);color:#ffd9a0;border-color:#7a5a2a}
+.order-mood{font-size:11px;color:#c8b8a4;font-style:italic;margin-top:3px}
+.patience{margin-top:8px;font-size:11px;color:#e8dcc8}
+.patience-bar{height:8px;background:#150d1c;border:1px solid #4a3355;border-radius:5px;overflow:hidden;margin-top:3px}
+.patience-fill{display:block;height:100%;background:linear-gradient(90deg,#9ad1a3,#ffb347);transition:width .25s}
+.patience-fill.low{background:linear-gradient(90deg,#ff5a7a,#ffb347)}
+.ing-sequence{font-size:11.5px;color:#ffe9c4;background:rgba(255,179,71,.08);border:1px dashed #6b4a7a;border-radius:8px;padding:7px 9px;margin:6px 0;line-height:1.6}
+.big-touch{min-height:48px;padding:12px 20px;font-size:14px}
+.latte-cup{display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center;margin:14px auto;padding:18px;width:max-content;max-width:92vw;background:radial-gradient(circle at 50% 45%,#f3e2c2 0 58%,#c89b6a 59% 72%,#6b4a2a 73%);border-radius:50%;border:4px solid #3d2440}
+.latte-dot{width:64px;height:64px;border-radius:50%;border:2px solid rgba(90,55,25,.55);background:rgba(255,248,230,.75);color:#6b4a2a;font-weight:bold;font-size:16px}
+.latte-dot.target{background:#fff3df}
+.latte-dot.done{background:#ffb347;color:#1a0f1e;border-color:#000}
+@media (max-width:560px){.latte-cup{grid-template-columns:repeat(3,54px)}.latte-dot{width:54px;height:54px}.ing-grid{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}}

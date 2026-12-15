@@ -8,7 +8,8 @@ import { currentNight, beginNight, runStep, nextScene, startOutro, showNightSumm
 import { currentLinesArray, playLines, renderChoices } from '../systems/dialogue.js';
 import { openPrep } from '../systems/drinks.js';
 import { showEnding } from '../systems/endings.js';
-import { openModal, tutorialHTML } from './panels.js';
+import { openModal, tutorialHTML, interactiveTutorialHTML, bindTutorial } from './panels.js';
+import { ensureV3, makeFreeNight } from '../systems/management.js';
 import { D } from '../data/loader.js';
 import { ART } from '../render/art.js';
 
@@ -26,11 +27,13 @@ export function goTitle(){
   if(b){
     if(sv && !sv.finished){
       b.hidden=false;
-      b.textContent = (sv.mode==='bonus') ? '↩ CONTINUAR — noite bônus' : '↩ CONTINUAR — noite '+Math.min(sv.night,7)+'/7';
+      b.textContent = (sv.mode==='bonus') ? '↩ CONTINUAR — noite bônus' : (sv.mode==='free' ? '↩ CONTINUAR — modo livre' : '↩ CONTINUAR — noite '+Math.min(sv.night,9)+'/9');
     }
     else if(sv && sv.finished){ b.hidden=false; b.textContent='↩ VER FINAL SALVO'; }
     else b.hidden=true;
   }
+  var bf=$('btnFreeTitle');
+  if(bf){ bf.hidden=!(sv && (sv.bonusUnlocked||sv.finished)); bf.textContent='♾ MODO LIVRE'+(sv&&sv.free&&sv.free.night?' (noite '+(sv.free.night+1)+')':''); }
   var bt=$('btnBonusTitle');
   if(bt){
     bt.hidden = !(sv && sv.bonusUnlocked);
@@ -53,14 +56,14 @@ export function startNewGame(){
   $('endingScreen').hidden=true;
   beginNight(1);
   if(!store.S.tutorial){
-    setTimeout(function(){ openModal('Bem-vindo ao Café Meia-Noite', tutorialHTML()); }, 500);
+    setTimeout(function(){ openModal('Bem-vindo ao Café Meia-Noite', interactiveTutorialHTML(0)); bindTutorial(0); }, 500);
   }
 }
 export function SDRINKSReset(){ /* gancho reservado */ }
 export function continueGame(){
   var sv=loadSave();
   if(!sv){ toast('Nenhum save encontrado'); return; }
-  store.S=sv;
+  store.S=sv; ensureV3(store.S); store.freeNightObj=null;
   setHudVisible(true);
   AUD.unlock(); applyAudioSettings();
   $('titleScreen').hidden=true;
@@ -78,6 +81,7 @@ export function renderCurrent(){
   AUD.setMood(store.S.mood||'calm');
   AUD.setBlackout(!!store.S.blackout);
   updateHUD();
+  if(store.S.mode==='free' && !store.freeNightObj) store.freeNightObj=makeFreeNight(store.S);
   if(store.S.phase==='intro'){ playLines(currentNight().intro, store.S.line||0); return; }
   if(store.S.phase==='outro'){ playLines(currentNight().outro, store.S.line||0); return; }
   if(store.S.phase==='scenes'){ restoreScene(); return; }

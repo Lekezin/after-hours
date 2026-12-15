@@ -1,5 +1,5 @@
 /* preparo de bebidas: estoque, ingredientes e avaliação */
-import { $, esc, clamp } from '../core/utils.js';
+import { $, esc, clamp, icon } from '../core/utils.js';
 import { store } from '../core/state.js';
 import { saveNow } from './save.js';
 import { AUD } from './audio.js';
@@ -10,23 +10,39 @@ import { playLines } from './dialogue.js';
 import { renderCurrent } from '../ui/screens.js';
 import { D } from '../data/loader.js';
 import { ART } from '../render/art.js';
+import { ensureV3, moodFor, patienceSeconds, queueSize, awardDrink, hasSkill, upgradeLevel, money } from './management.js';
 
 export function stockBase(id){ return (store.S.inv['b_'+id]||0); }
 export function stockIng(id){ return (store.S.inv['i_'+id]||0); }
 
+const ART_PATTERNS=[
+  {name:'coração',seq:[1,3,4,5,7]},{name:'folha',seq:[7,4,1,0,2]},
+  {name:'lua',seq:[2,1,3,6,7]},{name:'estrela',seq:[1,7,3,5,4]}];
 export function openPrep(stepCfg){
-  store.prepUI={
-    cfg:stepCfg, stage:0, base:null, ings:{}, tempPos:0, tempDir:1, tempAnim:null,
-    zoneStart:0, zoneEnd:0, stopped:false, rating:null
-  };
-  var ov=$('prepOverlay'); ov.hidden=false;
-  ov.classList.add('in');
+  ensureV3(store.S);
+  var client=stepCfg.client||'lina';
+  var moodClient=client==='both'?'lina':client;
+  var patience=patienceSeconds(store.S,moodClient);
+  store.prepUI={cfg:stepCfg,stage:0,base:null,ings:{},ingOrder:[],tempPos:0,tempDir:1,tempAnim:null,
+    zoneStart:0,zoneEnd:0,stopped:false,rating:null,infusionOk:false,infusionScore:0,tempScore:0,
+    artPattern:ART_PATTERNS[(store.S.drinks+(store.S.night||1))%ART_PATTERNS.length],
+    artStep:0,artMistakes:0,artScore:0,mood:moodFor(store.S,moodClient),
+    patienceTotal:patience,patienceLeft:patience,patienceTimer:null,queue:queueSize(store.S)};
+  store.S.queue=store.prepUI.queue;
+  var ov=$('prepOverlay'); ov.hidden=false; ov.classList.add('in');
   $('prepTitle').textContent=stepCfg.title||'Preparo';
   $('prepOrder').innerHTML=orderHTML(stepCfg);
-  $('prepBody').innerHTML='';
-  $('prepActions').innerHTML='';
-  renderPrepStage();
+  $('prepBody').innerHTML=''; $('prepActions').innerHTML='';
+  startPatience(); renderPrepStage();
 }
+function startPatience(){ stopPatience();
+  store.prepUI.patienceTimer=setInterval(function(){ if(!store.prepUI) return;
+    store.prepUI.patienceLeft=Math.max(0,store.prepUI.patienceLeft-0.25);
+    var el=$('patienceFill'),txt=$('patienceText');
+    if(el){el.style.width=(store.prepUI.patienceLeft/store.prepUI.patienceTotal*100)+'%';el.className='patience-fill'+(store.prepUI.patienceLeft<15?' low':'');}
+    if(txt)txt.textContent='⏳ paciência: '+Math.ceil(store.prepUI.patienceLeft)+'s'+(store.prepUI.patienceLeft<=0?' — cliente impaciente!':'');
+  },250); }
+function stopPatience(){ if(store.prepUI&&store.prepUI.patienceTimer)clearInterval(store.prepUI.patienceTimer); }
 export function orderHTML(cfg){
   var o=cfg.order||{};
   var base=D.BASES[o.base]?D.BASES[o.base].name:'';
@@ -35,20 +51,22 @@ export function orderHTML(cfg){
   var clientName = cfg.client==='both'?'a mesa':(ART.CHARS[cfg.client]?ART.CHARS[cfg.client].name:'o cliente');
   return '<div class="order-card">'+
     '<div class="order-head"><span class="order-ic">'+icon(D.BASES[o.base]?D.BASES[o.base].icon:'cafe',20)+'</span>'+
-    '<span class="order-client">Pedido de '+esc(clientName)+'</span></div>'+
-    '<div class="order-main">'+esc(o.hint||base)+'</div>'+
+     '<span class="order-client">Pedido de '+esc(clientName)+'</span>'+(store.prepUI&&store.prepUI.mood?'<span class="mood-tag">humor: '+esc(store.prepUI.mood.label)+'</span>':'')+(store.prepUI&&store.prepUI.queue?'<span class="mood-tag queue">fila: '+store.prepUI.queue+' esperando</span>':'')+'</div>'+
+     '<div class="order-main">'+esc(o.hint||base)+'</div>'+(store.prepUI&&store.prepUI.mood?'<div class="order-mood">“'+esc(store.prepUI.mood.line)+'”</div>':'')+
     '<div class="order-tags">'+(wants?'<span class="tag-good">'+wants+'</span>':'')+
-      (avoid?'<span class="tag-bad">sem: '+esc(avoid)+'</span>':'')+'</div></div>';
+      (avoid?'<span class="tag-bad">sem: '+esc(avoid)+'</span>':'')+'</div>'+(store.prepUI?'<div class="patience"><span id="patienceText">⏳ paciência: '+store.prepUI.patienceTotal+'s</span><div class="patience-bar"><i id="patienceFill" class="patience-fill" style="width:100%"></i></div></div>':'')+'</div>';
 }
 export function renderPrepStage(){
   var body=$('prepBody'), acts=$('prepActions');
   body.innerHTML=''; acts.innerHTML='';
   if(store.prepUI.stage===0) return prepBaseStage(body,acts);
   if(store.prepUI.stage===1) return prepIngStage(body,acts);
-  return prepTempStage(body,acts);
+  if(store.prepUI.stage===2) return prepInfusionStage(body,acts);
+  if(store.prepUI.stage===3) return prepTempStage(body,acts);
+  return prepArtStage(body,acts);
 }
 export function prepBaseStage(body,acts){
-  $('prepSub').textContent='Passo 1 de 3 · escolha a base da bebida';
+  $('prepSub').textContent='Passo 1 de 5 · escolha a base da bebida';
   var grid=document.createElement('div'); grid.className='base-grid';
   Object.keys(D.BASES).forEach(function(id){
     var b=D.BASES[id], n=stockBase(id);
@@ -68,24 +86,28 @@ export function prepBaseStage(body,acts){
   body.appendChild(grid);
   if(!store.S.tutorial){
     var tip=document.createElement('div'); tip.className='tip';
-    tip.innerHTML='Dica: o pedido manda. Se errar a base, o cliente perdoa — mas a bebida não fica boa.';
+    tip.innerHTML='Tutorial: o pedido manda. Depois da base, ingredientes <b>na ordem</b>, infusão, temperatura e latte art. A paciência corre durante tudo.';
     body.appendChild(tip);
   }
 }
 export function prepIngStage(body,acts){
-  $('prepSub').textContent='Passo 2 de 3 · ingredientes (marque os que quiser)';
+  $('prepSub').textContent='Passo 2 de 5 · ingredientes na ordem certa (clique na sequência)';
+  var seq=document.createElement('div'); seq.className='ing-sequence';
+  seq.innerHTML='<b>Sua ordem:</b> '+(store.prepUI.ingOrder.length?store.prepUI.ingOrder.map(function(id,i){return (i+1)+'. '+esc(D.ING[id].name);}).join(' → '):'nenhum ainda')+(hasSkill(store.S,'memoria')?'<br><span class="rp-known">Memória de pedido: ordem ideal = '+idealOrder().map(function(id){return esc(D.ING[id].name);}).join(' → ')+'</span>':'');
+  body.appendChild(seq);
   var grid=document.createElement('div'); grid.className='ing-grid';
   Object.keys(D.ING).forEach(function(id){
-    var ing=D.ING[id], n=stockIng(id);
+    var ing=D.ING[id], n=stockIng(id), pos=store.prepUI.ingOrder.indexOf(id);
     var b=document.createElement('button');
-    b.className='ing-card'+(store.prepUI.ings[id]?' on':'')+(n<=0?' out':'');
+    b.className='ing-card'+(pos>=0?' on':'')+(n<=0?' out':'');
     b.setAttribute('data-ing',id);
-    b.innerHTML=icon(ing.icon,20)+'<span class="in-name">'+esc(ing.name)+'</span>'+
+    b.innerHTML=icon(ing.icon,20)+'<span class="in-name">'+esc(ing.name)+(pos>=0?' <b>#'+(pos+1)+'</b>':'')+'</span>'+
       '<span class="in-stock'+(n<=0?' zero':'')+'">'+(n>0?n:'0')+'</span>';
     b.onclick=function(){
-      if(n<=0 && !store.prepUI.ings[id]){ toast('Acabou o '+ing.name.toLowerCase()); return; }
+      if(n<=0 && pos<0){ toast('Acabou o '+ing.name.toLowerCase()); return; }
       AUD.sfx('click');
-      store.prepUI.ings[id]=!store.prepUI.ings[id];
+      if(pos>=0){ store.prepUI.ingOrder.splice(pos,1); delete store.prepUI.ings[id]; }
+      else { store.prepUI.ingOrder.push(id); store.prepUI.ings[id]=true; }
       renderPrepStage();
     };
     grid.appendChild(b);
@@ -105,17 +127,17 @@ export function prepIngStage(body,acts){
   body.appendChild(recDiv);
   var back=document.createElement('button'); back.className='btn ghost'; back.textContent='◂ Trocar base';
   back.onclick=function(){ AUD.sfx('click'); store.prepUI.stage=0; renderPrepStage(); };
-  var next=document.createElement('button'); next.className='btn'; next.textContent='Aquecer ▸';
+  var next=document.createElement('button'); next.className='btn'; next.textContent='Infusão ▸';
   next.onclick=function(){ AUD.sfx('click'); store.prepUI.stage=2; renderPrepStage(); };
   acts.appendChild(back); acts.appendChild(next);
 }
-export function selectedIngs(){
-  return Object.keys(store.prepUI.ings).filter(function(k){ return store.prepUI.ings[k]; });
-}
+export function selectedIngs(){ return (store.prepUI.ingOrder||[]).slice(); }
+export function idealOrder(){ var rec=matchRecipe(store.prepUI.base,selectedIngs()); if(rec)return rec.ings.slice(); return ((store.prepUI.cfg.order||{}).wants||[]).slice(); }
+export function orderScore(){ var ideal=idealOrder(),chosen=selectedIngs(); if(!ideal.length)return chosen.length?40:100; var hits=0; ideal.forEach(function(id,i){if(chosen[i]===id)hits++;}); return Math.round(hits/ideal.length*100); }
 export function matchRecipe(base,ings){
   if(!base) return null;
   var sel=ings.slice().sort().join(',');
-  var allowBonus=isBonus();
+  var allowBonus=isBonus()||(store.S&&store.S.mode==='free');
   for(var i=0;i<D.RECIPES.length;i++){
     var r=D.RECIPES[i];
     if(r.bonus && !allowBonus) continue;   /* a 14ª receita só existe na noite bônus */
@@ -123,131 +145,165 @@ export function matchRecipe(base,ings){
   }
   return null;
 }
-export function prepTempStage(body,acts){
-  $('prepSub').textContent='Passo 3 de 3 · o ponto certo: pare o cursor na zona verde';
-  var width = store.S.blackout?16:24;
-  var start=28+Math.random()*36;
-  start=clamp(start,12,100-width-12);
+
+function zoneWidth(base){ var w=base+upgradeLevel(store.S,'machine')*4; if(hasSkill(store.S,'firme'))w*=1.25; if(store.S.blackout)w*=0.7; return Math.min(42,w); }
+function timingStage(body,acts,opts){
+  $('prepSub').textContent='Passo '+opts.step+' de 5 · '+opts.label;
+  var width=zoneWidth(opts.width);
+  var start=clamp(30+Math.random()*34,12,100-width-12);
   store.prepUI.zoneStart=start; store.prepUI.zoneEnd=start+width;
   store.prepUI.tempPos=0; store.prepUI.tempDir=1; store.prepUI.stopped=false;
-
   var wrap=document.createElement('div'); wrap.className='temp-wrap';
-  wrap.innerHTML='<div class="temp-bar" id="tempBar">'+
-    '<div class="temp-zone" id="tempZone" style="left:'+start+'%;width:'+width+'%"></div>'+
-    '<div class="temp-cursor" id="tempCursor"></div></div>'+
-    '<div class="temp-hint" id="tempHint">'+(store.S.blackout?'Sem luz: a zona é menor. Devagar…':'Clique em "Parar" no momento certo.')+'</div>';
+  wrap.innerHTML='<div class="temp-bar" id="tempBar"><div class="temp-zone" id="tempZone" style="left:'+start+'%;width:'+width+'%"></div><div class="temp-cursor" id="tempCursor"></div></div><div class="temp-hint" id="tempHint">'+opts.hint+'</div>';
   body.appendChild(wrap);
   var detail=document.createElement('div'); detail.className='prep-detail';
-  detail.innerHTML='<b>'+esc(D.BASES[store.prepUI.base].name)+'</b> + '+
-    (selectedIngs().length? selectedIngs().map(function(i){ return icon(D.ING[i].icon,14)+' '+D.ING[i].name; }).join(', ') : 'nada');
+  detail.innerHTML='<b>'+esc(D.BASES[store.prepUI.base].name)+'</b> + '+(selectedIngs().length?selectedIngs().map(function(i){return icon(D.ING[i].icon,14)+' '+D.ING[i].name;}).join(' → '):'nada');
   body.appendChild(detail);
-
-  var stop=document.createElement('button'); stop.className='btn'; stop.textContent='⏹ Parar aqui!';
+  var stop=document.createElement('button'); stop.className='btn big-touch'; stop.textContent=opts.stopLabel;
   stop.onclick=function(){
-    if(store.prepUI.stopped) return;
-    store.prepUI.stopped=true;
-    cancelAnimationFrame(store.prepUI.tempAnim);
-    var ok=(store.prepUI.tempPos>=store.prepUI.zoneStart && store.prepUI.tempPos<=store.prepUI.zoneEnd);
-    store.prepUI.tempOk=ok;
+    if(store.prepUI.stopped)return;
+    store.prepUI.stopped=true; cancelAnimationFrame(store.prepUI.tempAnim);
+    var pos=store.prepUI.tempPos, center=(store.prepUI.zoneStart+store.prepUI.zoneEnd)/2;
+    var dist=Math.abs(pos-center)/((store.prepUI.zoneEnd-store.prepUI.zoneStart)/2);
+    var ok=pos>=store.prepUI.zoneStart&&pos<=store.prepUI.zoneEnd;
+    var score=ok?Math.max(70,100-Math.round(dist*30)):Math.max(0,45-Math.round(Math.abs(pos-center)));
     AUD.sfx(ok?'success':'fail');
     var hint=$('tempHint');
-    if(hint){ hint.textContent= ok?'✅ Ponto perfeito!':'❌ Passou do ponto…'; hint.className='temp-hint '+(ok?'good':'bad'); }
-    acts.innerHTML='';
-    var serve=document.createElement('button'); serve.className='btn'; serve.textContent='Servir ▸';
-    serve.onclick=function(){ serveDrink(); };
+    if(hint){hint.textContent=ok?('✅ '+opts.okText+' ('+score+'/100)'):('❌ '+opts.badText+' ('+score+'/100)');hint.className='temp-hint '+(ok?'good':'bad');}
+    opts.onDone(ok,score); acts.innerHTML='';
+    var next=document.createElement('button'); next.className='btn big-touch'; next.textContent=opts.nextLabel;
+    next.onclick=function(){AUD.sfx('click');store.prepUI.stage=opts.nextStage;renderPrepStage();};
     var back=document.createElement('button'); back.className='btn ghost'; back.textContent='◂ Recomeçar';
-    back.onclick=function(){ cancelAnimationFrame(store.prepUI.tempAnim); store.prepUI.ings={}; store.prepUI.stage=0; renderPrepStage(); };
-    acts.appendChild(back); acts.appendChild(serve);
+    back.onclick=function(){cancelAnimationFrame(store.prepUI.tempAnim);store.prepUI.ings={};store.prepUI.ingOrder=[];store.prepUI.stage=0;renderPrepStage();};
+    acts.appendChild(back); acts.appendChild(next);
   };
   acts.appendChild(stop);
-  animateCursor();
+  animateCursor(opts.speed);
 }
-export function animateCursor(){
+export function prepInfusionStage(body,acts){
+  timingStage(body,acts,{step:3,label:'tempo de infusão: pare na zona verde',width:22,
+    hint:'A infusão corre… pare na zona verde. Nem fraco, nem amargo.',
+    stopLabel:'⏹ Parar infusão!',okText:'Infusão no ponto!',badText:'Infusão fora do ponto…',
+    nextLabel:'Temperatura ▸',nextStage:3,speed:0.75,
+    onDone:function(ok,score){store.prepUI.infusionOk=ok;store.prepUI.infusionScore=score;}});
+}
+export function prepTempStage(body,acts){
+  timingStage(body,acts,{step:4,label:'temperatura: pare o cursor na zona verde',width:24,
+    hint:store.S.blackout?'Sem luz: a zona é menor. Devagar…':'Clique em "Parar" no momento certo.',
+    stopLabel:'⏹ Parar aqui!',okText:'Temperatura perfeita!',badText:'Passou do ponto…',
+    nextLabel:'Latte art ▸',nextStage:4,speed:0.9,
+    onDone:function(ok,score){store.prepUI.tempOk=ok;store.prepUI.tempScore=score;}});
+}
+export function prepArtStage(body,acts){
+  $('prepSub').textContent='Passo 5 de 5 · latte art: toque os pontos na ordem do desenho';
+  var pat=store.prepUI.artPattern;
+  var info=document.createElement('div'); info.className='recipe-preview';
+  info.innerHTML='Desenho: <b>'+esc(pat.name)+'</b> · toque os pontos numerados em ordem (1 → '+pat.seq.length+'). Erros tiram pontos, mas não estragam a bebida.';
+  body.appendChild(info);
+  var cup=document.createElement('div'); cup.className='latte-cup';
+  for(var i=0;i<9;i++){ (function(idx){
+    var orderPos=pat.seq.indexOf(idx);
+    var b=document.createElement('button');
+    b.className='latte-dot'+(orderPos>=0?' target':'')+(orderPos>=0&&orderPos<store.prepUI.artStep?' done':'');
+    b.setAttribute('data-art',idx);
+    b.textContent=orderPos>=0?String(orderPos+1):'·';
+    b.onclick=function(){
+      if(store.prepUI.artStep>=pat.seq.length)return;
+      if(idx===pat.seq[store.prepUI.artStep]){store.prepUI.artStep++;AUD.sfx('click');}
+      else{store.prepUI.artMistakes++;AUD.sfx('fail');toast('Ponto errado no latte art');}
+      if(store.prepUI.artStep>=pat.seq.length)store.prepUI.artScore=Math.max(40,100-store.prepUI.artMistakes*15);
+      renderPrepStage();
+    };
+    cup.appendChild(b);
+  })(i); }
+  body.appendChild(cup);
+  var status=document.createElement('div'); status.className='prep-detail';
+  status.textContent=store.prepUI.artStep>=pat.seq.length?('✨ Latte art pronto: '+store.prepUI.artScore+'/100'):('Progresso: '+store.prepUI.artStep+'/'+pat.seq.length+' · erros: '+store.prepUI.artMistakes);
+  body.appendChild(status);
+  var skip=document.createElement('button'); skip.className='btn ghost'; skip.textContent='Pular desenho';
+  skip.onclick=function(){store.prepUI.artScore=45;store.prepUI.artStep=pat.seq.length;renderPrepStage();};
+  var serve=document.createElement('button'); serve.className='btn big-touch'; serve.textContent='Servir ▸';
+  serve.disabled=store.prepUI.artStep<pat.seq.length;
+  serve.onclick=function(){serveDrink();};
+  acts.appendChild(skip); acts.appendChild(serve);
+}
+export function animateCursor(speedMul){
   var cur=$('tempCursor');
-  var speed = 0.9 + (store.S.night*0.06) + (store.S.blackout?0.25:0);
+  var speed=(speedMul||0.9)+(store.S.night*0.04)+(store.S.blackout?0.2:0);
+  if(upgradeLevel(store.S,'machine')>=3)speed*=0.9;
   function tick(){
-    store.prepUI.tempPos += store.prepUI.tempDir*speed;
-    if(store.prepUI.tempPos>=100){ store.prepUI.tempPos=100; store.prepUI.tempDir=-1; }
-    if(store.prepUI.tempPos<=0){ store.prepUI.tempPos=0; store.prepUI.tempDir=1; }
-    if(cur) cur.style.left=store.prepUI.tempPos+'%';
-    if(!store.prepUI.stopped) store.prepUI.tempAnim=requestAnimationFrame(tick);
+    if(!store.prepUI)return;
+    store.prepUI.tempPos+=store.prepUI.tempDir*speed;
+    if(store.prepUI.tempPos>=100){store.prepUI.tempPos=100;store.prepUI.tempDir=-1;}
+    if(store.prepUI.tempPos<=0){store.prepUI.tempPos=0;store.prepUI.tempDir=1;}
+    if(cur)cur.style.left=store.prepUI.tempPos+'%';
+    if(!store.prepUI.stopped)store.prepUI.tempAnim=requestAnimationFrame(tick);
   }
   tick();
 }
 export function closePrep(cancelled){
-  if(store.prepUI && store.prepUI.tempAnim) cancelAnimationFrame(store.prepUI.tempAnim);
-  var ov=$('prepOverlay');
-  ov.classList.remove('in'); ov.hidden=true;
+  stopPatience();
+  if(store.prepUI&&store.prepUI.tempAnim)cancelAnimationFrame(store.prepUI.tempAnim);
+  var ov=$('prepOverlay'); ov.classList.remove('in'); ov.hidden=true;
   store.prepUI=null;
-  if(cancelled){
-    /* volta para o início do passo de preparo */
-    renderCurrent();
-  }
+  if(cancelled)renderCurrent();
 }
 export function ratingFor(cfg){
-  var o=cfg.order||{};
-  var chosen=selectedIngs();
-  var baseOk = store.prepUI.base===o.base;
-  var wantHits=0, wantMiss=0;
-  (o.wants||[]).forEach(function(w){ if(chosen.indexOf(w)>=0) wantHits++; else wantMiss++; });
-  var avoidHits=0;
-  (o.avoid||[]).forEach(function(a){ if(chosen.indexOf(a)>=0) avoidHits++; });
-  var timing=store.prepUI.tempOk?1:0;
-  var raw = (baseOk?3:0) + wantHits*2 - wantMiss - avoidHits*2 + timing;
-  var max = 3 + (o.wants||[]).length*2 + 1;
-  var ratio = max<=0?0:raw/max;
-  if(baseOk && avoidHits===0 && wantMiss===0 && timing) return {rating:'good', perfect:true, raw:raw, max:max, ratio:1};
-  if(ratio>=0.5) return {rating:'ok', raw:raw, max:max, ratio:ratio};
-  return {rating:'bad', raw:raw, max:max, ratio:ratio};
+  var o=cfg.order||{}, chosen=selectedIngs();
+  var baseOk=store.prepUI.base===o.base;
+  var wantHits=0,wantMiss=0,avoidHits=0;
+  (o.wants||[]).forEach(function(w){if(chosen.indexOf(w)>=0)wantHits++;else wantMiss++;});
+  (o.avoid||[]).forEach(function(a){if(chosen.indexOf(a)>=0)avoidHits++;});
+  var quality=Math.round((baseOk?25:0)+((o.wants||[]).length?wantHits/o.wants.length*25:25)
+    +orderScore()*0.15+(store.prepUI.infusionScore||0)*0.15+(store.prepUI.tempScore||0)*0.15+(store.prepUI.artScore||0)*0.05)
+    -avoidHits*12-wantMiss*4;
+  if(store.prepUI.patienceLeft<=0)quality-=8;
+  quality=clamp(quality,0,100);
+  var perfect=baseOk&&avoidHits===0&&wantMiss===0&&quality>=88;
+  if(perfect||quality>=85)return{rating:'good',perfect:perfect,quality:quality,raw:quality,max:100,ratio:quality/100};
+  if(quality>=52)return{rating:'ok',quality:quality,raw:quality,max:100,ratio:quality/100};
+  return{rating:'bad',quality:quality,raw:quality,max:100,ratio:quality/100};
 }
 export function serveDrink(){
-  var res=ratingFor(store.prepUI.cfg);
-  var cfg=store.prepUI.cfg;
-  /* consome estoque */
+  ensureV3(store.S);
+  var res=ratingFor(store.prepUI.cfg), cfg=store.prepUI.cfg, patienceLeft=store.prepUI.patienceLeft;
   store.S.inv['b_'+store.prepUI.base]=Math.max(0,(store.S.inv['b_'+store.prepUI.base]||0)-1);
-  selectedIngs().forEach(function(i){ store.S.inv['i_'+i]=Math.max(0,(store.S.inv['i_'+i]||0)-1); });
-  /* receita */
-  var rec=matchRecipe(store.prepUI.base, selectedIngs());
-  var newRecipe=false, newSecret=false;
-  if(rec){
-    if(!store.S.recipes[rec.id]){ store.S.recipes[rec.id]=true; newRecipe=true; if(rec.secret) newSecret=true; }
-  }
-  /* relação */
-  var gain = res.rating==='good'?3:(res.rating==='ok'?1:0);
-  if(newRecipe) gain+=1;
+  selectedIngs().forEach(function(i){store.S.inv['i_'+i]=Math.max(0,(store.S.inv['i_'+i]||0)-1);});
+  var rec=matchRecipe(store.prepUI.base,selectedIngs());
+  var newRecipe=false,newSecret=false;
+  if(rec&&!store.S.recipes[rec.id]){store.S.recipes[rec.id]=true;newRecipe=true;if(rec.secret)newSecret=true;}
+  var gain=res.rating==='good'?3:(res.rating==='ok'?1:0);
+  if(res.perfect)gain+=1;
+  if(store.prepUI.mood&&store.prepUI.mood.id==='melancolico'&&res.rating==='good')gain+=1;
+  if(patienceLeft<=0)gain=Math.max(0,gain-1);
+  if(newRecipe)gain+=1;
   gain=aff(gain);
   var client=cfg.client;
   if(client==='both'||client==='aldo'){
-    ['lina','theo','nina','rafa','cida','icaro'].forEach(function(k){ store.S.rel[k]=(store.S.rel[k]||0)+Math.max(1,Math.round(gain/2)); });
-  } else if(store.S.rel[client]!==undefined){
-    store.S.rel[client]+=gain;
-  }
+    ['lina','theo','nina','rafa','cida','icaro','cinthya','mochi'].forEach(function(k){store.S.rel[k]=(store.S.rel[k]||0)+Math.max(1,Math.round(gain/2));});
+  }else if(store.S.rel[client]!==undefined){store.S.rel[client]+=gain;}
   store.S.drinks++;
   store.S.stats[res.rating==='good'?'perfect':(res.rating==='ok'?'ok':'bad')]++;
-  if(newRecipe) store.S.stats.recipesFound++;
-  if(newSecret){ store.S.stats.secretsFound = (store.S.stats.secretsFound||0)+1; store.S.secretRecipes=store.S.secretRecipes||{}; store.S.secretRecipes[rec.id]=true; }
-  store.S.served.push({client:client, base:store.prepUI.base, ings:selectedIngs(), rating:res.rating, recipe:rec?rec.id:null});
-  store.S.prepRating=res.rating;
-  store.S.tutorial=true;
-  closePrep(false);
-  updateHUD(); saveNow(true);
-
+  if(newRecipe)store.S.stats.recipesFound++;
+  if(newSecret){store.S.stats.secretsFound=(store.S.stats.secretsFound||0)+1;store.S.secretRecipes=store.S.secretRecipes||{};store.S.secretRecipes[rec.id]=true;}
+  store.S.served.push({client:client,base:store.prepUI.base,ings:selectedIngs(),rating:res.rating,quality:res.quality,recipe:rec?rec.id:null});
+  store.S.prepRating=res.rating; store.S.prepQuality=res.quality; store.S.tutorial=true;
+  var award=awardDrink(store.S,cfg,rec,res.rating,res.quality,patienceLeft);
+  try{ ART.react(cfg.client, res.perfect?'perfect':(res.rating==='bad'?'bad':'good')); }catch(e){}
+  if(store.S.queue>0)store.S.queue--;
+  closePrep(false); updateHUD(); saveNow(true);
   var msgs=[];
-  if(res.rating==='good') msgs.push('✨ Preparo perfeito!');
-  else if(res.rating==='ok') msgs.push('🙂 Bebida aceitável.');
-  else msgs.push('😅 Não era bem isso…');
-  if(newRecipe) msgs.push('📖 Receita nova no caderno: '+rec.name);
-  toast(msgs.join(' · '), 3200);
-
+  if(res.perfect)msgs.push('✨ Preparo perfeito ('+res.quality+'/100)!');
+  else if(res.rating==='good')msgs.push('✨ Bebida excelente ('+res.quality+'/100)');
+  else if(res.rating==='ok')msgs.push('🙂 Bebida aceitável ('+res.quality+'/100)');
+  else msgs.push('😅 Não era bem isso… ('+res.quality+'/100)');
+  msgs.push('💰 +'+money(award.total)+(award.tip?' (gorjeta '+money(award.tip)+')':''));
+  msgs.push('⭐ +'+award.xpGain+' XP'+(award.leveled?' · nível '+store.S.barista.level+'!':''));
+  if(newRecipe)msgs.push('📖 Receita nova: '+rec.name);
+  award.unlocked.forEach(function(a){msgs.push('🏆 '+a.name);});
+  toast(msgs.join(' · '),4200);
   store.S.ctx='prepResult'; store.S.line=0;
   var stepNow=currentScene().flow[store.S.step];
   var lines=(stepNow.results&&(stepNow.results[res.rating]||stepNow.results.ok))||[];
-  store.S.step = store.S.step; /* permanece no passo até terminar as linhas */
-  playLines(lines,0);
-  saveNow(true);
+  playLines(lines,0); saveNow(true);
 }
-function prepResultsAndContinue(){ /* usada pelo resume */ }
-
-/* =========================================================
-   FIM DE NOITE / FIM DE JOGO
-   ========================================================= */

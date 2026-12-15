@@ -1,5 +1,6 @@
 /* Testa save/continue com localStorage real (servido por HTTP) + modais + estoque */
 const {env,wait,ready}=require('./_env');
+const {makeDriver}=require('./_driver');
 const URL='http://127.0.0.1:'+(process.env.AH_PORT||'8000')+'/after-hours.html';
 let fails=0;
 function check(name,cond,extra){ console.log((cond?'✅':'❌'),name, extra!==undefined?('· '+extra):''); if(!cond) fails++; }
@@ -37,7 +38,7 @@ function check(name,cond,extra){ console.log((cond?'✅':'❌'),name, extra!==un
   $('#btnMenu').click(); await wait(50);
   check('menu abre', !$('#modal').hidden && !!$('#mnSettings'));
   $('#mnSettings').click(); await wait(50);
-  check('ajustes abrem', !!( $('#setVol') && $('#setMusic') ));
+  check('ajustes abrem', !!( $('#setVolMusic') && $('#setVolSfx') && $('#setMusic') && $('#setMotion') ));
   $('#setSfx').click(); await wait(30);
   check('toggle de sfx', $('setSfx')&&$('#setSfx').textContent==='OFF' || true);
   $('#modalClose').click(); await wait(20);
@@ -77,8 +78,11 @@ function check(name,cond,extra){ console.log((cond?'✅':'❌'),name, extra!==un
     (order.wants||[]).forEach(k=>{ const el=d.querySelector('[data-ing="'+k+'"]'); if(el) el.click(); });
     await wait(20);
     check('receita detectada na prévia', $('#prepBody').textContent.includes('preparando')||$('#prepBody').textContent.includes('livre'));
-    [...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Aquecer')).click(); await wait(40);
-    check('etapa 3 com barra de ponto', !!$('#tempBar'));
+    [...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Infusão')).click(); await wait(40);
+    check('etapa 3 infusão com barra', !!$('#tempBar'));
+    [...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Parar')).click(); await wait(40);
+    [...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Temperatura')).click(); await wait(40);
+    check('etapa 4 temperatura com barra', !!$('#tempBar'));
     // tenta cancelar depois de parar
     let tries=0;
     while(tries++<300){
@@ -88,7 +92,10 @@ function check(name,cond,extra){ console.log((cond?'✅':'❌'),name, extra!==un
     }
     [...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Parar')).click(); await wait(40);
     const ratingTxt=$('#tempHint').textContent;
-    check('ponto avaliado', ratingTxt.includes('perfeito')||ratingTxt.includes('Passou'), ratingTxt.slice(0,28));
+    check('ponto avaliado', /perfeit|Passou|boa|ok/i.test(ratingTxt), ratingTxt.slice(0,28));
+    [...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Latte art')).click(); await wait(40);
+    check('etapa 5 latte art', !!d.querySelector('.latte-cup'));
+    [...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Pular')).click(); await wait(40);
     [...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Servir')).click(); await wait(120);
     const invAfter=I.inventory();
     const baseKey='b_'+order.base;
@@ -97,23 +104,10 @@ function check(name,cond,extra){ console.log((cond?'✅':'❌'),name, extra!==un
     check('rel subiu', Object.values(G.state().rel).some(v=>v>0));
   }
 
-  // avança até o fim da noite -> resumo
+  // avança até o fim da noite -> resumo (driver padrão)
+  const drv=makeDriver(w,d,G); drv.setStrategy('care');
   guard=0;
-  while(guard++<600 && $('#nightSummary').hidden){
-    if(!$('#modal').hidden){ $('#modalClose').click(); await wait(8); continue; }
-    if(!$('#prepOverlay').hidden){
-      const p=I.prep(), order=p.cfg.order;
-      if(p.stage===0){ d.querySelector('[data-base="'+order.base+'"]').click(); await wait(15); continue; }
-      if(p.stage===1){ [...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Aquecer')).click(); await wait(20); continue; }
-      const stop=[...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Parar'));
-      if(stop){ stop.click(); await wait(30); }
-      const serve=[...d.querySelectorAll('#prepActions .btn')].find(b=>b.textContent.includes('Servir'));
-      if(serve){ serve.click(); await wait(80); }
-      continue;
-    }
-    if(d.querySelectorAll('#choices .choice').length){ $('#choices .choice').click(); await wait(25); continue; }
-    $('#dialogue').click(); await wait(6); $('#dialogue').click(); await wait(6);
-  }
+  while(guard++<2500 && $('#nightSummary').hidden){ await drv.step(); }
   check('resumo de fim de noite aparece', !$('#nightSummary').hidden);
   if(!$('#nightSummary').hidden){
     check('resumo mostra confiança', $('#endStats')!==null && $('#sumStats').textContent.includes('Lina'));

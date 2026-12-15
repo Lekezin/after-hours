@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>After Hours — Café Meia-Noite</title>
-<meta name="description" content="Visual novel de cafeteria noturna: nove noites, oito clientes, vinte receitas e onze finais. Arte e áudio originais.">
+<meta name="description" content="Visual novel de cafeteria noturna com gestão: nove noites, oito clientes, vinte receitas, onze finais, preparo em 5 passos, upgrades, conquistas e modo livre. Arte e áudio originais.">
 <meta name="theme-color" content="#150d18">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/layout.css">
@@ -38,12 +38,17 @@
     <span class="pill" id="pillTime">23:00</span>
     <span class="pill" id="pillWeather">🌦 chuva fina</span>
     <span class="pill" id="pillDrinks">☕ 0</span>
+    <span class="pill" id="pillMoney">💰 R$ 60</span>
+    <span class="pill" id="pillRep">⭐ 50</span>
+    <span class="pill" id="pillLevel">☕ nv 1</span>
     <span class="pill" id="pillCycle" hidden>♻ ciclo 2</span>
     <span class="spacer"></span>
     <button class="hbtn" id="btnBook" title="Caderno de clientes">📔</button>
     <button class="hbtn" id="btnRecipes" title="Caderno de receitas">📖</button>
     <button class="hbtn" id="btnNotes" title="Notas do Sr. Aldo">📝</button>
     <button class="hbtn" id="btnStock" title="Estoque da despensa">🧺</button>
+    <button class="hbtn" id="btnMgmt" title="Gestão do café">💰</button>
+    <button class="hbtn" id="btnGallery" title="Galeria e conquistas">🏆</button>
     <button class="hbtn" id="btnMusic" title="Música lo-fi">🎵 OFF</button>
     <button class="hbtn" id="btnSave" title="Salvar">💾</button>
     <button class="hbtn" id="btnMenu" title="Menu">☰</button>
@@ -67,6 +72,10 @@
         <button class="btn ghost" id="btnDiff">🎯 Dificuldade: NORMAL</button>
         <button class="btn ghost" id="btnContinue" hidden>↩ CONTINUAR</button>
         <button class="btn bonus" id="btnBonusTitle" hidden>★ NOITE BÔNUS</button>
+        <button class="btn bonus" id="btnFreeTitle" hidden>♾ MODO LIVRE</button>
+        <button class="btn ghost" id="btnTitleGallery">🏆 GALERIA</button>
+        <button class="btn ghost" id="btnTitleSlots">💾 SLOTS</button>
+        <button class="btn ghost" id="btnTitleSettings">⚙ AJUSTES</button>
         <button class="btn ghost" id="btnHow">? COMO JOGAR</button>
         <button class="btn ghost" id="btnTitleBook">📔 CADERNO</button>
         <button class="btn ghost" id="btnTitleRecipes">📖 RECEITAS</button>
@@ -129,6 +138,8 @@
       <div id="endStats"></div>
       <div class="end-btns">
         <button class="btn bonus" id="btnBonusNight" hidden>☕ JOGAR A NOITE BÔNUS</button>
+        <button class="btn bonus" id="btnFreeNight">♾ MODO LIVRE INFINITO</button>
+        <button class="btn ghost" id="btnEndGallery">🏆 Galeria</button>
         <button class="btn ngplus" id="btnNGPlus">↻ NOVO JOGO+</button>
         <button class="btn ghost" id="btnRestart">↻ Jogar de novo (do zero)</button>
         <button class="btn ghost" id="btnEndBook">📖 Receitas</button>
