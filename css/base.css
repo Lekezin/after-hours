@@ -1,6 +1,7 @@
 /* base: reset, variáveis, tipografia e botões */
 /* ============ base ============ */
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
 html,body{height:100%}
 body{
   background:#0b0710 radial-gradient(ellipse at 50% 0%, #2a1730 0%, #0b0710 65%);

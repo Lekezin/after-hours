@@ -16,9 +16,7 @@ function check(name,cond,extra){ console.log((cond?'✅':'❌'),name, extra!==un
   // novo jogo
   $('#btnNew').click(); await wait(750);
   G.state().settings.speed=3;
-  check('modal tutorial aparece', !$('#modal').hidden);
-  check('tutorial tem conteúdo', $('#modalBody').textContent.length>200);
-  $('#modalClose').click(); await wait(30);
+  check('sem tutorial automático no início', $('#modal').hidden);
   check('cartão da noite 1 visível', !$('#nightCard').hidden);
   $('#nightCard').click(); await wait(60);
 
@@ -35,6 +33,7 @@ function check(name,cond,extra){ console.log((cond?'✅':'❌'),name, extra!==un
     $('#modalClose').click(); await wait(20);
   }
   // menu + ajustes
+  check('botão Menu visível na HUD', !!$('#btnMenu') && $('#btnMenu').textContent.includes('Menu'));
   $('#btnMenu').click(); await wait(50);
   check('menu abre', !$('#modal').hidden && !!$('#mnSettings'));
   $('#mnSettings').click(); await wait(50);

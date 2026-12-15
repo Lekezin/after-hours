@@ -84,11 +84,6 @@ export function prepBaseStage(body,acts){
     grid.appendChild(card);
   });
   body.appendChild(grid);
-  if(!store.S.tutorial){
-    var tip=document.createElement('div'); tip.className='tip';
-    tip.innerHTML='Tutorial: o pedido manda. Depois da base, ingredientes <b>na ordem</b>, infusão, temperatura e latte art. A paciência corre durante tudo.';
-    body.appendChild(tip);
-  }
 }
 export function prepIngStage(body,acts){
   $('prepSub').textContent='Passo 2 de 5 · ingredientes na ordem certa (clique na sequência)';

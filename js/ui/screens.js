@@ -8,7 +8,6 @@ import { currentNight, beginNight, runStep, nextScene, startOutro, showNightSumm
 import { currentLinesArray, playLines, renderChoices } from '../systems/dialogue.js';
 import { openPrep } from '../systems/drinks.js';
 import { showEnding } from '../systems/endings.js';
-import { openModal, tutorialHTML, interactiveTutorialHTML, bindTutorial } from './panels.js';
 import { ensureV3, makeFreeNight } from '../systems/management.js';
 import { D } from '../data/loader.js';
 import { ART } from '../render/art.js';
@@ -55,9 +54,7 @@ export function startNewGame(){
   $('dialogue').hidden=false;
   $('endingScreen').hidden=true;
   beginNight(1);
-  if(!store.S.tutorial){
-    setTimeout(function(){ openModal('Bem-vindo ao Café Meia-Noite', interactiveTutorialHTML(0)); bindTutorial(0); }, 500);
-  }
+  /* sem tutorial automático: aprende jogando (ajuda manual no botão "Como jogar") */
 }
 export function SDRINKSReset(){ /* gancho reservado */ }
 export function continueGame(){

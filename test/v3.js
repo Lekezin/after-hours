@@ -8,11 +8,11 @@ const check=(n,c,x)=>{ console.log((c?'✅':'❌'),n,x!==undefined?('· '+x):'')
   const {w,d,errors}=await env();
   await ready(w);
   const G=w.AH.game, I=G._internals, $=s=>d.querySelector(s);
-  check('versão 3.0.0', w.AH.version==='3.0.0', w.AH.version);
+  check('versão 3.0.1', w.AH.version==='3.0.1', w.AH.version);
 
   $('#btnNew').click(); await wait(200);
   G.state().settings.speed=3;
-  if(!$('#modal').hidden){ check('tutorial interativo abre', $('#modalBody').textContent.includes('Bem-vindo')); $('#modalClose').click(); await wait(30); }
+  check('sem tutorial automático no início', $('#modal').hidden);
   const S=G.state();
   check('estado v3 inicial', S.cafe.money===60 && S.cafe.reputation===50 && S.barista.level===1 && !!S.gallery && !!S.free);
   check('HUD de gestão visível', $('#pillMoney').textContent.includes('R$') && $('#pillRep').textContent.includes('50'));
