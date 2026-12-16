@@ -101,6 +101,31 @@ function bbox(ctx, w, h) {
   return { x0, y0, x1, y1 };
 }
 
+/* Direção de arte v3.1 (Claude, aprovada pelo Gustavo): luz quente de
+   cima-esquerda, sombras violeta (nunca cinza) e recorte frio azul da
+   janela com chuva na borda direita da silhueta. */
+function applyLight(ctx, w, h) {
+  const img = ctx.getImageData(0, 0, w, h), d = img.data;
+  const alpha = (x, y) => (x < 0 || y < 0 || x >= w || y >= h) ? 0 : d[(y * w + x) * 4 + 3];
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (d[i + 3] < 10) continue;
+      const warm = (1 - x / w) * 0.07 + (1 - y / h) * 0.05;      // luz quente sup.-esq.
+      const shade = (x / w) * 0.10 + (y / h) * 0.06;             // sombra violeta inf.-dir.
+      d[i]     = Math.min(255, d[i]     * (1 + warm) * (1 - shade) + 74 * shade * 0.55);
+      d[i + 1] = Math.min(255, d[i + 1] * (1 + warm * 0.55) * (1 - shade) + 53 * shade * 0.55);
+      d[i + 2] = Math.min(255, d[i + 2] * (1 - warm * 0.35) * (1 - shade * 0.55) + 102 * shade * 0.55);
+      if (alpha(x + 1, y) < 10 && alpha(x - 1, y) >= 10) {        // recorte frio na direita
+        d[i] = d[i] * 0.62 + 127 * 0.38;
+        d[i + 1] = d[i + 1] * 0.62 + 167 * 0.38;
+        d[i + 2] = d[i + 2] * 0.62 + 209 * 0.38;
+      }
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
 function genSprites() {
   mkdir('art/sprites');
   const meta = {};
@@ -127,6 +152,7 @@ function genSprites() {
       const cv = createCanvas(w, h), ctx = cv.getContext('2d');
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(work, u.x0, u.y0, w, h, 0, 0, w, h);
+      applyLight(ctx, w, h);
       total += save(cv, dir + '/' + expr + '.png');
       files++;
     }
@@ -145,9 +171,12 @@ function genPortraits() {
       ctx.imageSmoothingEnabled = false;
       ctx.fillStyle = '#241428'; ctx.fillRect(0, 0, 40, 48);
       const cam = (ART.PORTRAIT_CAM && ART.PORTRAIT_CAM[id]) || { tx: -4, ty: -152, fx: 20, fy: 224 };
-      ctx.save(); ctx.translate(cam.tx, cam.ty);
-      ART.drawCharOnly(ctx, id, cam.fx, cam.fy, 0.4, expr);
-      ctx.restore();
+      const tmp = createCanvas(40, 48), tc = tmp.getContext('2d');
+      tc.save(); tc.translate(cam.tx, cam.ty);
+      ART.drawCharOnly(tc, id, cam.fx, cam.fy, 0.4, expr);
+      tc.restore();
+      applyLight(tc, 40, 48);
+      ctx.drawImage(tmp, 0, 0);
       total += save(cv, 'art/ui/portraits/' + id + '-' + expr + '.png');
     }
   }

@@ -66,7 +66,7 @@ async function start() {
     boot();
 
     /* ponte pública usada pelos testes automatizados e por quem quiser inspecionar */
-    window.AH = { game: gameApi, data: D, art: ART, audio: AUD, version: '3.0.1' };
+    window.AH = { game: gameApi, data: D, art: ART, audio: AUD, version: '3.1.0' };
 
     hideBoot();
   } catch (err) {

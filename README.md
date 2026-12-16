@@ -1,6 +1,6 @@
 # 🌙 After Hours — Café Meia-Noite
 
-**Visual novel de cafeteria noturna + simulador de bebidas + gestão** (v3.0.1), agora numa base de código de jogo de verdade: shell HTML fino, CSS modular, **ES modules por sistema**, **todo o conteúdo em JSON** e **arte/áudio como arquivos** — com um passo de build que gera o arquivo único distribuível.
+**Visual novel de cafeteria noturna + simulador de bebidas + gestão** (v3.1.0), agora numa base de código de jogo de verdade: shell HTML fino, CSS modular, **ES modules por sistema**, **todo o conteúdo em JSON** e **arte/áudio como arquivos** — com um passo de build que gera o arquivo único distribuível.
 
 Nove noites (+ **noite bônus**, **Novo Jogo+** e **modo livre infinito**), oito clientes com arco próprio, **vinte receitas**, **dez finais de história + o final exclusivo do Novo Jogo+ + o desfecho da noite bônus**, **quarenta e um eventos de madrugada**, preparo em **5 passos** (base, ordem dos ingredientes, infusão, temperatura e latte art), **gestão do café** (caixa, custos, loja, upgrades, reputação, fila, humor e paciência), **progressão** (nível de barista, habilidades, conquistas, galeria), ajuda opcional no menu (sem tutorial forçado no início), **3 slots de save** e **animação frame a frame** (idle/respiração, piscar, falar, andar ao entrar/sair, reação à bebida; chuva no vidro, vapor das xícaras, neon e lâmpadas vivos, Madruga se mexendo, parallax — com opção de reduzir animações nos Ajustes). Tudo em português, tudo original, **sem dependências externas em tempo de execução**.
 
