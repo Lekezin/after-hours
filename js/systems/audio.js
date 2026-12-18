@@ -9,13 +9,15 @@ import { $ } from '../core/utils.js';
 import { assetUrl } from '../render/art.js';
 var AC=null, master=null, musicBus=null, rainBus=null, sfxBus=null;
 var started=false, musicTimer=null, rainSrc=null, rainGain=null, crackleGain=null;
-var state={ music:false, sfx:true, volume:0.7, musicVolume:0.7, sfxVolume:0.7, mood:'calm', rain:0.35, blackout:false, track:'menu', trackLock:false };
-/* trilha da edição completa (assets/audio/music/*.wav, gerada por tools/gen-soundtrack.js).
+var state={ music:false, sfx:true, volume:0.7, musicVolume:0.7, sfxVolume:0.7, mood:'calm', rain:0.35, blackout:false, dawn:false, track:'menu', trackLock:false };
+/* trilha da edição completa (assets/audio/music/*.ogg, convertida dos WAV gerados
+   por tools/gen-soundtrack.js — OGG Vorbis leve pra caber no itch.io).
    Na edição leve (arquivo único, __AH_ASSETS__ presente) as faixas não são embutidas:
-   vale a música procedural de sempre. */
-var TRACKS={ menu:'assets/audio/music/menu.wav', cafe:'assets/audio/music/cafe.wav',
-  cinthya:'assets/audio/music/cinthya.wav', mochi:'assets/audio/music/mochi.wav',
-  bonus:'assets/audio/music/bonus.wav' };
+   vale a música procedural de sempre. Se o .ogg faltar, tenta o .wav antigo;
+   se os dois faltarem, volta pra procedural. */
+var TRACKS={ menu:'assets/audio/music/menu.ogg', cafe:'assets/audio/music/cafe.ogg',
+  cinthya:'assets/audio/music/cinthya.ogg', mochi:'assets/audio/music/mochi.ogg',
+  bonus:'assets/audio/music/bonus.ogg' };
 var MOOD_TRACK={ neon:'cinthya', doce:'mochi', final:'bonus' };
 var trackEl=null, trackName=null, trackFailed={}, fadeTimer=null;
 function completeEdition(){
@@ -38,11 +40,12 @@ function startProcedural(){
 function stopProcedural(){ if(musicTimer){ clearInterval(musicTimer); musicTimer=null; } }
 /* toca a faixa do contexto com crossfade; se o arquivo não existir/falhar,
    volta para a música procedural (edição leve ou pasta incompleta) */
-function playTrack(name){
+function playTrack(name,fallbackWav){
   if(!completeEdition() || trackFailed[name]) return false;
   if(trackEl && trackName===name && !trackEl.paused) return true;
   var el;
-  try{ el=new Audio(TRACKS[name]); }catch(e){ trackFailed[name]=true; return false; }
+  var src=fallbackWav ? TRACKS[name].replace(/\.ogg$/,'.wav') : TRACKS[name];
+  try{ el=new Audio(src); }catch(e){ trackFailed[name]=true; return false; }
   el.loop=true; el.preload='auto'; el.volume=0;
   var old=trackEl; trackEl=el; trackName=name;
   var p;
@@ -53,8 +56,9 @@ function playTrack(name){
     if(old && old!==el) fadeTo(old,0,function(){ try{old.pause();}catch(e){} });
   };
   var fail=function(){
-    trackFailed[name]=true;
     if(trackEl===el){ trackEl=null; trackName=null; }
+    if(!fallbackWav){ playTrack(name,true); return; }
+    trackFailed[name]=true;
     if(state.music) startProcedural();
   };
   if(p && p.then) p.then(ok).catch(fail);
@@ -109,7 +113,7 @@ function now(){ return AC? AC.currentTime : 0; }
 /* ---------- amostras (assets/audio) ---------- */
 var samples = {};                 /* nome -> AudioBuffer */
 var SAMPLES = ['click','cup','liquid','steam','bell','thunder','good','bad','page','heart','rain-loop','room-loop','storm-loop','birds-loop','sparkle'];
-var SAMPLE_ALIAS = { pour:'liquid', success:'good', fail:'bad', rain_in:'rain-loop' };
+var SAMPLE_ALIAS = { pour:'liquid', success:'good', fail:'bad', rain_in:'rain-loop', ceramic:'cup', door:'bell', machine:'steam' };
 var AMB = {};                     /* fontes em loop */
 
 
@@ -276,7 +280,7 @@ function tick(){
   }
   if(step===2){
     /* melodia esparsa pentatônica, com silêncio frequente */
-    if(Math.random()<0.55){
+    if(Math.random()<(state.mood==='sad'?0.3:0.55)){
       var scale=SC[state.mood]||SC.def;
       var n=scale[Math.floor(Math.random()*scale.length)];
       pluck(n*(state.blackout?0.5:1), state.blackout?0.05:0.085);
@@ -308,7 +312,20 @@ export const AUD = {
   unlock:function(){ if(!ensure()) return; if(AC.state==='suspended') AC.resume(); },
   setVolume:function(v){ AUD.setVolumes(v,v); },
   setVolumes:function(mv,sv){ state.musicVolume=mv; state.sfxVolume=sv; state.volume=Math.max(mv,sv); if(master) master.gain.value=1; if(musicBus) musicBus.gain.value=0.55*mv/0.7; if(rainBus) rainBus.gain.value=rainBus.gain.value; if(sfxBus) sfxBus.gain.value=0.9*sv/0.7; if(trackEl) trackEl.volume=mv*0.85; },
-  setRain:function(v){ state.rain=v; setRain(v,true); },
+  setRain:function(v){ state.rain=v; setRain(v*(state.dawn?0.45:1),true); },
+  /* paisagem sonora reativa (v3.2): porta, cerâmica, máquina, amanhecer.
+     Respeita volumes configurados (tudo passa pelos buses existentes). */
+  react:function(kind){
+    if(!AC) return;
+    if(kind==='door'){
+      AUD.sfx('bell');
+      if(state.music){ setRain(Math.min(1,state.rain*1.8+0.15),false);
+        setTimeout(function(){ if(state.music) setRain(state.rain*(state.dawn?0.45:1),true); },2600); }
+    } else if(kind==='ceramic'){ AUD.sfx('cup'); }
+    else if(kind==='machine'){ AUD.sfx('steam'); AUD.sfx('pour'); }
+    else if(kind==='dawn'){ state.dawn=true; AUD.setDawn(true); if(state.music) setRain(state.rain*0.45,true); }
+    else if(kind==='night'){ state.dawn=false; AUD.setDawn(false); }
+  },
   setDawn:function(on){
     if(!AC) return;
     if(on){
@@ -405,6 +422,19 @@ export const AUD = {
         o.connect(g); g.connect(sfxBus); o.start(t); o.stop(t+0.45); break;
       case 'rain_in':
         noiseBurst(1.2,1200,0.10,'bandpass'); break;
+      case 'door':
+        noiseBurst(0.5,700,0.05,'bandpass');
+        o=AC.createOscillator(); g=AC.createGain(); o.type='sine'; o.frequency.value=1174;
+        g.gain.setValueAtTime(0.045,t+0.05); g.gain.exponentialRampToValueAtTime(0.0001,t+1.1);
+        o.connect(g); g.connect(sfxBus); o.start(t+0.05); o.stop(t+1.15); break;
+      case 'ceramic':
+        for(i=0;i<2;i++){
+          o=AC.createOscillator(); g=AC.createGain(); o.type='sine'; o.frequency.value=1900+i*650;
+          g.gain.setValueAtTime(0.022,t+i*0.07); g.gain.exponentialRampToValueAtTime(0.0001,t+0.4+i*0.07);
+          o.connect(g); g.connect(sfxBus); o.start(t+i*0.07); o.stop(t+0.45+i*0.07);
+        } break;
+      case 'machine':
+        noiseBurst(1.1,2400,0.055,'highpass'); noiseBurst(0.9,500,0.05,'bandpass'); break;
     }
   },
   loadSamples:loadSamples,

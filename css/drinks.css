@@ -85,3 +85,25 @@
 .latte-dot.target{background:#fff3df}
 .latte-dot.done{background:#ffb347;color:#1a0f1e;border-color:#000}
 @media (max-width:560px){.latte-cup{grid-template-columns:repeat(3,54px)}.latte-dot{width:54px;height:54px}.ing-grid{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}}
+
+/* v3.2: xícara viva do preparo + microanimações discretas */
+.cup-wrap{display:flex;justify-content:center;margin:4px 0 2px}
+.drink-cup{position:relative;width:92px;height:74px}
+.cup-body{position:absolute;left:14px;top:16px;width:58px;height:44px;border:3px solid #3d2440;border-top-width:2px;border-radius:6px 6px 22px 22px;overflow:hidden;background:#f3e2c2}
+.cup-body::after{content:"";position:absolute;right:-16px;top:8px;width:14px;height:20px;border:3px solid #3d2440;border-left:none;border-radius:0 12px 12px 0}
+.cup-liquid{position:absolute;left:0;right:0;bottom:0;transition:height .45s ease,background .45s ease}
+.cup-layer{position:absolute;left:0;right:0;bottom:0;height:22%;opacity:.75}
+.cup-foam{position:absolute;left:0;right:0;top:0;height:26%;background:radial-gradient(circle at 25% 60%,#fff6e6 0 22%,transparent 24%),radial-gradient(circle at 60% 40%,#fff6e6 0 26%,transparent 28%),radial-gradient(circle at 85% 65%,#fff6e6 0 18%,transparent 20%)}
+.cup-speck{position:absolute;width:4px;height:3px;border-radius:2px;opacity:.85}
+.cup-steam{position:absolute;top:0;width:5px;height:16px;border-radius:50%;background:linear-gradient(to top,transparent,rgba(244,234,216,.85),transparent);animation:cupSteam 2.4s ease-in-out infinite}
+@keyframes cupSteam{0%{transform:translateY(4px) translateX(0) scaleY(.7)}50%{transform:translateY(-3px) translateX(2px) scaleY(1.1)}100%{transform:translateY(4px) translateX(0) scaleY(.7)}}
+.cup-saucer{position:absolute;left:8px;bottom:4px;width:72px;height:8px;border-radius:50%;background:#c89b6a;border:2px solid #3d2440}
+.order-special{margin-top:6px;font-size:11px;color:#ffd27a}
+.order-memory{margin-top:4px;font-size:11px;color:#bcd6ff;font-style:italic}
+.patience.calm{color:#9ad1a3}
+.rp-mastery{color:#ffd27a}
+.ing-card,.base-card{transition:transform .1s ease,background .15s ease,border-color .15s ease}
+.ing-card:active,.base-card:active{transform:translateY(1px)}
+.ing-card.on{animation:ingPop .16s ease}
+@keyframes ingPop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.cup-steam{animation:none}.ing-card.on{animation:none}.cup-liquid{transition:none}}

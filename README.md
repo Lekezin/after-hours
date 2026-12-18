@@ -1,8 +1,8 @@
 # 🌙 After Hours — Café Meia-Noite
 
-**Visual novel de cafeteria noturna + simulador de bebidas + gestão** (v3.1.0), agora numa base de código de jogo de verdade: shell HTML fino, CSS modular, **ES modules por sistema**, **todo o conteúdo em JSON** e **arte/áudio como arquivos** — com um passo de build que gera o arquivo único distribuível.
+**Visual novel de cafeteria noturna + simulador de bebidas + gestão** (v3.2.0), agora numa base de código de jogo de verdade: shell HTML fino, CSS modular, **ES modules por sistema**, **todo o conteúdo em JSON** e **arte/áudio como arquivos** — com um passo de build que gera o arquivo único distribuível.
 
-Nove noites (+ **noite bônus**, **Novo Jogo+** e **modo livre infinito**), oito clientes com arco próprio, **vinte receitas**, **dez finais de história + o final exclusivo do Novo Jogo+ + o desfecho da noite bônus**, **quarenta e um eventos de madrugada**, preparo em **5 passos** (base, ordem dos ingredientes, infusão, temperatura e latte art), **gestão do café** (caixa, custos, loja, upgrades, reputação, fila, humor e paciência), **progressão** (nível de barista, habilidades, conquistas, galeria), ajuda opcional no menu (sem tutorial forçado no início), **3 slots de save** e **animação frame a frame** (idle/respiração, piscar, falar, andar ao entrar/sair, reação à bebida; chuva no vidro, vapor das xícaras, neon e lâmpadas vivos, Madruga se mexendo, parallax — com opção de reduzir animações nos Ajustes). Tudo em português, tudo original, **sem dependências externas em tempo de execução**.
+Nove noites (+ **noite bônus**, **Novo Jogo+** e **modo livre infinito**), oito clientes com arco próprio, **vinte receitas**, **dez finais de história + o final exclusivo do Novo Jogo+ + o desfecho da noite bônus**, **sessenta e cinco eventos de madrugada**, preparo em **5 passos** (base, ordem dos ingredientes, infusão, temperatura e latte art), **gestão do café** (caixa, custos, loja, upgrades, reputação, fila, humor e paciência), **progressão** (nível de barista, habilidades, conquistas, galeria), ajuda opcional no menu (sem tutorial forçado no início), **3 slots de save**, **animação frame a frame** (idle/respiração, piscar, falar, andar ao entrar/sair, reação à bebida; chuva no vidro, vapor das xícaras, neon e lâmpadas vivos, Madruga se mexendo, parallax — com opção de reduzir animações nos Ajustes) e, na **v3.2**, atmosfera viva (iluminação quente localizada, chuva em 3 camadas com gotas escorrendo no vidro, céu/cidade mudando ao longo da madrugada), trejeito exclusivo de cada cliente, xícara do preparo que muda de cor/vapor/textura, **domínio de receitas** (Aprendiz→Mestre), **memória de preferências** no caderno, **especial da noite** no quadro, upgrades que aparecem no cenário, conversas cruzadas novas entre pares (16, com noite e horário próprios), 3 microarcos (flores de papel, a partitura sem dono, a frase na lousa), reações à bebida favorita e ao latte art, eventos ambientais novos, som reativo (porta, cerâmica, máquina, amanhecer) e **modo tranquilo** sem paciência nos Ajustes. Tudo em português, tudo original, **sem dependências externas em tempo de execução**.
 
 ![Cena do jogo](preview-scene.png)
 
@@ -32,7 +32,7 @@ Abra **`after-hours.html`** com duplo clique — CSS, módulos, JSON e assets (P
 
 ### Edição completa (com trilha sonora)
 
-A versão multi-arquivos (a de desenvolvimento, servida por `python3 -m http.server`) é a **edição completa**: além de tudo, traz a **trilha sonora original** em `assets/audio/music/` — 5 faixas de 90 s em WAV estéreo 44,1 kHz (menu, café, tema da Cinthya, tema da Mochi e noite bônus/final), geradas por síntese procedural com `node tools/gen-soundtrack.js`. O jogo toca a faixa certa por contexto, com crossfade e carregamento sob demanda; se os arquivos não estiverem presentes, volta sozinho para a trilha procedural. Com a trilha, o pacote completo passa de 80 MB.
+A versão multi-arquivos (a de desenvolvimento, servida por `python3 -m http.server`) é a **edição completa**: além de tudo, traz a **trilha sonora original** em `assets/audio/music/` — 5 faixas de 90 s (menu, café, tema da Cinthya, tema da Mochi e noite bônus/final), geradas por síntese procedural com `node tools/gen-soundtrack.js` em WAV e convertidas para OGG Vorbis (q6) no pacote distribuído — a trilha cai de ~76 MB para ~12 MB sem perda audível relevante, e o pacote completo fica em ~15 MB. O jogo toca a faixa certa por contexto, com crossfade e carregamento sob demanda; se o .ogg faltar tenta o .wav, e se os dois faltarem volta sozinho para a trilha procedural.
 
 ---
 
@@ -84,7 +84,7 @@ after-hours/
 │   ├── notes.json             notas do Sr. Aldo
 │   ├── nights.json            as 9 noites (cenas, falas, escolhas, preparos)
 │   ├── bonus-night.json       a noite bônus + desfecho próprio
-│   ├── events.json            41 eventos de madrugada condicionais
+│   ├── events.json            65 eventos de madrugada condicionais
 │   ├── endings.json           11 finais (prioridade + condição + corpo)
 │   └── ui.json                textos de interface (título, tutorial, menus)
 │
@@ -94,7 +94,7 @@ after-hours/
 │   ├── art/ui/portraits/      retratos do caderno
 │   ├── art/items/             ícones 16×16 de bases e ingredientes
 │   └── audio/                 15 WAV: efeitos e ambiências (chuva, sala com vinil)
-│       └── music/             trilha da edição completa: 5 faixas WAV estéreo de 90 s
+│       └── music/             trilha da edição completa: 5 faixas OGG de 90 s (WAV gerados por tools/gen-soundtrack.js)
 │
 ├── tools/
 │   ├── art-source.js          renderizador procedural usado para *assar* os assets
@@ -161,14 +161,14 @@ Isso mantém o motor **livre de história**: trocar diálogo, adicionar uma noit
 |---|---|---|---|
 | 9 noites (26 cenas) | 186 | 87 | 18 |
 | noite bônus (4 cenas) | 27 | 12 | 4 |
-| 41 eventos de madrugada | 121 | 60 | — |
+| 65 eventos de madrugada | 121 | 60 | — |
 | **total** | **334** | **159** | **22** |
 
 Além das 20 cenas das noites, há **cenas condicionais** que só aparecem conforme o que você fez (as mãos do Rafa, o Ícaro aberto, a conta do Aldo) e **cenas exclusivas de NG+**.
 
 ### Eventos de madrugada
 
-`data/events.json` descreve cenas curtas que entram na noite quando as condições batem (`night`, `mode`, `ngplus`, `when`). São 41 no total — a goteira do teto, a troca de plantão do Theo, o palco improvisado da Nina, o gato das cinco, o brinde da festa, o bilhete extra de NG+ e a ligação da Tereza na noite bônus, entre outros. O sorteio acontece uma vez por noite e fica salvo em `S.nightEvents`, então o índice das cenas continua estável depois de salvar e continuar. Cada evento dispara **uma única vez** por partida e rende afinidade só se você se envolver — a opção passiva não dá nada.
+`data/events.json` descreve cenas curtas que entram na noite quando as condições batem (`night`, `mode`, `ngplus`, `when`). São 65 no total — a goteira do teto, a troca de plantão do Theo, o palco improvisado da Nina, o gato das cinco, o brinde da festa, o bilhete extra de NG+ e a ligação da Tereza na noite bônus, entre outros. O sorteio acontece uma vez por noite e fica salvo em `S.nightEvents`, então o índice das cenas continua estável depois de salvar e continuar. Cada evento dispara **uma única vez** por partida e rende afinidade só se você se envolver — a opção passiva não dá nada.
 
 ---
 
@@ -186,7 +186,7 @@ node tools/render-preview.js      # refaz as prévias com os assets atuais
 - **Sprites:** 9 personagens × 9 expressões, recortados automaticamente com âncora dos pés em `sprites/meta.json`.
 - **Itens:** 18 ícones 16×16 usados no preparo, no estoque e no caderno.
 - **Áudio:** 15 WAV (efeitos de clique, xícara, líquido, vapor, sino, trovão, acerto, erro, página, coração e as ambiências de chuva e de sala com vinil).
-- **Trilha sonora (edição completa):** 5 faixas originais de 90 s em WAV estéreo 44,1 kHz/16-bit em `assets/audio/music/` (menu, café, Cinthya, Mochi, bônus/final), compostas e sintetizadas por código em `tools/gen-soundtrack.js` (Rhodes, piano, caixinha de música, cordas, baixo, vassourinha, chuva e vinil). Na edição completa o jogo toca a faixa do contexto com crossfade; na **edição leve** (arquivo único) as faixas não são embutidas e vale a trilha lo-fi sintetizada em tempo real pelo sequenciador em `js/systems/audio.js`, que também é o plano B se os arquivos da trilha faltarem.
+- **Trilha sonora (edição completa):** 5 faixas originais de 90 s em OGG Vorbis em `assets/audio/music/` (geradas em WAV estéreo 44,1 kHz/16-bit e convertidas) (menu, café, Cinthya, Mochi, bônus/final), compostas e sintetizadas por código em `tools/gen-soundtrack.js` (Rhodes, piano, caixinha de música, cordas, baixo, vassourinha, chuva e vinil). Na edição completa o jogo toca a faixa do contexto com crossfade; na **edição leve** (arquivo único) as faixas não são embutidas e vale a trilha lo-fi sintetizada em tempo real pelo sequenciador em `js/systems/audio.js`, que também é o plano B se os arquivos da trilha faltarem.
 
 O build converte cada asset em data URI (`window.__AH_ASSETS__`), exceto a trilha de `assets/audio/music/`, então o arquivo único continua leve e funcionando offline.
 

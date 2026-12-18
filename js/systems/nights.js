@@ -11,7 +11,7 @@ import { openModal } from '../ui/panels.js';
 import { D } from '../data/loader.js';
 import { pickEvents, eventScenes, markEventDone } from './events.js';
 import { ART } from '../render/art.js';
-import { ensureV3, crossTalkScene, makeFreeNight, chargeNight, resetNightLedger, money, checkAchievements } from './management.js';
+import { ensureV3, crossTalkScenes, pickCrossTalk, makeFreeNight, chargeNight, resetNightLedger, money, checkAchievements } from './management.js';
 
 /* cenas da noite corrente: roteiro da noite com eventos de madrugada
    inseridos DEPOIS da primeira cena — nunca na abertura, para o jogador
@@ -22,7 +22,7 @@ export function nightSceneList(){
   if(store.S && store.S.mode==='free') return N.scenes||[];
   var evs=eventScenes((store.S && store.S.nightEvents)||[]);
   var scenes=N.scenes||[];
-  var cross=(store.S && crossTalkScene(store.S)) ? [crossTalkScene(store.S)] : [];
+  var cross=store.S ? crossTalkScenes(store.S) : [];
   if(!scenes.length) return scenes.concat(evs,cross);
   return scenes.slice(0,1).concat(evs, cross, scenes.slice(1));
 }
@@ -68,10 +68,10 @@ export function beginNight(n){
   store.S.cast=[]; store.S.speaker=null;
   if(store.S.restockedNight!==n){ store.S.inv=D.restock(store.S.inv||D.makeInventory(store.S.diff), n, store.S.diff); store.S.restockedNight=n; }
   store.S.startRel=JSON.parse(JSON.stringify(store.S.rel||{}));
-  ensureV3(store.S); resetNightLedger(store.S); store.S.crossTalkNight=(n>=3 && store.S.cafe.reputation>=55)?n:0;
+  ensureV3(store.S); resetNightLedger(store.S); store.S.crossTalkNight=n; pickCrossTalk(store.S, n);
   store.S.nightEvents = pickEvents(store.S, n);
   if(N.note) unlockNote(N.note,true);
-  AUD.setMood(store.S.mood); AUD.setBlackout(store.S.blackout); AUD.setDawn(!!store.S.dawn);
+  AUD.setMood(store.S.mood); AUD.setBlackout(store.S.blackout); AUD.setDawn(!!store.S.dawn); AUD.react(store.S.dawn?'dawn':'night');
   if(store.S.settings.music) AUD.setRain(rainLevel(store.S.weather));
   updateHUD(); saveNow(true);
   showNightCard(N);
@@ -109,13 +109,16 @@ export function enterScene(){
   while(list[store.S.scene] && list[store.S.scene].when && !list[store.S.scene].when(store.S)){ store.S.scene++; }
   var sc=list[store.S.scene];
   if(!sc){ startOutro(); return; }
+  var prevCastIds=(store.S.cast||[]).map(function(c){return c.id;}).join(',');
   store.S.cast=(sc.cast||[]).map(function(c){ return {id:c.id,expr:c.expr||'neutro',pos:c.pos}; });
   themeForCast(store.S.cast);
+  if(store.S.cast.length && store.S.cast.map(function(c){return c.id;}).join(',')!==prevCastIds) AUD.react('door');
   if(sc.time) store.S.time=sc.time;
   store.S.blackout = (sc.blackout!==undefined)? sc.blackout : store.S.blackout;
   store.S.party = (sc.party!==undefined)? sc.party : store.S.party;
   store.S.decor = sc.decor || store.S.decor;
   store.S.speaker=null; store.S.step=0; store.S.line=0; store.S.ctx=null;
+  if(sc.crossId){ store.S.crossSeen=store.S.crossSeen||{}; store.S.crossSeen[sc.crossId]=true; }
   if(sc.evId){
     markEventDone(store.S, sc.evId);
     if(sc.eventTitle) toast('✦ evento: '+sc.eventTitle);

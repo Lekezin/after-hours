@@ -23,7 +23,7 @@ for s in care perfect good random bad collect; do
 done
 
 # 3. fluxos especiais
-for t in session bonus ngplus compat v3; do
+for t in session bonus ngplus compat v3 v32; do
   line "$t.js"
   node test/$t.js 2>&1 | grep -E "❌|erros JS|todos os testes|ok$" || fail=1
 done

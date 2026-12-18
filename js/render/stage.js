@@ -3,6 +3,7 @@ import { $ } from '../core/utils.js';
 import { store } from '../core/state.js';
 import { AUD } from '../systems/audio.js';
 import { ART } from './art.js';
+import { specialForNight } from '../systems/management.js';
 
 export function setupCanvas(){
   store.cv=$('scene');
@@ -21,7 +22,10 @@ export function sceneOpts(){
     dawn:(store.S&&store.S.dawn)?1:0, decor:(store.S&&store.S.decor)||{}, time:(store.S&&store.S.time)||'23:00', chars:chars,
     speaker:store.S?store.S.speaker:null, typing:!!store.typing,
     reduceMotion:!!(store.S&&store.S.settings&&store.S.settings.reduceMotion),
-    parallaxX:store.parallaxX||0
+    parallaxX:store.parallaxX||0,
+    upgrades:(store.S&&store.S.cafe&&store.S.cafe.upgrades)||{},
+    tipJar:(store.S&&store.S.cafe)?Math.min(1,(store.S.cafe.nightTips||0)/40):0,
+    specialName:(function(){ try{ var sp=store.S&&specialForNight(store.S); return sp?sp.recipe.name:null; }catch(e){ return null; } })()
   };
 }
 export function renderLoop(ts){

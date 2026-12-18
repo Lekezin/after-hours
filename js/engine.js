@@ -9,7 +9,7 @@ import { startBonus, startNewGamePlus, nightSceneList, startFreeNight } from './
 import { showLine, finishTyping, onLinesDone } from './systems/dialogue.js';
 import { matchRecipe, ratingFor } from './systems/drinks.js';
 import { openModal, closeModal, clientsHTML, recipesHTML, notesHTML, stockHTML, settingsHTML, bindSettings, tutorialHTML, managementHTML, bindManagement, galleryHTML, slotsHTML, bindSlots, interactiveTutorialHTML, bindTutorial } from './ui/panels.js';
-import { ensureV3, buyUpgrade, buyItem, learnSkill, checkAchievements, ACHIEVEMENTS, UPGRADES, SKILLS } from './systems/management.js';
+import { ensureV3, buyUpgrade, buyItem, learnSkill, checkAchievements, ACHIEVEMENTS, UPGRADES, SKILLS, masteryFor, recordMastery, recordClientDrink, memoryNote, specialForNight, patienceSeconds, crossTalkScene, crossTalkScenes, pickCrossTalk, CROSS, FAVORITES, favoriteReaction } from './systems/management.js';
 import { saveSlot, loadSlot, slotInfo } from './systems/save.js';
 import { goTitle, startNewGame, continueGame } from './ui/screens.js';
 import { setupCanvas, renderLoop, startWeatherLoop, setupParallax } from './render/stage.js';
@@ -161,7 +161,7 @@ export const gameApi = {
     recipes:function(){ return D.RECIPES; }, flags:function(){ return store.S?store.S.flags:null; },
     secrets:function(){ return store.S?store.S.secrets:null; }, choices:function(){ return store.lastChoiceOpts; },
     nightScenes:function(){ return nightSceneList(); },
-    art:ART, management:{ ensureV3:ensureV3, buyUpgrade:buyUpgrade, buyItem:buyItem, learnSkill:learnSkill, checkAchievements:checkAchievements, ACHIEVEMENTS:ACHIEVEMENTS, UPGRADES:UPGRADES, SKILLS:SKILLS },
+    art:ART, management:{ ensureV3:ensureV3, buyUpgrade:buyUpgrade, buyItem:buyItem, learnSkill:learnSkill, checkAchievements:checkAchievements, ACHIEVEMENTS:ACHIEVEMENTS, UPGRADES:UPGRADES, SKILLS:SKILLS, masteryFor:masteryFor, recordMastery:recordMastery, recordClientDrink:recordClientDrink, memoryNote:memoryNote, specialForNight:specialForNight, patienceSeconds:patienceSeconds, crossTalkScene:crossTalkScene, crossTalkScenes:crossTalkScenes, pickCrossTalk:pickCrossTalk, CROSS:CROSS, FAVORITES:FAVORITES, favoriteReaction:favoriteReaction },
     slots:{ saveSlot:saveSlot, loadSlot:loadSlot, slotInfo:slotInfo },
     startFreeNight:startFreeNight
   }

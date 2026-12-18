@@ -8,7 +8,7 @@ const check=(n,c,x)=>{ console.log((c?'✅':'❌'),n,x!==undefined?('· '+x):'')
   const {w,d,errors}=await env();
   await ready(w);
   const G=w.AH.game, I=G._internals, $=s=>d.querySelector(s);
-  check('versão 3.1.0', w.AH.version==='3.1.0', w.AH.version);
+  check('versão 3.2.0', w.AH.version==='3.2.0', w.AH.version);
 
   $('#btnNew').click(); await wait(200);
   G.state().settings.speed=3;

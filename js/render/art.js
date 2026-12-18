@@ -121,34 +121,245 @@ function safeDraw(ctx, img, x, y, w, h) {
   } catch (e) { return false; }
 }
 
-/* ---------------- chuva ---------------- */
+/* ---------------- chuva em 3 camadas + gotas no vidro (v3.2) ---------------- */
 const drops = [];
+const RAIN_LAYERS = [
+  { share: 0.45, vMin: 55, vMax: 95, lenMin: 2, lenMax: 4, aMin: 0.10, aMax: 0.22 },   /* longe */
+  { share: 0.35, vMin: 120, vMax: 190, lenMin: 5, lenMax: 9, aMin: 0.18, aMax: 0.34 }, /* meio */
+  { share: 0.20, vMin: 230, vMax: 340, lenMin: 9, lenMax: 15, aMin: 0.26, aMax: 0.45 },/* perto */
+];
 function ensureDrops(n) {
   while (drops.length < n) {
+    const r = Math.random();
+    const layer = r < RAIN_LAYERS[0].share ? 0 : (r < RAIN_LAYERS[0].share + RAIN_LAYERS[1].share ? 1 : 2);
+    const L = RAIN_LAYERS[layer];
     drops.push({
+      layer,
       x: Math.random() * (ART.W + 120) - 60,
       y: Math.random() * ART.H,
-      v: 130 + Math.random() * 190,
-      len: 5 + Math.random() * 9,
-      a: 0.15 + Math.random() * 0.3,
+      v: L.vMin + Math.random() * (L.vMax - L.vMin),
+      len: L.lenMin + Math.random() * (L.lenMax - L.lenMin),
+      a: L.aMin + Math.random() * (L.aMax - L.aMin),
     });
   }
   if (drops.length > n) drops.length = n;
 }
 function drawRain(ctx, dt, level) {
   if (level <= 0) return;
-  ensureDrops(Math.round(30 + level * 110));
+  ensureDrops(Math.round(36 + level * 130));
   ctx.save();
   ctx.lineWidth = 1;
   for (const d of drops) {
     d.y += d.v * dt;
     d.x -= d.v * 0.16 * dt;
     if (d.y > ART.H + 10) { d.y = -12; d.x = Math.random() * (ART.W + 120) - 60; }
-    ctx.strokeStyle = 'rgba(198,222,255,' + (d.a * (0.5 + level * 0.6)).toFixed(3) + ')';
+    const tone = d.layer === 0 ? '140,170,220' : (d.layer === 1 ? '175,205,245' : '205,228,255');
+    ctx.strokeStyle = 'rgba(' + tone + ',' + (d.a * (0.5 + level * 0.6)).toFixed(3) + ')';
     ctx.beginPath();
     ctx.moveTo(d.x | 0, d.y | 0);
     ctx.lineTo((d.x - d.len * 0.16) | 0, (d.y - d.len) | 0);
     ctx.stroke();
+  }
+  ctx.restore();
+}
+/* gotas que nascem no vidro, esperam e escorrem acelerando, deixando rastro */
+const glassDrops = [];
+function drawGlassDrops(ctx, t, dt, level, reduce) {
+  if (level <= 0) return;
+  const WIN = { x: 298, y: 26, w: 154, h: 136 };
+  const target = reduce ? 5 : Math.round(6 + level * 10);
+  while (glassDrops.length < target) {
+    glassDrops.push({ x: WIN.x + 4 + Math.random() * (WIN.w - 8), y: WIN.y + Math.random() * 30,
+      wait: Math.random() * 3, v: 0, r: 1 + Math.random() * 1.4, trail: [] });
+  }
+  if (glassDrops.length > target) glassDrops.length = target;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(WIN.x, WIN.y, WIN.w, WIN.h); ctx.clip();
+  for (const g of glassDrops) {
+    if (!reduce) {
+      if (g.wait > 0) { g.wait -= dt; }
+      else {
+        g.v = Math.min(46, g.v + dt * 38);
+        g.y += g.v * dt;
+        g.x += Math.sin(t * 2 + g.r * 9) * dt * 2;
+        if (Math.random() < 0.5) g.trail.push({ x: g.x, y: g.y, a: 0.35 });
+      }
+      if (g.y > WIN.y + WIN.h - 4) {
+        g.x = WIN.x + 4 + Math.random() * (WIN.w - 8); g.y = WIN.y + 2 + Math.random() * 22;
+        g.wait = 0.6 + Math.random() * 3; g.v = 0; g.trail = [];
+      }
+    }
+    for (const tr of g.trail) {
+      tr.a -= dt * 0.25;
+      if (tr.a > 0) { ctx.fillStyle = 'rgba(190,220,255,' + tr.a.toFixed(3) + ')'; ctx.fillRect(tr.x | 0, tr.y | 0, 1, 2); }
+    }
+    g.trail = g.trail.filter(tr => tr.a > 0).slice(-14);
+    ctx.fillStyle = 'rgba(215,238,255,.75)';
+    ctx.fillRect((g.x - g.r / 2) | 0, (g.y - g.r) | 0, Math.max(1, g.r | 0), Math.max(2, (g.r * 1.6) | 0));
+    ctx.fillStyle = 'rgba(255,255,255,.9)';
+    ctx.fillRect(g.x | 0, (g.y - g.r) | 0, 1, 1);
+  }
+  /* reflexo quente do interior no vidro */
+  const rg = ctx.createLinearGradient(WIN.x, WIN.y, WIN.x + WIN.w, WIN.y + WIN.h);
+  rg.addColorStop(0, 'rgba(255,190,110,.07)');
+  rg.addColorStop(0.5, 'rgba(255,190,110,0)');
+  rg.addColorStop(1, 'rgba(140,180,255,.05)');
+  ctx.fillStyle = rg; ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
+  ctx.restore();
+}
+
+/* ---------------- céu/cidade ao longo da madrugada (v3.2) ---------------- */
+/* 0 = 22h, 1 = 06h; interpola o tom do exterior pela hora do relógio */
+export function nightPhase(timeStr, dawn) {
+  const parts = String(timeStr || '23:00').split(':');
+  let mins = (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+  if (mins < 12 * 60) mins += 24 * 60;              /* madrugada vira 24h+ */
+  const k = clamp((mins - 22 * 60) / (8 * 60), 0, 1);
+  return Math.max(k, clamp(dawn || 0, 0, 1) * 0.92);
+}
+function drawSkyline(ctx, t, o) {
+  if (o.blackout || o.title) return;
+  const phase = nightPhase(o.time, o.dawn);
+  const WIN = { x: 298, y: 26, w: 154, h: 136 };
+  ctx.save();
+  ctx.beginPath(); ctx.rect(WIN.x, WIN.y, WIN.w, WIN.h); ctx.clip();
+  /* véu azul frio que clareia para violeta/rosa perto do amanhecer */
+  const deep = 'rgba(16,24,58,' + (0.34 - phase * 0.20).toFixed(3) + ')';
+  ctx.fillStyle = deep; ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h * 0.72);
+  if (phase > 0.55) {
+    const g = ctx.createLinearGradient(0, WIN.y + WIN.h * 0.35, 0, WIN.y + WIN.h);
+    g.addColorStop(0, 'rgba(166,107,131,0)');
+    g.addColorStop(1, 'rgba(166,107,131,' + ((phase - 0.55) * 0.55).toFixed(3) + ')');
+    ctx.fillStyle = g; ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
+  }
+  /* janelinhas da cidade acendendo/apagando (determinístico, dessincronizado) */
+  const reduce = !!o.reduceMotion;
+  for (let i = 0; i < 42; i++) {
+    const bx = WIN.x + 8 + ((i * 37) % (WIN.w - 16));
+    const by = WIN.y + 52 + ((i * 23) % 74);
+    const cycle = reduce ? 0 : Math.floor((t + i * 7.3) / (5 + (i % 5) * 2.7));
+    const on = ((i * 31 + cycle * 17) % 10) < (phase > 0.8 ? 3 : 6);
+    if (!on) continue;
+    ctx.fillStyle = i % 4 === 0 ? 'rgba(135,175,197,.8)' : 'rgba(233,184,106,.85)';
+    ctx.fillRect(bx, by, 2, 3);
+  }
+  ctx.restore();
+}
+
+/* ---------------- iluminação quente localizada (v3.2) ---------------- */
+const LAMPS = [[92, 36], [225, 36], [355, 36]];
+function drawLighting(ctx, t, o) {
+  if (o.blackout) return;
+  const reduce = !!o.reduceMotion;
+  const amber = (o.upgrades && o.upgrades.decor >= 1) ? 1.25 : 1; /* luminárias âmbar */
+  ctx.save();
+  try { ctx.globalCompositeOperation = 'lighter'; } catch (e) {}
+  LAMPS.forEach((L, i) => {
+    const flick = reduce ? 1 : 1 + 0.018 * Math.sin(t * 1.9 + i * 2.1) + 0.012 * Math.sin(t * 5.7 + i);
+    /* 1. luz na parede (cone elíptico suave) */
+    let g = ctx.createRadialGradient(L[0], L[1] + 6, 4, L[0], L[1] + 26, 96);
+    g.addColorStop(0, 'rgba(246,168,86,' + (0.20 * amber * flick).toFixed(3) + ')');
+    g.addColorStop(0.55, 'rgba(244,185,101,' + (0.09 * amber * flick).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(244,185,101,0)');
+    ctx.fillStyle = g;
+    ctx.save(); ctx.translate(L[0], L[1] + 26); ctx.scale(1, 0.82); ctx.translate(-L[0], -(L[1] + 26));
+    ctx.fillRect(L[0] - 100, L[1] - 74, 200, 200); ctx.restore();
+    /* 2. brilho da lâmpada */
+    g = ctx.createRadialGradient(L[0], L[1], 1, L[0], L[1], 26);
+    g.addColorStop(0, 'rgba(255,226,161,' + (0.55 * amber * flick).toFixed(3) + ')');
+    g.addColorStop(0.4, 'rgba(255,213,138,' + (0.22 * amber * flick).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(255,213,138,0)');
+    ctx.fillStyle = g; ctx.fillRect(L[0] - 28, L[1] - 28, 56, 56);
+    /* 3. reflexo quente no balcão */
+    g = ctx.createRadialGradient(L[0], 210, 2, L[0], 210, 58);
+    g.addColorStop(0, 'rgba(249,190,112,' + (0.20 * amber * flick).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(249,190,112,0)');
+    ctx.fillStyle = g;
+    ctx.save(); ctx.translate(L[0], 210); ctx.scale(1, 0.16); ctx.translate(-L[0], -210);
+    ctx.fillRect(L[0] - 62, 150, 124, 120); ctx.restore();
+  });
+  /* contraste: interior dourado x exterior azul */
+  const warm = ctx.createRadialGradient(200, 120, 40, 200, 140, 330);
+  warm.addColorStop(0, 'rgba(244,185,101,.07)');
+  warm.addColorStop(1, 'rgba(244,185,101,0)');
+  ctx.fillStyle = warm; ctx.fillRect(0, 0, ART.W, ART.H);
+  ctx.restore();
+  ctx.save();
+  const cool = ctx.createLinearGradient(290, 0, ART.W, 0);
+  cool.addColorStop(0, 'rgba(64,90,128,0)');
+  cool.addColorStop(1, 'rgba(64,90,128,.14)');
+  ctx.fillStyle = cool; ctx.fillRect(290, 0, ART.W - 290, 190);
+  ctx.restore();
+}
+
+/* upgrades que aparecem no café (v3.2): máquina, banco, luzinhas, planta, pote */
+function drawUpgradeDecor(ctx, t, o) {
+  const up = o.upgrades || {};
+  if (o.blackout) return;
+  const reduce = !!o.reduceMotion;
+  ctx.save();
+  if (up.decor >= 1) { /* fio de luzinhas âmbar */
+    for (let i = 0; i < 15; i++) {
+      const x = 24 + i * 31, y = 12 + Math.sin(i * 1.1) * 4 + (i % 2) * 3;
+      const tw = reduce ? 0.8 : 0.62 + 0.3 * Math.sin(t * 2.4 + i * 1.7);
+      ctx.fillStyle = 'rgba(255,205,120,' + (0.25 * tw).toFixed(3) + ')';
+      ctx.fillRect(x - 3, y - 3, 7, 7);
+      ctx.fillStyle = 'rgba(255,226,161,' + tw.toFixed(3) + ')';
+      ctx.fillRect(x, y, 2, 2);
+    }
+  }
+  if (up.tables >= 1) { /* banco junto à janela */
+    ctx.fillStyle = '#3a2430'; ctx.fillRect(306, 200, 138, 6);
+    ctx.fillStyle = '#573425'; ctx.fillRect(306, 197, 138, 4);
+    ctx.fillStyle = '#875538'; ctx.fillRect(306, 197, 138, 2);
+    ctx.fillStyle = '#291913'; ctx.fillRect(312, 205, 5, 7); ctx.fillRect(432, 205, 5, 7);
+    if (up.tables >= 2) { ctx.fillStyle = '#7b4a5e'; ctx.fillRect(322, 191, 26, 7); ctx.fillRect(392, 191, 26, 7);
+      ctx.fillStyle = '#9a6478'; ctx.fillRect(322, 191, 26, 2); ctx.fillRect(392, 191, 26, 2); }
+  }
+  if (up.decor >= 2) { /* planta no parapeito + foto na parede */
+    ctx.fillStyle = '#8a4a3a'; ctx.fillRect(438, 156, 12, 9);
+    ctx.fillStyle = '#4c9a70';
+    [[442, 146], [438, 150], [448, 149], [444, 142], [450, 154]].forEach(p => ctx.fillRect(p[0], p[1], 4, 6));
+    ctx.fillStyle = '#c9a15b'; ctx.fillRect(148, 92, 22, 17);
+    ctx.fillStyle = '#302039'; ctx.fillRect(150, 94, 18, 13);
+    ctx.fillStyle = '#f4b965'; ctx.fillRect(154, 99, 3, 5); ctx.fillRect(161, 98, 3, 6);
+    ctx.fillStyle = '#ff8fb3'; ctx.fillRect(157, 96, 2, 2);
+  }
+  if (up.machine >= 1) { /* máquina de espresso no canto do balcão */
+    const mx = 424, my = 176;
+    ctx.fillStyle = '#4a3550'; ctx.fillRect(mx, my, 46, 30);
+    ctx.strokeStyle = '#120f1d'; ctx.strokeRect(mx + 0.5, my + 0.5, 45, 29);
+    ctx.fillStyle = up.machine >= 3 ? '#c9a15b' : '#8a8a98'; ctx.fillRect(mx + 3, my + 3, 40, 5);
+    ctx.fillStyle = '#3d2c3a'; ctx.fillRect(mx + 6, my + 12, 14, 10);
+    ctx.fillStyle = '#120f1d'; ctx.fillRect(mx + 9, my + 22, 8, 4);
+    ctx.fillStyle = '#f2dfc8'; ctx.fillRect(mx + 8, my + 26, 10, 5); /* xícara */
+    const blink = reduce ? true : (Math.sin(t * 3.2) > -0.4);
+    ctx.fillStyle = blink ? '#9ad1a3' : '#4a7a55'; ctx.fillRect(mx + 34, my + 12, 3, 3);
+    ctx.fillStyle = '#ffb347'; ctx.fillRect(mx + 34, my + 18, 3, 3);
+    if (!reduce) { /* vapor da máquina */
+      for (let i = 0; i < 3; i++) {
+        const ph = (t * 0.55 + i / 3) % 1;
+        ctx.globalAlpha = 0.32 * (1 - ph);
+        ctx.fillStyle = '#e8f2ff';
+        ctx.fillRect(mx + 11 + Math.sin((ph * 5) + i) * 2, my + 22 - ph * 20, 2, 3);
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+  if (up.decor >= 3) { /* pote de gorjetas enchendo ao longo da noite */
+    const fill = clamp(o.tipJar || 0, 0, 1);
+    ctx.fillStyle = 'rgba(190,220,255,.30)'; ctx.fillRect(398, 188, 14, 18);
+    ctx.fillStyle = '#f4b965'; ctx.fillRect(399, 205 - Math.round(fill * 13), 12, Math.round(fill * 13));
+    ctx.strokeStyle = 'rgba(242,223,200,.65)'; ctx.strokeRect(398.5, 188.5, 13, 17);
+  }
+  if (o.specialName) { /* plaquinha do especial da noite na parede */
+    ctx.fillStyle = '#1e3328'; ctx.fillRect(138, 126, 58, 30);
+    ctx.strokeStyle = '#875538'; ctx.strokeRect(138.5, 126.5, 57, 29);
+    ctx.fillStyle = '#ffd27a';
+    ctx.font = '7px "Courier New", monospace';
+    ctx.fillText('★ ESPECIAL', 144, 137);
+    ctx.fillStyle = 'rgba(242,223,200,.95)';
+    ctx.fillText(String(o.specialName).slice(0, 14), 144, 148);
   }
   ctx.restore();
 }
@@ -232,10 +443,25 @@ function drawCharacter(ctx, id, expr, pos, dim, t, o) {
     if (k > 1.2) col = 3 - Math.min(3, Math.floor((k - 1.2) / 0.13));
   } else if (!reduce) {
     const speaking = o && o.speaker === id && o.typing;
-    const blinkCycle = (t + hashId(id) * 0.37) % 3.6;
+    const blinkPeriod = 3.1 + (hashId(id) % 5) * 0.33;         /* piscar dessincronizado */
+    const blinkCycle = (t + hashId(id) * 0.53) % blinkPeriod;
     if (speaking) col = 5 + (Math.floor(t * 7) % 2);          /* falar */
     else if (blinkCycle < 0.15) col = 4;                       /* piscar */
-    else col = Math.floor(t / 0.45 + hashId(id)) % 4;          /* idle/respiração */
+    else col = Math.floor(t / (0.4 + (hashId(id) % 4) * 0.05) + hashId(id)) % 4; /* respiração */
+  }
+  /* trejeito exclusivo de cada cliente (v3.2): janela curta a cada ciclo próprio */
+  let qx = 0, qy = 0, quirkOn = false;
+  if (!reduce && !walking && !(a.react && t - a.reactAt < 1.6)) {
+    const period = 8 + (hashId(id) % 7) * 1.6;
+    const ph = (t + hashId(id) * 1.31) % period;
+    quirkOn = ph < 0.9;
+    if (quirkOn) {
+      const k = Math.sin((ph / 0.9) * Math.PI);
+      if (id === 'mochi') qy = -Math.round(k * 2);            /* balança nos pés */
+      else if (id === 'nina' || id === 'cinthya') qx = Math.round(k); /* olha p/ janela / desvia o olhar */
+      else if (id === 'rafa') qy = -Math.round(k);            /* inclina o chapéu */
+      else qy = Math.round(k * 0.6);                          /* ajusta fone/óculos/barba */
+    }
   }
 
   ctx.save();
@@ -243,8 +469,9 @@ function drawCharacter(ctx, id, expr, pos, dim, t, o) {
   ctx.fillStyle = 'rgba(0,0,0,.25)';
   ctx.fillRect((x - 16 + 2) | 0, 221, 26, 4);
   ctx.globalAlpha = baseAlpha;
-  const dx = (x - 16 - m.ax) | 0, dy = (224 - m.ay) | 0;
+  const dx = (x - 16 - m.ax + qx) | 0, dy = (224 - m.ay + qy) | 0;
   const drew = sheetFrame(ctx, id, row, col, dx, dy);
+  if (quirkOn) drawQuirkAccent(ctx, id, x + qx, dy, baseAlpha);
   if (!drew) safeDraw(ctx, ART.sprite(id, expr), dx, dy);
   /* transição de expressão (crossfade curto) */
   if (!reduce && !walking && a.prevExpr && t - a.exprAt < 0.28) {
@@ -253,6 +480,20 @@ function drawCharacter(ctx, id, expr, pos, dim, t, o) {
   ctx.restore();
 }
 
+/* detalhe pixel do trejeito: fone, brilho nos óculos, orelha, chapéu, barba */
+function drawQuirkAccent(ctx, id, cx, topY, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const hy = topY + 14;
+  if (id === 'lina') { ctx.fillStyle = '#ff8fb3'; ctx.fillRect(cx - 13, hy, 3, 6); ctx.fillRect(cx + 10, hy, 3, 6); }
+  else if (id === 'theo' || id === 'cida') { ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fillRect(cx + 4, hy + 3, 2, 2); }
+  else if (id === 'mochi') { ctx.fillStyle = '#ffd6df'; ctx.fillRect(cx - 11, topY + 4, 3, 5); ctx.fillRect(cx + 8, topY + 4, 3, 5); }
+  else if (id === 'rafa') { ctx.fillStyle = '#f4b965'; ctx.fillRect(cx - 12, topY + 12, 24, 2); }
+  else if (id === 'icaro') { ctx.fillStyle = '#e8e2d8'; ctx.fillRect(cx - 2, hy + 12, 4, 5); }
+  else if (id === 'nina') { ctx.fillStyle = 'rgba(190,220,255,.8)'; ctx.fillRect(cx + 9, hy + 2, 2, 2); }
+  else if (id === 'cinthya') { ctx.fillStyle = '#c9a3d9'; ctx.fillRect(cx - 1, hy + 10, 3, 3); }
+  ctx.restore();
+}
 function drawLeaving(ctx, t, o) {
   if (o && o.reduceMotion) { leaving = []; return; }
   leaving = leaving.filter(L => t - L.at < 1.1);
@@ -282,6 +523,19 @@ function drawAmbient(ctx, t, o) {
     /* Madruga: rabo balança e pisca sobre o gato do balcão */
     const cf = reduce ? 0 : (Math.floor(t / 0.55) % 4);
     try { ctx.drawImage(amb, cf * 64, 32, 64, 32, 72, 181, 60, 30); } catch (e) {}
+  }
+  if (!o.blackout) {
+    /* vapor subindo das xícaras (procedural, além do sheet de ambiente) */
+    [300, 322, 356, 442].forEach((cx, i) => {
+      for (let j = 0; j < 3; j++) {
+        const ph = reduce ? 0.35 : ((t * 0.4 + i * 0.23 + j / 3) % 1);
+        ctx.save();
+        ctx.globalAlpha = 0.30 * (1 - ph);
+        ctx.fillStyle = '#f4ead8';
+        ctx.fillRect(cx - 4 + Math.sin(ph * 6 + i + j) * 3, 196 - ph * 26, 2, 4);
+        ctx.restore();
+      }
+    });
   }
   if (reduce || o.blackout) return;
   /* luz quente das lâmpadas tremulando de leve */
@@ -355,6 +609,8 @@ ART.drawScene = function (ctx, t, o) {
     }
   }
 
+  drawSkyline(ctx, t, o);
+
   /* personagens (atrás do balcão) */
   const chars = o.chars || [];
   const used = {};
@@ -380,6 +636,8 @@ ART.drawScene = function (ctx, t, o) {
   const frontImg = ART.imgs[BG[FRONT_KEY[bgKey]]];
   if (frontImg) { try { ctx.drawImage(frontImg, -3 - par * 0.7, 0, ART.W + 6, ART.H); } catch (e) { safeDraw(ctx, frontImg, 0, 0); } }
   drawAmbient(ctx, t, o);
+  drawUpgradeDecor(ctx, t, o);
+  drawLighting(ctx, t, o);
 
   /* decoração conquistada (vaso da Cida, pôster da Lina) */
   if (!o.blackout) {
@@ -387,8 +645,10 @@ ART.drawScene = function (ctx, t, o) {
     if (o.decor && o.decor.poster) safeDraw(ctx, ART.imgs[BG.poster], 0, 0);
   }
 
-  /* chuva */
-  drawRain(ctx, dt, o.blackout ? 0 : rainLevel(o.weather) * (reduce ? 0.35 : 1));
+  /* chuva em camadas + gotas escorrendo no vidro */
+  const rainLvl = o.blackout ? 0 : rainLevel(o.weather) * (reduce ? 0.35 : 1);
+  drawRain(ctx, dt, rainLvl);
+  drawGlassDrops(ctx, t, dt, rainLvl, reduce);
 
   /* relógio */
   drawClockHands(ctx, o.time, t, reduce);

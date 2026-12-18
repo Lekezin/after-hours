@@ -1,5 +1,5 @@
 /* modais: cadernos, notas, estoque, ajustes e tutorial */
-import { $, esc, clamp } from '../core/utils.js';
+import { $, esc, clamp, icon } from '../core/utils.js';
 import { store } from '../core/state.js';
 import { SAVE_KEY, storeDel, saveNow } from '../systems/save.js';
 import { AUD } from '../systems/audio.js';
@@ -30,6 +30,7 @@ export function clientsHTML(){
       '<div class="cc-role">'+esc(ch.role)+'</div>'+
       '<div class="cc-bar"><i style="width:'+clamp(v/12*100,0,100)+'%"></i></div>'+
       '<div class="cc-known">'+(known.length?('🔑 '+known.map(esc).join(' · ')):'ainda não te contou o segredo')+'</div>'+
+      (memoryNote(store.S,k)?'<div class="cc-known">📔 '+esc(memoryNote(store.S,k))+'</div>':'')+
       '</div></div>';
   });
   return h+'</div><p class="modal-note">Confiança sobe com escolhas boas e bebidas certeiras. Acima de 9, cada pessoa tem seu final próprio.</p>';
@@ -44,7 +45,8 @@ export function recipesHTML(){
       h+='<div class="recipe-card found'+(r.secret?' secret':'')+'">'+
         '<div class="rc-head">'+icon(D.BASES[r.base].icon,20)+'<b>'+esc(r.name)+'</b>'+(r.secret?'<span class="rc-sec">secreta</span>':'')+(r.bonus?'<span class="rc-sec bonus">bônus</span>':'')+'</div>'+
         '<div class="rc-base">'+esc(D.BASES[r.base].name)+' + '+r.ings.map(function(i){ return esc(D.ING[i].name); }).join(' + ')+'</div>'+
-        '<div class="rc-desc">'+esc(r.desc)+'</div></div>';
+        '<div class="rc-desc">'+esc(r.desc)+'</div>'+
+        (function(){ var m=masteryFor(store.S,r.id); return m.count?'<div class="rc-desc rp-mastery">domínio: '+esc(m.label)+' · '+m.count+' preparo(s)'+(m.nextAt?' · próximo nível aos '+m.nextAt:' · nível máximo')+'</div>':''; })()+'</div>';
     } else if(show){
       h+='<div class="recipe-card hinted">'+
         '<div class="rc-head">'+icon(D.BASES[r.base].icon,20)+'<b>???</b><span class="rc-sec">pista</span></div>'+
@@ -110,6 +112,7 @@ export function settingsHTML(){
       '<button class="btn small'+sel(2)+'" data-speed="2">rápido</button>'+
       '<button class="btn small'+sel(3)+'" data-speed="3">instantâneo</button></span></div>'+
     '<div class="set-row"><span>Reduzir animações</span><button class="btn small" id="setMotion">'+(s.reduceMotion?'ON':'OFF')+'</button></div>'+
+    '<div class="set-row"><span>Modo tranquilo (sem paciência)</span><button class="btn small" id="setCalm">'+(s.calmMode?'ON':'OFF')+'</button></div>'+
     '<div class="set-row"><span>Progresso</span><button class="btn small danger" id="setReset">apagar save</button></div>'+
     '<p class="modal-note">'+(store.storageOK?'Salvamento ativo no navegador (localStorage).':'⚠ Este preview bloqueia armazenamento: o progresso vale só nesta sessão. Abra o arquivo no navegador para salvar de verdade.')+'</p>'+
     '</div>';
@@ -124,6 +127,7 @@ export function bindSettings(){
     b.onclick=function(){ s.speed=parseInt(this.getAttribute('data-speed'),10); saveNow(true); openModal('Ajustes',settingsHTML()); bindSettings(); };
   });
   var mo=$('setMotion'); if(mo) mo.onclick=function(){ s.reduceMotion=!s.reduceMotion; saveNow(true); openModal('Ajustes',settingsHTML()); bindSettings(); };
+  var ca=$('setCalm'); if(ca) ca.onclick=function(){ s.calmMode=!s.calmMode; saveNow(true); openModal('Ajustes',settingsHTML()); bindSettings(); };
   var r=$('setReset'); if(r) r.onclick=function(){
     if(confirm('Apagar o progresso e começar do zero?')){ storeDel(SAVE_KEY); store.S=null; closeModal(); goTitle(); }
   };
@@ -144,7 +148,7 @@ export function tutorialHTML(){
    ========================================================= */
 
 /* ===== v3: gestão, habilidades, galeria, slots ===== */
-import { ensureV3, UPGRADES, SKILLS, ACHIEVEMENTS, money, itemPrice, buyItem, upgradeCost, buyUpgrade, learnSkill, xpForLevel, checkAchievements } from '../systems/management.js';
+import { ensureV3, UPGRADES, SKILLS, ACHIEVEMENTS, money, itemPrice, buyItem, upgradeCost, buyUpgrade, learnSkill, xpForLevel, checkAchievements, masteryFor, memoryNote, specialForNight } from '../systems/management.js';
 import { saveSlot, loadSlot, slotInfo, deleteSlot } from '../systems/save.js';
 import { updateHUD, toast } from './hud.js';
 
@@ -152,7 +156,9 @@ export function managementHTML(){
   ensureV3(store.S);
   var S=store.S, c=S.cafe;
   var h='<div class="mgmt"><div class="mgmt-top">💰 Caixa <b>'+money(c.money)+'</b> · ⭐ Reputação <b>'+Math.round(c.reputation)+'/100</b> · ☕ Barista nível <b>'+S.barista.level+'</b> ('+S.barista.xp+'/'+xpForLevel(S.barista.level)+' XP)'+(S.barista.skillPoints?' · <b>'+S.barista.skillPoints+' ponto(s) de habilidade</b>':'')+'</div>';
-  h+='<h3 class="st-title">Upgrades do café</h3>';
+  var sp=specialForNight(S);
+  if(sp) h+='<div class="mgmt-top">★ Especial da noite: <b>'+esc(sp.recipe.name)+'</b> — gorjeta maior e reputação extra ao servir'+(sp.served?' · já servido '+sp.served+'x hoje':'')+'</div>';
+  h+='<h3 class="st-title">Upgrades do café (aparecem no cenário)</h3>';
   Object.keys(UPGRADES).forEach(function(id){
     var u=UPGRADES[id], lvl=c.upgrades[id]||0, cost=upgradeCost(S,id);
     h+='<div class="shop-row"><span>'+u.icon+' <b>'+esc(u.name)+'</b> nível '+lvl+'/3<br><small>'+esc(lvl<3?u.desc[lvl]:'máximo alcançado')+'</small></span>'+

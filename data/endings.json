@@ -21,7 +21,7 @@
       "title": "O Bilhete Sem Nome",
       "sub": "final secreto",
       "body": {
-        "$expr": "[ 'Você aprendeu as cinco receitas que o Sr. Aldo deixou em bilhetes. Aprendeu também que nenhuma delas era sobre bebida: eram sobre o que dizer quando não se sabe o que dizer.', 'Na manhã seguinte, você encontra um envelope na caixa de correio do café. Sem remetente. Dentro, um molho de chaves e uma linha: \"O café é seu. Sempre foi. Eu só estava segurando a porta até você chegar.\"', 'Você pendura o bilhete na parede, ao lado do cartaz da Lina, e escreve embaixo, na sua letra: \"Aberto de madrugada. Sempre.\"' ]"
+        "$expr": "[ 'Você aprendeu as cinco receitas que o Sr. Aldo deixou em bilhetes. Aprendeu também que nenhuma delas era sobre bebida: eram sobre o que dizer quando não se sabe o que dizer.', 'Na manhã seguinte, você encontra um envelope na caixa de correio do café. Sem remetente. Dentro, um molho de chaves e uma linha: \"O café é seu. Sempre foi. Eu só estava segurando a porta até você chegar.\"', 'Você pendura o bilhete na parede, ao lado do cartaz da Lina, e escreve embaixo, na sua letra: \"Aberto de madrugada. Sempre.\"' ].concat((S.flags && S.flags.lousa_viva) ? ['No canto da lousa, as frases continuam lá, sem assinatura: você chegou até aqui. isso já é muito. E amanhã, se não chegar, a gente espera aqui.'] : [])"
       }
     },
     {
@@ -33,7 +33,7 @@
       "title": "Oito Luzes",
       "sub": "sobre a noite em que nenhuma das oito cadeiras ficou vazia",
       "body": {
-        "$expr": "[\"Quando o sol tocou a janela, ninguém tinha levantado.\", \"A quadrinista e a poeta liam os trabalhos uma da outra. O enfermeiro e a florista brigavam sobre manjericão. A violoncelista dormia encostada na poeta. O motorista e o professor jogavam xadrez sem tabuleiro. A gatinha de laço verde-menta distribuía os últimos marshmallows.\", \"E atrás do balcão, alguém entendeu: o café não vende madrugada. Ele guarda companhia.\", \"Confirmação do Sr. Aldo: 8 cadeiras ocupadas; 0 despedidas.\"]"
+        "$expr": "[\"Quando o sol tocou a janela, ninguém tinha levantado.\", \"A quadrinista e a poeta liam os trabalhos uma da outra. O enfermeiro e a florista brigavam sobre manjericão. A violoncelista dormia encostada na poeta. O motorista e o professor jogavam xadrez sem tabuleiro. A gatinha de laço verde-menta distribuía os últimos marshmallows.\", \"E atrás do balcão, alguém entendeu: o café não vende madrugada. Ele guarda companhia.\", \"Confirmação do Sr. Aldo: 8 cadeiras ocupadas; 0 despedidas.\"].concat((S.flags && S.flags.lousa_viva) ? ['No canto da lousa, as frases continuam lá, sem assinatura: você chegou até aqui. isso já é muito. E amanhã, se não chegar, a gente espera aqui.'] : [])"
       }
     },
     {
@@ -105,7 +105,7 @@
       "title": "A Mesa de Sempre",
       "sub": "final de grupo",
       "body": {
-        "$expr": "[ 'Nada virou manchete. Lina desenha, Theo trabalha, Nina estuda, Rafa dirige, Cida rega o manjericão, Ícaro ensina. A vida não resolve — ela continua.', 'Mas toda quinta-feira, sem combinar, alguém aparece às 23h. Depois outro. No fim do mês, a mesa do canto está sempre cheia.', 'Você aprende que \"comunidade\" é uma palavra grande para uma coisa pequena: gente que sabe a sua hora e aparece.' ]"
+        "$expr": "[ 'Nada virou manchete. Lina desenha, Theo trabalha, Nina estuda, Rafa dirige, Cida rega o manjericão, Ícaro ensina. A vida não resolve — ela continua.', 'Mas toda quinta-feira, sem combinar, alguém aparece às 23h. Depois outro. No fim do mês, a mesa do canto está sempre cheia.', 'Você aprende que \"comunidade\" é uma palavra grande para uma coisa pequena: gente que sabe a sua hora e aparece.' ].concat((S.flags && S.flags.lousa_viva) ? ['No canto da lousa, as frases continuam lá, sem assinatura: você chegou até aqui. isso já é muito. E amanhã, se não chegar, a gente espera aqui.'] : [])"
       }
     },
     {

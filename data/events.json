@@ -2669,6 +2669,1681 @@
       "when": {
         "$expr": "!!S.flags.theo_abriu && H.rel(S,'theo')>=10"
       }
+    },
+    {
+      "id": "ev32_janela_acesa",
+      "title": "A janela sempre acesa",
+      "night": 2,
+      "scene": {
+        "time": "01:12",
+        "cast": [
+          {
+            "id": "nina",
+            "expr": "neutro",
+            "pos": "center"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Do outro lado da rua, no terceiro andar, uma janela está acesa. Estava acesa ontem também. E anteontem, se a sua memória não estiver inventando."
+              },
+              {
+                "w": "nina",
+                "t": "Você também repara nela? Eu conto as noites por aquela luz.",
+                "e": "neutro"
+              },
+              {
+                "w": "narrador",
+                "t": "A luz pisca uma vez, como quem responde sem querer."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Acenar discretamente para a janela",
+                "fx": {
+                  "nina": 1
+                },
+                "flag": "ev32_janela_acenou",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Você levanta a mão, meio escondido atrás do balcão. Três segundos depois, a luz apaga e acende de novo."
+                  },
+                  {
+                    "w": "nina",
+                    "t": "Ela respondeu. Agora somos três acordados combinando de não dormir.",
+                    "e": "sorriso"
+                  }
+                ]
+              },
+              {
+                "t": "Só olhar, sem interferir",
+                "fx": {},
+                "flag": "ev32_janela_olhou",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Você volta para as xícaras. Algumas luzes a gente só acompanha de longe, e já basta."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32_chuva_para",
+      "title": "A chuva parou",
+      "night": 3,
+      "scene": {
+        "time": "02:40",
+        "cast": [
+          {
+            "id": "theo",
+            "expr": "neutro",
+            "pos": "left"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "A chuva para de repente, no meio de uma frase que ninguém estava dizendo. O silêncio entra pela fresta da porta e senta no balcão."
+              },
+              {
+                "w": "theo",
+                "t": "Estranho, né? A gente reclama da chuva, mas quando ela para…",
+                "e": "neutro"
+              },
+              {
+                "w": "narrador",
+                "t": "Lá fora, as poças seguram o neon do letreiro sem tremer."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Abrir a porta um instante para ouvir a rua molhada",
+                "fx": {
+                  "theo": 1
+                },
+                "flag": "ev32_porta_abriu",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "O ar frio entra com cheiro de asfalto e café. Um ônibus passa longe, sem pressa de existir."
+                  },
+                  {
+                    "w": "theo",
+                    "t": "Pronto. Agora pode voltar a chover.",
+                    "e": "sorriso"
+                  }
+                ]
+              },
+              {
+                "t": "Ficar no quentinho e aproveitar o silêncio",
+                "fx": {},
+                "flag": "ev32_silencio",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Você encosta no balcão e não faz nada por um minuto inteiro. É o melhor minuto da noite."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32_guarda_chuva",
+      "title": "Guarda-chuva esquecido",
+      "night": 4,
+      "scene": {
+        "time": "00:55",
+        "cast": [
+          {
+            "id": "mochi",
+            "expr": "feliz",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Encostado na porta, um guarda-chuva amarelo que não é de nenhum cliente que você conheça. Ainda pingando, como se tivesse acabado de chegar sozinho."
+              },
+              {
+                "w": "mochi",
+                "t": "Ele tá esperando alguém. Guarda-chuva também tem rota, sabia?",
+                "e": "feliz"
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Deixar no suporte, com um bilhete: 'seu guarda-chuva tá aqui'",
+                "fx": {
+                  "mochi": 1
+                },
+                "flag": "ev32_guarda_bilhete",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Você escreve o bilhete com a letra mais legível que a madrugada permite e prende no cabo."
+                  },
+                  {
+                    "w": "mochi",
+                    "t": "Amanhã ele volta pra casa. Eu sinto essas coisas.",
+                    "e": "feliz"
+                  }
+                ]
+              },
+              {
+                "t": "Usar para buscar o Madruga na marquise",
+                "fx": {},
+                "flag": "ev32_guarda_gato",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "O gato aceita a carona com a dignidade de quem nunca precisou dela."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32_neblina",
+      "title": "Madrugada de neblina",
+      "night": 5,
+      "scene": {
+        "time": "03:10",
+        "cast": [
+          {
+            "id": "cinthya",
+            "expr": "neutro",
+            "pos": "center"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "A neblina encosta no vidro e apaga a rua. O café vira uma ilha com letreiro, flutuando em nada."
+              },
+              {
+                "w": "cinthya",
+                "t": "Noites assim, o mundo fica do tamanho da sala. Eu gosto.",
+                "e": "neutro"
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Desenhar um coração no vidro embaçado",
+                "fx": {
+                  "cinthya": 1
+                },
+                "flag": "ev32_neblina_coracao",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Seu dedo risca o vidro e a rua aparece num coração torto."
+                  },
+                  {
+                    "w": "cinthya",
+                    "t": "Poesia involuntária. Vou fingir que não vi para não estragar.",
+                    "e": "sorriso"
+                  }
+                ]
+              },
+              {
+                "t": "Limpar um círculo no vidro para vigiar a rua",
+                "fx": {},
+                "flag": "ev32_neblina_circulo",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Pelo círculo limpo, só neblina e um poste aceso. O café segue sendo o lugar mais real da cidade."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32_ultimo_onibus",
+      "title": "O último ônibus",
+      "night": 6,
+      "scene": {
+        "time": "00:20",
+        "cast": [
+          {
+            "id": "rafa",
+            "expr": "cansado",
+            "pos": "left"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "O último ônibus passa sem parar, jogando luz amarela nas poças. Alguém no ponto abaixa a mão devagar."
+              },
+              {
+                "w": "rafa",
+                "t": "Conheço essa sensação. A mão abaixando é a parte que ninguém vê.",
+                "e": "cansado"
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Acenar para a pessoa do ponto entrar e se aquecer",
+                "fx": {
+                  "rafa": 1
+                },
+                "flag": "ev32_onibus_entrou",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "A pessoa entra, pede o mais barato do cardápio e fica até a chuva diminuir. Não diz o nome. Não precisa."
+                  },
+                  {
+                    "w": "rafa",
+                    "t": "É por isso que esse lugar não fecha.",
+                    "e": "sorriso"
+                  }
+                ]
+              },
+              {
+                "t": "Deixar a luz da porta acesa, só por garantia",
+                "fx": {},
+                "flag": "ev32_onibus_luz",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Você confere o letreiro duas vezes. Quem precisar, que encontre o caminho."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32_cafe_vazio",
+      "title": "Intervalo de café vazio",
+      "night": 7,
+      "scene": {
+        "time": "03:33",
+        "cast": [
+          {
+            "id": "icaro",
+            "expr": "neutro",
+            "pos": "center"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Por alguns minutos, ninguém entra, ninguém pede, ninguém precisa de nada. Só você, o vapor e o relógio atrasado."
+              },
+              {
+                "w": "icaro",
+                "t": "Aproveita. Silêncio assim é intervalo de concerto: faz parte da música.",
+                "e": "neutro"
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Preparar uma xícara para você, sem pressa nenhuma",
+                "fx": {
+                  "icaro": 1
+                },
+                "flag": "ev32_xicara_propria",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Você se serve como serve os outros: com cuidado. A primeira colherada tem gosto de folga."
+                  },
+                  {
+                    "w": "icaro",
+                    "t": "Aí está. O barista também é cliente.",
+                    "e": "sorriso"
+                  }
+                ]
+              },
+              {
+                "t": "Limpar o balcão cantarolando baixinho",
+                "fx": {},
+                "flag": "ev32_balcao_limpo",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "O pano desliza, a madeira brilha, e a madrugada parece um pouco mais sua."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32_primeira_luz",
+      "title": "Primeira luz",
+      "night": 8,
+      "scene": {
+        "time": "05:12",
+        "cast": [
+          {
+            "id": "cida",
+            "expr": "sorriso",
+            "pos": "left"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "No canto do céu, atrás dos prédios, uma faixa violeta começa a se insinuar. A noite percebe e finge que não."
+              },
+              {
+                "w": "cida",
+                "t": "Olha lá, menino. Todo dia ela volta, mesmo quando a gente jura que não vai.",
+                "e": "sorriso"
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Ficar na janela com a Dona Cida até clarear mais",
+                "fx": {
+                  "cida": 1
+                },
+                "flag": "ev32_luz_janela",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Vocês não falam nada. A faixa violeta vira rosa, depois dourada nas bordas."
+                  },
+                  {
+                    "w": "cida",
+                    "t": "Pronto. Agora pode fechar. O dia já sabe o caminho.",
+                    "e": "feliz"
+                  }
+                ]
+              },
+              {
+                "t": "Anotar a hora no caderno, como um registro",
+                "fx": {},
+                "flag": "ev32_luz_anotou",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "05:12. Você escreve e sublinha. Algumas coisas merecem ata."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32_foto_parede",
+      "title": "A foto que falta",
+      "night": 9,
+      "scene": {
+        "time": "01:47",
+        "cast": [
+          {
+            "id": "lina",
+            "expr": "neutro",
+            "pos": "left"
+          },
+          {
+            "id": "theo",
+            "expr": "neutro",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Lina olha para a parede atrás do balcão, onde sobra um espaço vazio entre o quadro e a prateleira."
+              },
+              {
+                "w": "lina",
+                "t": "Falta uma foto aqui. De todo mundo. Um dia a gente tira.",
+                "e": "neutro"
+              },
+              {
+                "w": "theo",
+                "t": "Eu trago a câmera. Você traz a coragem de aparecer nela.",
+                "e": "sorriso"
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Prometer: na próxima noite de festa, foto de todo mundo",
+                "fx": {
+                  "lina": 1,
+                  "theo": 1
+                },
+                "flag": "ev32_foto_promessa",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Você mede o espaço com a mão aberta, como quem já está pendurando."
+                  },
+                  {
+                    "w": "lina",
+                    "t": "Fechado. E você aparece também, barista. Sem fugir para trás da máquina.",
+                    "e": "feliz"
+                  }
+                ]
+              },
+              {
+                "t": "Dizer que o espaço vazio também conta uma história",
+                "fx": {},
+                "flag": "ev32_foto_vazio",
+                "say": [
+                  {
+                    "w": "theo",
+                    "t": "Conta. Mas foto conta melhor.",
+                    "e": "neutro"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_apagao_chuva",
+      "title": "Apagão da chuva",
+      "night": 4,
+      "scene": {
+        "time": "02:14",
+        "cast": [
+          {
+            "id": "lina",
+            "expr": "neutro",
+            "pos": "left"
+          },
+          {
+            "id": "theo",
+            "expr": "neutro",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "A chuva aperta, o poste da esquina pisca e o café inteiro apaga de uma vez."
+              },
+              {
+                "w": "lina",
+                "t": "Não. Não não não. Eu tava no meio de uma página."
+              },
+              {
+                "w": "theo",
+                "t": "Calma. Ninguém tá sangrando. É só escuro com cheiro de café."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Acender as velas do estoque",
+                "fx": {
+                  "lina": 1,
+                  "theo": 1
+                },
+                "flag": "apagao_velas",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Você acende três velas no balcão. O café vira uma cabaninha de luz no meio da tempestade."
+                  },
+                  {
+                    "w": "lina",
+                    "t": "Tá. Assim até que dá pra desenhar. Sombra dramática de graça."
+                  }
+                ]
+              },
+              {
+                "t": "Esperar no escuro, ouvindo a chuva",
+                "fx": {},
+                "flag": "apagao_escuro",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Ninguém fala por um minuto inteiro. Só a chuva no vidro e a xícara quente na mão."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_maquina_engasga",
+      "title": "A máquina engasga",
+      "night": 2,
+      "scene": {
+        "time": "01:05",
+        "cast": [
+          {
+            "id": "rafa",
+            "expr": "neutro",
+            "pos": "left"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "A máquina de espresso faz um barulho de quem engoliu uma colher. Depois, silêncio."
+              },
+              {
+                "w": "rafa",
+                "t": "Ela tá pedindo aposentadoria, barista."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Dar o tapinha certeiro do Sr. Aldo",
+                "fx": {
+                  "rafa": 1
+                },
+                "flag": "maquina_tapinha",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Um tapinha do lado esquerdo, como manda a tradição. A máquina tosse, cospe vapor e volta a trabalhar."
+                  },
+                  {
+                    "w": "rafa",
+                    "t": "Isso aí é mecânica ou é carinho? Porque funcionou."
+                  }
+                ]
+              },
+              {
+                "t": "Desligar e fazer café coado",
+                "fx": {},
+                "flag": "maquina_coado",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Café coado, devagar, do jeito antigo. A madrugada nem percebe a diferença."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_radio_333",
+      "title": "O rádio das 3:33",
+      "night": 5,
+      "scene": {
+        "time": "03:33",
+        "cast": [
+          {
+            "id": "nina",
+            "expr": "neutro",
+            "pos": "left"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Às 3:33, o rádio velho liga sozinho. Um piano sem nome, sem locutor, sem pressa."
+              },
+              {
+                "w": "nina",
+                "t": "Eu conheço essa música. Não sei de onde, mas conheço."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Deixar tocar até o fim",
+                "fx": {
+                  "nina": 1
+                },
+                "flag": "radio_333",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "A música termina às 3:37. O rádio desliga sozinho, educado."
+                  },
+                  {
+                    "w": "nina",
+                    "t": "Quem quer que seja, toca como quem já perdeu alguém e fez as pazes."
+                  }
+                ]
+              },
+              {
+                "t": "Desligar o rádio",
+                "fx": {},
+                "flag": "radio_desligado",
+                "say": [
+                  {
+                    "w": "nina",
+                    "t": "Tá. Melhor assim. Música sem nome me deixa pensando demais."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_esquecido_balcao",
+      "title": "Esquecido no balcão",
+      "night": 6,
+      "scene": {
+        "time": "04:20",
+        "cast": [
+          {
+            "id": "cida",
+            "expr": "neutro",
+            "pos": "left"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "No canto do balcão, um lenço bordado com uma florzinha azul. Alguém esqueceu — ou deixou."
+              },
+              {
+                "w": "cida",
+                "t": "Esse lenço é meu, menino. Eu nem tinha dado falta."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Devolver dobrado, com um café",
+                "fx": {
+                  "cida": 1
+                },
+                "flag": "esquecido_devolvido",
+                "say": [
+                  {
+                    "w": "cida",
+                    "t": "Você dobra lenço melhor que muita gente dobra a vida. Obrigada."
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "Ela guarda o lenço no bolso do cardigã, bem pertinho do coração. Não foi sem querer."
+                  }
+                ]
+              },
+              {
+                "t": "Guardar na gaveta dos achados",
+                "fx": {},
+                "flag": "esquecido_gaveta",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "O lenço vai para a gaveta dos achados, entre um guarda-chuva e três luvas sem par."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_aniversario_rafa",
+      "title": "O aniversário duvidoso do Rafa",
+      "night": 7,
+      "scene": {
+        "time": "01:40",
+        "cast": [
+          {
+            "id": "rafa",
+            "expr": "neutro",
+            "pos": "left"
+          },
+          {
+            "id": "lina",
+            "expr": "neutro",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "rafa",
+                "t": "Hoje é meu aniversário. Acho."
+              },
+              {
+                "w": "lina",
+                "t": "Você acha?"
+              },
+              {
+                "w": "rafa",
+                "t": "Minha mãe diz que é hoje. Meu documento diz que é amanhã. Eu comemoro os dois, por segurança."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Colocar uma velinha no café dele",
+                "fx": {
+                  "rafa": 1,
+                  "lina": 1
+                },
+                "flag": "aniversario_rafa",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Uma velinha espetada num marshmallow, boiando no café. O Rafa assopra com cerimônia de estrada."
+                  },
+                  {
+                    "w": "rafa",
+                    "t": "Pedi a mesma coisa do ano passado. Se funcionar, eu conto."
+                  }
+                ]
+              },
+              {
+                "t": "Cantar parabéns baixinho",
+                "fx": {
+                  "rafa": 1
+                },
+                "flag": "aniversario_cantado",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Parabéns sussurrado, para não acordar a rua. Ele rege com a colher."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_janela_embacada",
+      "title": "A janela embaçada",
+      "night": 3,
+      "scene": {
+        "time": "04:05",
+        "cast": [
+          {
+            "id": "cinthya",
+            "expr": "neutro",
+            "pos": "left"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "O vidro da janela embaçou inteiro. Uma tela branca esperando dedo."
+              },
+              {
+                "w": "cinthya",
+                "t": "Não desenha coração. Todo mundo desenha coração."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Desenhar uma xícara com vapor",
+                "fx": {
+                  "cinthya": 1
+                },
+                "flag": "janela_desenho",
+                "say": [
+                  {
+                    "w": "cinthya",
+                    "t": "Uma xícara desenhada no vapor de outra. Isso é quase poesia. Quase."
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "Ao lado, com a unha, ela escreve uma palavra só. Você não lê. Não era para você."
+                  }
+                ]
+              },
+              {
+                "t": "Escrever o nome do café ao contrário",
+                "fx": {},
+                "flag": "janela_nome",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "De fora, quem passa lê: Café Meia-Noite, escrito em vapor. Propaganda gratuita da madrugada."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_sol_atrasado",
+      "title": "O sol atrasado",
+      "night": 9,
+      "scene": {
+        "time": "05:30",
+        "cast": [
+          {
+            "id": "theo",
+            "expr": "neutro",
+            "pos": "left"
+          },
+          {
+            "id": "nina",
+            "expr": "neutro",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "05:30. O céu continua escuro. O sol, pela primeira vez, está atrasado."
+              },
+              {
+                "w": "theo",
+                "t": "Se o sol não vem, a gente fica?"
+              },
+              {
+                "w": "nina",
+                "t": "Fica. Eu não tenho pressa de amanhecer hoje."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Servir mais uma rodada e ficar",
+                "fx": {
+                  "theo": 1,
+                  "nina": 1
+                },
+                "flag": "ficaram_mais",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Mais uma rodada, sem pressa. Quando o sol finalmente aparece, ninguém reclama do atraso."
+                  },
+                  {
+                    "w": "theo",
+                    "t": "Valeu a espera. Não conta pro sol."
+                  }
+                ]
+              },
+              {
+                "t": "Começar a fechar o café",
+                "fx": {},
+                "flag": "sol_fechou",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Você vira as cadeiras devagar. A noite entende o recado e vai embora sem mágoa."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_telefone_quatro",
+      "title": "O telefone das quatro",
+      "night": 8,
+      "scene": {
+        "time": "04:00",
+        "cast": [
+          {
+            "id": "rafa",
+            "expr": "neutro",
+            "pos": "left"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "O telefone do café toca às quatro da manhã. Ninguém liga para um café às quatro da manhã."
+              },
+              {
+                "w": "rafa",
+                "t": "Atende. Se for cobrança, diz que eu morri. De novo."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Atender",
+                "fx": {
+                  "rafa": 1
+                },
+                "flag": "telefone_engano",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Do outro lado, uma senhora quer encomendar pão de queijo para uma festa. Número errado, fome certa."
+                  },
+                  {
+                    "w": "rafa",
+                    "t": "Anota aí: se um dia a gente vender pão de queijo, a primeira cliente já existe."
+                  }
+                ]
+              },
+              {
+                "t": "Deixar tocar até parar",
+                "fx": {},
+                "flag": "telefone_ignorado",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "O telefone toca sete vezes e desiste. A madrugada volta a ser só chuva e café."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_flores_dobrar",
+      "title": "Dobrar flores no balcão",
+      "night": 4,
+      "when": {
+        "$expr": "!!(crossSeen && crossSeen.c03_flores)"
+      },
+      "scene": {
+        "time": "00:45",
+        "cast": [
+          {
+            "id": "cida",
+            "expr": "neutro",
+            "pos": "left"
+          },
+          {
+            "id": "theo",
+            "expr": "neutro",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "cida",
+                "t": "Trouxe papel colorido. Hoje a gente dobra flor pra Dona Ruth."
+              },
+              {
+                "w": "theo",
+                "t": "Eu tenho mão de enfermeiro, Dona Cida. Não de artesão."
+              },
+              {
+                "w": "cida",
+                "t": "Mão que segura mão de paciente dobra papel. Senta aqui."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Dobrar junto, no canto do balcão",
+                "fx": {
+                  "cida": 1,
+                  "theo": 1
+                },
+                "flag": "flores_dobradas",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Três pessoas, doze flores de papel, uma torta igual à mão da Dona Ruth. É a mais bonita."
+                  },
+                  {
+                    "w": "theo",
+                    "t": "Essa tortinha vai no meio do buquê. Ela vai entender."
+                  }
+                ]
+              },
+              {
+                "t": "Servir chá e deixar os dois trabalharem",
+                "fx": {
+                  "cida": 1
+                },
+                "flag": "flores_dobradas",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Você serve chá e sai do caminho. O balcão vira oficina de flor que não murcha."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_flores_entrega",
+      "title": "A entrega na portaria",
+      "night": 6,
+      "when": {
+        "$expr": "!!flags.flores_dobradas"
+      },
+      "scene": {
+        "time": "05:10",
+        "cast": [
+          {
+            "id": "theo",
+            "expr": "neutro",
+            "pos": "left"
+          },
+          {
+            "id": "cida",
+            "expr": "neutro",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "theo",
+                "t": "Entreguei o buquê na portaria. A enfermeira da noite chorou antes da Dona Ruth."
+              },
+              {
+                "w": "cida",
+                "t": "E a Dona Ruth?"
+              },
+              {
+                "w": "theo",
+                "t": "Pediu pra colar uma flor na cabeceira. E mandou um bilhete pra gente."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Colar o bilhete na parede do café",
+                "fx": {
+                  "theo": 1,
+                  "cida": 1
+                },
+                "flag": "bilhete_parede",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "O bilhete diz, com letra tremida: \"obrigada pelas flores que não morrem\". Vai para a parede, do lado do quadro."
+                  },
+                  {
+                    "w": "cida",
+                    "t": "Pronto. Agora o café também tem flor que não murcha."
+                  }
+                ]
+              },
+              {
+                "t": "Guardar o bilhete no caderno",
+                "fx": {
+                  "theo": 1
+                },
+                "flag": "bilhete_caderno",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "O bilhete vai para dentro do caderno de receitas, entre a canela e o cardamomo."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_partitura_folha",
+      "title": "A folha úmida",
+      "night": 3,
+      "scene": {
+        "time": "05:35",
+        "cast": [
+          {
+            "id": "mochi",
+            "expr": "neutro",
+            "pos": "left"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Mochi entra sacudindo a chuva e deixa uma folha de papel no balcão. Uma partitura, molhada nas bordas."
+              },
+              {
+                "w": "narrador",
+                "t": "Ela empurra a folha para você com a patinha. Não tem nome, não tem título. Só notas."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Secar a folha perto da máquina e colar na lousa",
+                "fx": {
+                  "mochi": 1
+                },
+                "flag": "partitura_folha",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "A folha seca devagar e vai para o canto da lousa, esperando dono. Mochi aprova com um ronrom curto."
+                  }
+                ]
+              },
+              {
+                "t": "Guardar a folha na gaveta",
+                "fx": {},
+                "flag": "partitura_gaveta",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "A folha vai para a gaveta dos achados. Mochi olha a gaveta como quem diz: depois a gente vê."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_partitura_toca",
+      "title": "Quem toca a folha?",
+      "night": 5,
+      "when": {
+        "$expr": "!!flags.partitura_folha"
+      },
+      "scene": {
+        "time": "01:15",
+        "cast": [
+          {
+            "id": "nina",
+            "expr": "neutro",
+            "pos": "left"
+          },
+          {
+            "id": "icaro",
+            "expr": "neutro",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "nina",
+                "t": "Essa partitura na lousa... posso tentar? No dedilhado, baixinho."
+              },
+              {
+                "w": "icaro",
+                "t": "Toca. Eu marco o tempo na mesa, como antigamente."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Apagar a luz da frente e deixar o café ouvir",
+                "fx": {
+                  "nina": 1,
+                  "icaro": 1
+                },
+                "flag": "partitura_tocada",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "A Nina toca a folha sem dono. O Ícaro marca o tempo com dois dedos. Ninguém pede café por três minutos."
+                  },
+                  {
+                    "w": "nina",
+                    "t": "Quem escreveu isso conhecia a madrugada. Nota por nota."
+                  }
+                ]
+              },
+              {
+                "t": "Pedir para tocar de novo, mais devagar",
+                "fx": {
+                  "nina": 1
+                },
+                "flag": "partitura_tocada",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Na segunda vez, até a máquina de espresso parece fazer silêncio para ouvir."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_partitura_titulo",
+      "title": "A segunda folha",
+      "night": 8,
+      "when": {
+        "$expr": "!!flags.partitura_tocada"
+      },
+      "scene": {
+        "time": "05:20",
+        "cast": [
+          {
+            "id": "icaro",
+            "expr": "neutro",
+            "pos": "left"
+          },
+          {
+            "id": "nina",
+            "expr": "neutro",
+            "pos": "right"
+          },
+          {
+            "id": "mochi",
+            "expr": "neutro",
+            "pos": "center"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Mochi chega com outra folha na bolsa. A continuação da partitura, seca dessa vez."
+              },
+              {
+                "w": "nina",
+                "t": "Falta o último compasso. Quem escreveu parou no meio."
+              },
+              {
+                "w": "icaro",
+                "t": "Então a gente termina. Eu escrevo, você toca. Título eu já tenho."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Perguntar o título",
+                "fx": {
+                  "icaro": 1,
+                  "nina": 1,
+                  "mochi": 1
+                },
+                "flag": "partitura_completa",
+                "say": [
+                  {
+                    "w": "icaro",
+                    "t": "\"Café Meia-Noite\". Simples assim. Quem escreveu sabia onde a música morava."
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "A Nina toca a música inteira, com final. Mochi dorme no estojo, no ritmo certo."
+                  }
+                ]
+              },
+              {
+                "t": "Só ouvir o final pela primeira vez",
+                "fx": {
+                  "nina": 1,
+                  "icaro": 1
+                },
+                "flag": "partitura_completa",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "O último compasso chega como quem volta para casa. A partitura tem dono agora: todo mundo."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_lousa_frase",
+      "title": "A frase no canto da lousa",
+      "night": 2,
+      "scene": {
+        "time": "03:10",
+        "cast": [
+          {
+            "id": "lina",
+            "expr": "neutro",
+            "pos": "left"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "No canto da lousa, com giz miúdo, alguém escreveu: \"você chegou até aqui. isso já é muito.\""
+              },
+              {
+                "w": "lina",
+                "t": "Não fui eu. Minha letra é bem mais bagunçada que isso."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Deixar a frase lá, sem apagar",
+                "fx": {
+                  "lina": 1
+                },
+                "flag": "lousa_frase1",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "A frase fica. Durante a noite, três clientes leem e fingem que não leram. Todos sorriem um pouco."
+                  }
+                ]
+              },
+              {
+                "t": "Perguntar aos clientes quem escreveu",
+                "fx": {},
+                "flag": "lousa_frase1",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Ninguém confessa. A frase continua lá, anônima e teimosa."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_lousa_viva",
+      "title": "A lousa responde",
+      "night": 5,
+      "when": {
+        "$expr": "!!flags.lousa_frase1"
+      },
+      "scene": {
+        "time": "03:10",
+        "cast": [
+          {
+            "id": "cinthya",
+            "expr": "neutro",
+            "pos": "left"
+          },
+          {
+            "id": "lina",
+            "expr": "neutro",
+            "pos": "right"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Abaixo da primeira frase, apareceu outra: \"e amanhã você chega de novo.\" Ao lado, um desenho pequeno de xícara."
+              },
+              {
+                "w": "cinthya",
+                "t": "A lousa está conversando sozinha agora."
+              },
+              {
+                "w": "lina",
+                "t": "O desenho é meu. A frase, não. Juro."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Escrever uma terceira frase, sem assinar",
+                "fx": {
+                  "cinthya": 1,
+                  "lina": 1
+                },
+                "flag": "lousa_viva",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "Você escreve com giz miúdo: \"o café tá quente. senta um pouco.\" A lousa virou conversa."
+                  },
+                  {
+                    "w": "cinthya",
+                    "t": "Pronto. Agora somos três fantasmas gentis."
+                  }
+                ]
+              },
+              {
+                "t": "Só deixar as duas frases conversarem",
+                "fx": {
+                  "lina": 1
+                },
+                "flag": "lousa_viva",
+                "say": [
+                  {
+                    "w": "narrador",
+                    "t": "As frases ficam. Quem entra lê as duas e entende que aqui ninguém tá sozinho de verdade."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev32b_lousa_rafa",
+      "title": "O autor da lousa",
+      "night": 8,
+      "when": {
+        "$expr": "!!flags.lousa_viva"
+      },
+      "scene": {
+        "time": "03:10",
+        "cast": [
+          {
+            "id": "rafa",
+            "expr": "neutro",
+            "pos": "left"
+          },
+          {
+            "id": "theo",
+            "expr": "neutro",
+            "pos": "right"
+          },
+          {
+            "id": "cida",
+            "expr": "neutro",
+            "pos": "center"
+          }
+        ],
+        "flow": [
+          {
+            "type": "lines",
+            "lines": [
+              {
+                "w": "narrador",
+                "t": "Às 3:10, o Rafa está de pé diante da lousa, giz na mão, pego no flagra."
+              },
+              {
+                "w": "rafa",
+                "t": "Tá. Era eu. As frases. Desde o começo."
+              },
+              {
+                "w": "theo",
+                "t": "Você, Rafa? O homem da estrada?"
+              },
+              {
+                "w": "cida",
+                "t": "Eu sabia. Letra de quem escreve bilhete pra filha é assim, caprichada."
+              }
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "t": "Entregar o giz para ele terminar a frase",
+                "fx": {
+                  "rafa": 1,
+                  "theo": 1,
+                  "cida": 1
+                },
+                "flag": "lousa_rafa",
+                "say": [
+                  {
+                    "w": "rafa",
+                    "t": "\"E se não chegar, a gente espera aqui.\" Pronto. Assinado: ninguém."
+                  },
+                  {
+                    "w": "narrador",
+                    "t": "A lousa fica cheia de frases gentis. Nenhuma assinada. Todas verdadeiras."
+                  }
+                ]
+              },
+              {
+                "t": "Prometer guardar o segredo",
+                "fx": {
+                  "rafa": 1
+                },
+                "flag": "lousa_rafa",
+                "say": [
+                  {
+                    "w": "rafa",
+                    "t": "Valeu, barista. Frase gentil assinada perde a força. Anônima, ela abraça todo mundo."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
