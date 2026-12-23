@@ -7,7 +7,7 @@ import { toast, updateMusicBtn, toggleMusic } from './ui/hud.js';
 import { aff } from './systems/characters.js';
 import { startBonus, startNewGamePlus, nightSceneList, startFreeNight } from './systems/nights.js';
 import { showLine, finishTyping, onLinesDone } from './systems/dialogue.js';
-import { matchRecipe, ratingFor } from './systems/drinks.js';
+import { matchRecipe, ratingFor, pausePatience, resumePatience } from './systems/drinks.js';
 import { openModal, closeModal, clientsHTML, recipesHTML, notesHTML, stockHTML, settingsHTML, bindSettings, tutorialHTML, managementHTML, bindManagement, galleryHTML, slotsHTML, bindSlots, interactiveTutorialHTML, bindTutorial } from './ui/panels.js';
 import { ensureV3, buyUpgrade, buyItem, learnSkill, checkAchievements, ACHIEVEMENTS, UPGRADES, SKILLS, masteryFor, recordMastery, recordClientDrink, memoryNote, specialForNight, patienceSeconds, crossTalkScene, crossTalkScenes, pickCrossTalk, CROSS, FAVORITES, favoriteReaction } from './systems/management.js';
 import { saveSlot, loadSlot, slotInfo } from './systems/save.js';
@@ -32,7 +32,7 @@ export function bindUI(){
       e.preventDefault(); advance();
     }
     if(e.code==='Escape'){
-      if(!$('modal').hidden) closeModal();
+      if(!$('modal').hidden){ closeModal(); resumePatience(); }
     }
   });
   function hook(id,fn){ var b=$(id); if(b) b.onclick=fn; }
@@ -54,10 +54,13 @@ export function bindUI(){
   hook('btnMenu',openMenu);
   hook('btnBook',function(){ openModal('Caderno de clientes', clientsHTML()); });
   hook('btnRecipes',function(){ openModal('Caderno de receitas', recipesHTML()); });
+  /* caderno dentro do preparo: o overlay cobre o HUD, então o botão mora
+     no cabeçalho do preparo; a paciência pausa enquanto consulta */
+  hook('btnPrepRecipes',function(){ pausePatience(); openModal('Caderno de receitas', recipesHTML()); });
   hook('btnNotes',function(){ openModal('Notas do Sr. Aldo', notesHTML()); });
   hook('btnStock',function(){ openModal('Estoque', stockHTML()); });
   hook('btnSave',function(){ saveNow(); });
-  hook('modalClose',closeModal);
+  hook('modalClose',function(){ closeModal(); resumePatience(); });
   hook('btnRestart',function(){ storeDel(SAVE_KEY); store.pendingDiff=(store.S&&store.S.diff)||'normal'; store.S=freshState(store.pendingDiff); startNewGame(); });
   hook('btnNGPlus',startNewGamePlus);
   hook('btnBonusNight',startBonus);
@@ -74,7 +77,7 @@ export function bindUI(){
   hook('btnEndBook',function(){ openModal('Caderno de receitas',recipesHTML()); });
   hook('btnEndClients',function(){ openModal('Caderno de clientes',clientsHTML()); });
   var modal=$('modal');
-  if(modal) modal.addEventListener('click',function(e){ if(e.target===modal) closeModal(); });
+  if(modal) modal.addEventListener('click',function(e){ if(e.target===modal){ closeModal(); resumePatience(); } });
 }
 function syncDiffButton(){
   var b=$('btnDiff');

@@ -195,6 +195,15 @@ export function endNight(){
     drinks:store.S.drinks, recipes:Object.keys(store.S.recipes).length, secrets:Object.keys(store.S.secrets).length};
   showNightSummary();
 }
+/* linha de "amanhã": uma prévia curta do que vem, sem entregar a cena */
+export function tomorrowHTML(isFree,isLast){
+  if(isFree) return '<div class="sum-tomorrow">🌙 Amanhã: outra noite livre — despensa reposta, quem passar pela porta é surpresa.</div>';
+  if(isLast) return '<div class="sum-tomorrow">🌅 Amanhã: o amanhecer cobra a conta de todas as noites.</div>';
+  var next=D.NIGHTS[store.S.night]; /* night é 1-based: este índice é a próxima */
+  if(!next) return '';
+  var sub=next.subtitle?' · '+esc(next.subtitle):'';
+  return '<div class="sum-tomorrow">🌙 Amanhã: <b>Noite '+next.n+' — '+esc(next.title)+'</b>'+sub+'</div>';
+}
 export function showNightSummary(){
   var ov=$('nightSummary');
   var isFree = store.S.mode==='free'; var isLast = !isFree && store.S.night>=D.NIGHTS.length;
@@ -209,7 +218,7 @@ export function showNightSummary(){
       '<span class="sum-bar"><i style="width:'+pct+'%"></i></span>'+
       '<span class="sum-val">'+v+(delta>0?' <em>+'+delta+'</em>':'')+'</span></div>';
   });
-  $('sumStats').innerHTML=rows+
+  $('sumStats').innerHTML=rows+tomorrowHTML(isFree,isLast)+
     '<div class="sum-foot">💰 caixa '+money(store.S.cafe.money)+' · ganhou '+money(store.S.cafe.nightEarnings)+' (gorjetas '+money(store.S.cafe.nightTips)+') · custos da noite '+money(store.S.cafe.nightCosts)+' · reputação '+Math.round(store.S.cafe.reputation)+'/100 · barista nível '+store.S.barista.level+(store.S.barista.skillPoints?' ('+store.S.barista.skillPoints+' ponto(s) de habilidade no menu Gestão)':'')+'<br>☕ '+store.S.drinks+' bebidas servidas · 📖 '+Object.keys(store.S.recipes).length+'/'+D.RECIPES.length+' receitas · 🔑 '+D.secretTotal(store.S)+'/'+Object.keys(D.SECRET_FLAGS).length+' segredos · 🗒 '+D.allNotes(store.S)+'/'+D.NOTES.length+' notas</div>';
   $('sumBtn').textContent = isFree? 'Próxima noite livre ▸' : (isLast? 'Ver o amanhecer ▸' : 'Próxima noite ▸');
   $('sumBtn').onclick=function(){

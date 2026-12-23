@@ -14,6 +14,26 @@ export function toast(msg,ms){
   clearTimeout(store.toastTimer); store.toastTimer=setTimeout(function(){ t.classList.remove('show'); }, ms||2400);
 }
 
+/* indicador discreto de autosave: o jogo salva a cada linha, então a
+   pílula só pisca e some — sem toast, sem interromper a leitura.
+   aria-hidden de propósito: anunciar cada salvamento seria verboso
+   demais pra leitor de tela; o espaço dela é reservado no HUD
+   (visibility, não display) pra não empurrar os botões. */
+export function showAutosave(ok){
+  var el=$('pillAutosave'); if(!el) return;
+  el.textContent=ok?'💾 salvo':'💾 salvo nesta sessão';
+  /* throttle: salvamentos em rajada só estendem o tempo visível */
+  var now=Date.now();
+  if(!el.classList.contains('show') || now-(store.autosaveShownAt||0)>800){
+    el.classList.remove('show');
+    void el.offsetWidth; /* reinicia a animação */
+    el.classList.add('show');
+    store.autosaveShownAt=now;
+  }
+  clearTimeout(store.autosaveTimer);
+  store.autosaveTimer=setTimeout(function(){ el.classList.remove('show'); }, 1600);
+}
+
 /* ---------------- estado ---------------- */
 
 export function updateMusicBtn(){

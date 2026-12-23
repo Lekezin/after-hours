@@ -22,3 +22,7 @@
 }
 #btnMenu.menu-btn:hover{background:#ffcb78}
 .hbtn:active{transform:translate(1px,1px);box-shadow:none}
+
+/* indicador de autosave: pisca a cada salvamento silencioso e some */
+.autosave-pill{opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;color:#9ad1a3;border-color:#4a7a55;min-width:11em;justify-content:center}
+.autosave-pill.show{opacity:1;visibility:visible}

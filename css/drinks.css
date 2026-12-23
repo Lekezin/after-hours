@@ -107,3 +107,7 @@
 .ing-card.on{animation:ingPop .16s ease}
 @keyframes ingPop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.cup-steam{animation:none}.ing-card.on{animation:none}.cup-liquid{transition:none}}
+
+/* linha de "amanhã" no resumo: prévia discreta da próxima noite */
+.sum-tomorrow{margin-top:10px;font-size:11px;color:#ffd9a0;text-align:center;
+  background:rgba(255,179,71,.08);border:1px dashed #7a5a2a;border-radius:8px;padding:7px 9px;line-height:1.5}

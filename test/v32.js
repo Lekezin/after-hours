@@ -7,7 +7,7 @@ const check=(n,c,x)=>{ console.log((c?'✅':'❌'),n,x!==undefined?('· '+x):'')
   const {w,d,errors}=await env();
   await ready(w);
   const G=w.AH.game, I=G._internals, M=I.management, $=s=>d.querySelector(s);
-  check('versão 3.2.0', w.AH.version==='3.2.0', w.AH.version);
+  check('versão 3.2.1', w.AH.version==='3.2.1', w.AH.version);
   check('65 eventos de madrugada', w.AH.data.EVENTS.length===65, w.AH.data.EVENTS.length);
   check('8 eventos novos + 3 microarcos presentes', ['ev32b_apagao_chuva','ev32b_radio_333','ev32b_sol_atrasado','ev32b_flores_dobrar','ev32b_flores_entrega','ev32b_partitura_folha','ev32b_partitura_titulo','ev32b_lousa_frase','ev32b_lousa_viva','ev32b_lousa_rafa'].every(id=>w.AH.data.EVENTS.some(e=>e.id===id)));
   check('microarco flores exige conversa c03', (()=>{ const e=w.AH.data.EVENTS.find(x=>x.id==='ev32b_flores_dobrar');

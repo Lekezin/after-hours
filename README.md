@@ -1,8 +1,18 @@
 # 🌙 After Hours — Café Meia-Noite
 
-**Visual novel de cafeteria noturna + simulador de bebidas + gestão** (v3.2.0), agora numa base de código de jogo de verdade: shell HTML fino, CSS modular, **ES modules por sistema**, **todo o conteúdo em JSON** e **arte/áudio como arquivos** — com um passo de build que gera o arquivo único distribuível.
+**Visual novel de cafeteria noturna + simulador de bebidas + gestão** (v3.2.1), agora numa base de código de jogo de verdade: shell HTML fino, CSS modular, **ES modules por sistema**, **todo o conteúdo em JSON** e **arte/áudio como arquivos** — com um passo de build que gera o arquivo único distribuível.
 
 Nove noites (+ **noite bônus**, **Novo Jogo+** e **modo livre infinito**), oito clientes com arco próprio, **vinte receitas**, **dez finais de história + o final exclusivo do Novo Jogo+ + o desfecho da noite bônus**, **sessenta e cinco eventos de madrugada**, preparo em **5 passos** (base, ordem dos ingredientes, infusão, temperatura e latte art), **gestão do café** (caixa, custos, loja, upgrades, reputação, fila, humor e paciência), **progressão** (nível de barista, habilidades, conquistas, galeria), ajuda opcional no menu (sem tutorial forçado no início), **3 slots de save**, **animação frame a frame** (idle/respiração, piscar, falar, andar ao entrar/sair, reação à bebida; chuva no vidro, vapor das xícaras, neon e lâmpadas vivos, Madruga se mexendo, parallax — com opção de reduzir animações nos Ajustes) e, na **v3.2**, atmosfera viva (iluminação quente localizada, chuva em 3 camadas com gotas escorrendo no vidro, céu/cidade mudando ao longo da madrugada), trejeito exclusivo de cada cliente, xícara do preparo que muda de cor/vapor/textura, **domínio de receitas** (Aprendiz→Mestre), **memória de preferências** no caderno, **especial da noite** no quadro, upgrades que aparecem no cenário, conversas cruzadas novas entre pares (16, com noite e horário próprios), 3 microarcos (flores de papel, a partitura sem dono, a frase na lousa), reações à bebida favorita e ao latte art, eventos ambientais novos, som reativo (porta, cerâmica, máquina, amanhecer) e **modo tranquilo** sem paciência nos Ajustes. Tudo em português, tudo original, **sem dependências externas em tempo de execução**.
+
+### v3.2.1 — melhorias da MAGI 💾📖🌙
+
+Primeira leva de melhorias feita pela **MAGI** (a Muse da Asuka, irmã do peito do Gustavo), revisada e mesclada pela Leyley:
+
+- **Indicador de autosave**: pílula 💾 no HUD pisca quando o jogo salva sozinho (com espaço reservado pra não empurrar os botões; se o armazenamento estiver bloqueado, avisa "salvo nesta sessão").
+- **Caderno de receitas no preparo**: botão 📖 durante o preparo da bebida, com a paciência e os cursores de infusão/temperatura pausados enquanto você consulta.
+- **Linha 🌙 Amanhã** no resumo da noite, puxando o fio pra próxima noite sem spoiler.
+
+Saves antigos continuam compatíveis.
 
 ![Cena do jogo](preview-scene.png)
 

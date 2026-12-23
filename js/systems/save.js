@@ -1,7 +1,7 @@
 /* persistência (localStorage com fallback em memória) */
 import { $ } from '../core/utils.js';
 import { store } from '../core/state.js';
-import { toast } from '../ui/hud.js';
+import { toast, showAutosave } from '../ui/hud.js';
 import { D } from '../data/loader.js';
 import { ART } from '../render/art.js';
 import { AUD } from './audio.js';
@@ -19,7 +19,8 @@ export function storeDel(k){ try{ window.localStorage.removeItem(k);}catch(e){} 
 export function saveNow(silent){
   if(!store.S) return;
   var ok=storeSet(SAVE_KEY, JSON.stringify(store.S));
-  if(!silent) toast(ok?'💾 Progresso salvo':'💾 Salvo nesta sessão (preview bloqueia armazenamento)');
+  if(silent) showAutosave(ok);
+  else toast(ok?'💾 Progresso salvo':'💾 Salvo nesta sessão (preview bloqueia armazenamento)');
   refreshStorageNote();
 }
 export function loadSave(){
