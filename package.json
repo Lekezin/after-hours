@@ -15,5 +15,5 @@
   "engines": {
     "node": ">=16"
   },
-  "license": "UNLICENSED"
+  "license": "MIT"
 }

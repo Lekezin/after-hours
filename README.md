@@ -312,3 +312,10 @@ Estado atual: **10/10 finais de história + final de NG+ + desfecho bônus** ver
 ## 📄 Originalidade
 
 Personagens, nomes, falas, receitas, músicas, gráficos e interface são **originais**. O jogo se inspira no *gênero* visual novel de cafeteria noturna (conversas profundas, preparo de bebidas, atmosfera aconchegante), mas não usa personagens, nomes, histórias, músicas, sprites ou qualquer recurso protegido de outros jogos.
+
+
+## Licença
+
+O **código-fonte** do After Hours é open source sob a licença [MIT](LICENSE).
+A **arte, a música, a história, os diálogos e os personagens** não estão cobertos
+pela MIT e continuam © Gustavo Silva de Freitas, todos os direitos reservados.
